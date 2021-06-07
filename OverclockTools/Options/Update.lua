@@ -1,0 +1,42 @@
+local oct = OverclockTools;
+local constants = oct.Constants;
+local utility = oct.Utility;
+local version = constants.Version;
+local aGUI = oct.AceGUI;
+
+function oct.Changelog()
+  if (InterfaceOptionsFrameCancel ~= nil and InterfaceOptionsFrameCancel:IsVisible()) then
+    InterfaceOptionsFrameCancel:Click();
+  end
+  
+  if (oct.OpenChangelog ~= true) then
+    oct.OpenChangelog = true;
+    local f = aGUI:Create("Frame");
+    f:SetTitle("Overclock Tools ChangeLog");
+    f:SetStatusText("Overclock Tools v" .. version);
+    f:SetCallback("OnClose", function(widget) aGUI:Release(widget); oct.OpenChangelog = false; end);
+    f:SetLayout("Flow");
+
+    local text = oct.GetChangeText();
+    local t = aGUI:Create("MultiLineEditBox");
+    t:SetRelativeWidth(1.0);
+    t:SetFullHeight(true);
+    t:SetDisabled(true);
+    t:DisableButton(true);
+    t:SetLabel("");
+    t:SetText(text);
+    f:AddChild(t);
+  end
+end
+
+local changes = {};
+table.insert(changes, "# v0.0.1");
+table.insert(changes, "- First Release");
+
+function oct.GetChangeText()
+  local text = "";
+  for i, v in pairs(changes) do
+    text = text .. v .. "\n";
+  end
+  return text;
+end

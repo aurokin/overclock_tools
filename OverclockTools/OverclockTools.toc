@@ -1,0 +1,20 @@
+## Interface: 20501
+## Version: 00001
+## Title: Overclock Tools
+## Notes: Random Shit
+## SavedVariables: OcToolsDB
+## OptionalDeps: Ace3
+## X-Embeds: Ace3
+
+Embeds.xml
+
+Init.lua
+Constants.lua
+Utility.lua
+
+Core.lua
+
+Options/GettersAndSetters.lua
+Options/Init.lua
+Options/Version.lua
+Options/Update.lua
