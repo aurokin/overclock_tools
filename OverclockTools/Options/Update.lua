@@ -1,7 +1,7 @@
 local oct = OverclockTools;
 local constants = oct.Constants;
 local utility = oct.Utility;
-local version = constants.Version;
+local version = constants.VersionName;
 local aGUI = oct.AceGUI;
 
 function oct.Changelog()

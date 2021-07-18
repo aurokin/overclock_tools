@@ -7,6 +7,7 @@ function oct.InitOptions()
     profile = {
       DebugMode = false,
       Version = 0,
+      LootCollector = {},
     },
   }
   local options = {

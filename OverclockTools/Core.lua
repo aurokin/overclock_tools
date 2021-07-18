@@ -32,9 +32,9 @@ function oct:OnDisable()
   -- Called when the addon is disabled
 end
 
-function oct:CHAT_MSG_LOOT(payload)
+function oct:CHAT_MSG_LOOT(e, str)
   -- CHAT MSG LOOT
-  print(payload);
+  oct.LootCollector.parseLoot(str);
 end
 
 function oct:PLAYER_ENTERING_WORLD()
@@ -52,8 +52,12 @@ end
 function oct:ChatCommand(input)
   if (string.lower(input) == "debugmode") then
     oct.SetDebugMode(nil, (not oct.GetDebugMode(nil)));
+  elseif (string.lower(input) == "ce") then
+    oct.CharacterExport.ShowCharacterExport();
   elseif (string.lower(input) == "changelog") then
     oct.Changelog();
+  elseif (string.lower(input) == "lc") then
+    oct.LootCollectorFrame.createFrame();
   else
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);

@@ -9,8 +9,16 @@
 Embeds.xml
 
 Init.lua
-Constants.lua
-Utility.lua
+
+Utility/Constants.lua
+Utility/Utility.lua
+Utility/FrameHelper.lua
+
+LootCollector/LootCollectorFrame.lua
+LootCollector/LootCollector.lua
+
+CharacterExport/CharacterExport.lua
+CharacterExport/CharacterExportFrame.lua
 
 Core.lua
 
