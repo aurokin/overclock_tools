@@ -22,12 +22,51 @@ function CharacterExport.exportCharacter()
     local data = {};
     data["name"] = UnitName("player");
     data["class"] = UnitClass("player");
-    data["reputation"] = CharacterExport.buildReputation()
-    data["items"] = CharacterExport.buildItems()
+    data["attunements"] = CharacterExport.buildAttunments();
+    data["reputation"] = CharacterExport.buildReputation();
+    data["items"] = CharacterExport.buildItems();
 
-    print(Utility.EncodeJson(data));
+    -- print(Utility.EncodeJson(data));
 
     return data;
+end
+
+function CharacterExport.buildAttunments()
+    local attunements = {};
+
+    local createAttune = function(name, totalSteps)
+        local t = {};
+        t["name"] = name;
+        t["currentStep"] = 0;
+        t["totalSteps"] = totalSteps
+        return t;
+    end
+
+    local bumpStep = function(t, id)
+        if (C_QuestLog.IsQuestFlaggedCompleted(id)) then
+            t["currentStep"] = t["currentStep"] + 1;
+        end
+
+        return t;
+    end
+
+    local karazhan = createAttune("Karazhan", 1);
+    bumpStep(karazhan, 9837);
+    table.insert(attunements, karazhan);
+
+    local ssc = createAttune("Serpentshrine Cavern", 1);
+    bumpStep(ssc, 10901);
+    table.insert(attunements, ssc);
+
+    local tk = createAttune("Tempest Keep", 5)
+    bumpStep(tk, 10883)
+    bumpStep(tk, 10884)
+    bumpStep(tk, 10885)
+    bumpStep(tk, 10886)
+    bumpStep(tk, 10888)
+    table.insert(attunements, tk);
+
+    return attunements;
 end
 
 function CharacterExport.buildReputation()
