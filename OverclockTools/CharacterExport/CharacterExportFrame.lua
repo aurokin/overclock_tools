@@ -19,13 +19,15 @@ function oct.CharacterExport.ShowCharacterExport()
   
       local export = oct.CharacterExport.exportCharacter();
       local text = oct.Utility.EncodeJson(export)
+      local b64 = oct.Utility.EncodeBase64(text);
+      local finalExport = "!OCT!" .. b64
       local t = aGUI:Create("MultiLineEditBox");
       t:SetRelativeWidth(1.0);
       t:SetFullHeight(true);
       t:SetDisabled(false);
       t:DisableButton(true);
       t:SetLabel("");
-      t:SetText(text);
+      t:SetText(finalExport);
       f:AddChild(t);
     end
   end
