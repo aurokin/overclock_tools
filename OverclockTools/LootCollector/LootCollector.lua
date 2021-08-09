@@ -15,28 +15,30 @@ function LootCollector.getItemString(itemLink)
 end
 
 function LootCollector.parseLoot(str)
-  local lootDb = oct.db.profile.LootCollector
-  local itemLink = string.match(str,"|%x+|Hitem:.-|h.-|h|r")
-  local itemString = LootCollector.getItemString(itemLink);
-  local itemName, _, quality = GetItemInfo(itemString);
+  if (oct.GetLootLogging()) then
+    local lootDb = oct.db.profile.LootCollector
+    local itemLink = string.match(str,"|%x+|Hitem:.-|h.-|h|r")
+    local itemString = LootCollector.getItemString(itemLink);
+    local itemName, _, quality = GetItemInfo(itemString);
 
-  
-  local gotLoot = string.find(str, "receive loot:") or string.find(str, "received loot:") or string.find(str, "receives loot:")
-  if (gotLoot and quality >= 4 and bannedItems[itemName] == nil) then
-    local date = Utility.GetDate();
-    local zone = GetRealZoneText();
-    local player = UnitName("player");
-    local id = str.format("%s - %s", zone, player);
+    
+    local gotLoot = string.find(str, "receive loot:") or string.find(str, "received loot:") or string.find(str, "receives loot:")
+    if (gotLoot and quality >= 4 and bannedItems[itemName] == nil) then
+      local date = Utility.GetDate();
+      local zone = GetRealZoneText();
+      local player = UnitName("player");
+      local id = str.format("%s - %s", zone, player);
 
-    if (lootDb[date] == nil) then
-        lootDb[date] = {};
+      if (lootDb[date] == nil) then
+          lootDb[date] = {};
+      end
+
+      if (lootDb[date][id] == nil) then
+          lootDb[date][id] = {};
+      end
+
+      table.insert(lootDb[date][id], itemLink);
     end
-
-    if (lootDb[date][id] == nil) then
-        lootDb[date][id] = {};
-    end
-
-    table.insert(lootDb[date][id], itemLink);
   end
 end
 

@@ -18,3 +18,10 @@ function oct.SetVersion(info, value)
   oct.db.profile.Version = value;
 end
 
+function oct.GetLootLogging()
+  return oct.db.profile.LootLogging;
+end
+
+function oct.SetLootLogging(info, value)
+  oct.db.profile.LootLogging = value;
+end

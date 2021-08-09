@@ -1,13 +1,14 @@
 local oct = OverclockTools;
 
 function oct.InitOptions()
-  oct.LSM = LibStub:GetLibrary("LibSharedMedia-3.0");
-  oct.LSM:Register("font", "Myriad Condensed Web", "Interface\\Addons\\OverclockTools\\MyriadCondensedWeb.ttf")
+  -- oct.LSM = LibStub:GetLibrary("LibSharedMedia-3.0");
+  -- oct.LSM:Register("font", "Myriad Condensed Web", "Interface\\Addons\\OverclockTools\\MyriadCondensedWeb.ttf")
   local defaults = {
     profile = {
       DebugMode = false,
       Version = 0,
       LootCollector = {},
+      LootLogging = false,
     },
   }
   local options = {
@@ -25,6 +26,28 @@ function oct.InitOptions()
             desc = "Overclock Tools Changelog",
             type = "execute",
             func = oct.Changelog,
+          },
+          Export = {
+            order = 2,
+            name = "Character Export",
+            desc = "Overclock Tools Character Export",
+            type = "execute",
+            func = oct.CharacterExport.ShowCharacterExport,
+          },
+          LootFrame = {
+            order = 3,
+            name = "Show Loot Log",
+            desc = "Shows Loot Overclock Tools Has Recorded",
+            type = "execute",
+            func = oct.LootCollectorFrame.createFrame,
+          },
+          LootLogging = {
+            order = 4,
+            type = "toggle",
+            name = "Loot Logging",
+            desc = "Enables Logging Loot",
+            get = oct.GetLootLogging,
+            set = oct.SetLootLogging,
           },
         },
       },
