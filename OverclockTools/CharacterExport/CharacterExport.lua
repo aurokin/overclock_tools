@@ -25,6 +25,7 @@ function CharacterExport.exportCharacter()
     data["attunements"] = CharacterExport.buildAttunments();
     data["reputation"] = CharacterExport.buildReputation();
     data["items"] = CharacterExport.buildItems();
+    data["octVersion"] = oct.Constants.Version;
 
     -- print(Utility.EncodeJson(data));
 
