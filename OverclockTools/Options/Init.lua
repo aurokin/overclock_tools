@@ -1,4 +1,5 @@
 local oct = OverclockTools;
+oct.State = {};
 
 function oct.InitOptions()
   -- oct.LSM = LibStub:GetLibrary("LibSharedMedia-3.0");
@@ -9,6 +10,7 @@ function oct.InitOptions()
       Version = 0,
       LootCollector = {},
       LootLogging = false,
+      BankItems = {},
     },
   }
   local options = {

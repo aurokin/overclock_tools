@@ -17,6 +17,7 @@ Utility/FrameHelper.lua
 LootCollector/LootCollectorFrame.lua
 LootCollector/LootCollector.lua
 
+CharacterExport/Bank.lua
 CharacterExport/CharacterExport.lua
 CharacterExport/CharacterExportFrame.lua
 

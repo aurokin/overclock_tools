@@ -18,6 +18,9 @@ function oct:OnEnable()
     self:RegisterEvent("GOSSIP_SHOW");
     self:RegisterEvent("PLAYER_ENTERING_WORLD")
     self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+    self:RegisterEvent("BANKFRAME_OPENED")
+    self:RegisterEvent("BANKFRAME_CLOSED")
+    self:RegisterEvent("BAG_UPDATE")
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
     self:RegisterComm("OverclockTools", "ChatComm");
@@ -47,6 +50,25 @@ end
 
 function oct:ZONE_CHANGED_NEW_AREA()
   -- Zone Changed New Area
+end
+
+-- Bank
+-- https://wowpedia.fandom.com/wiki/BAG_UPDATE
+-- https://wowpedia.fandom.com/wiki/BANKFRAME_OPENED
+-- https://wowpedia.fandom.com/wiki/BANKFRAME_CLOSED
+function oct:BANKFRAME_OPENED()
+  oct.State.BankOpen = true;
+  oct.Bank.ScanBank();
+end
+
+function oct:BANKFRAME_CLOSED()
+  oct.State.BankOpen = false;
+end
+
+function oct:BAG_UPDATE()
+  if (oct.State.BankOpen) then
+    oct.Bank.ScanBank();
+  end
 end
 
 function oct:ChatCommand(input)

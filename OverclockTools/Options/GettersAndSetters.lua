@@ -25,3 +25,11 @@ end
 function oct.SetLootLogging(info, value)
   oct.db.profile.LootLogging = value;
 end
+
+function oct.GetBankItems()
+  return oct.db.profile.BankItems;
+end
+
+function oct.SetBankItems(info, value)
+  oct.db.profile.BankItems = value;
+end

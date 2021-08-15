@@ -110,6 +110,7 @@ function CharacterExport.buildItems()
     local items = {};
     CharacterExport.buildBags(items)
     CharacterExport.buildGear(items)
+    CharacterExport.buildBank(items)
     return items;
 end
 
@@ -123,6 +124,13 @@ function CharacterExport.buildBags(items)
                 table.insert(items, item);
             end
         end
+    end
+end
+
+function CharacterExport.buildBank(items)
+    local bankItems = oct.GetBankItems();
+    for k, item in ipairs(bankItems) do
+        table.insert(items, item);
     end
 end
 
