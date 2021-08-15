@@ -25,6 +25,9 @@ function CharacterExport.exportCharacter()
     data["attunements"] = CharacterExport.buildAttunments();
     data["reputation"] = CharacterExport.buildReputation();
     data["items"] = CharacterExport.buildItems();
+    data["professions"] = CharacterExport.buildProfessions();
+    data["secondarySkills"] = CharacterExport.buildSecondarySkills();
+    data["weaponSkills"] = CharacterExport.buildWeaponSkills();
     data["octVersion"] = oct.Constants.Version;
 
     -- print(Utility.EncodeJson(data));
@@ -104,6 +107,82 @@ function CharacterExport.buildReputation()
     end
 
     return reputation;
+end
+
+function CharacterExport.buildProfessions()
+    local professions = {};
+    local professionsStarted = false;
+
+    for i=1,GetNumSkillLines() do
+        local info = {GetSkillLineInfo(i)}
+        if (info[2] == 1) then
+            professionsStarted = info[1] == "Professions";
+        elseif (professionsStarted) then
+            local profession = {
+                ["name"] = info[1],
+                ["currentLevel"]  = info[4],
+                ["maxLevel"] = info[7]
+            }
+
+            if (profession["maxLevel"] < 375) then
+                profession["maxLevel"] = 375;
+            end
+
+            table.insert(professions, profession);
+        end
+    end
+
+    return professions;
+end
+
+function CharacterExport.buildSecondarySkills()
+    local secondarySkills = {};
+    local secondarySkillsStarted = false;
+
+    for i=1,GetNumSkillLines() do
+        local info = {GetSkillLineInfo(i)}
+        if (info[2] == 1) then
+            secondarySkillsStarted = info[1] == "Secondary Skills";
+        elseif (secondarySkillsStarted) then
+            local secondarySkill = {
+                ["name"] = info[1],
+                ["currentLevel"]  = info[4],
+                ["maxLevel"] = info[7]
+            }
+
+            if (secondarySkill["name"] == "Riding") then
+                secondarySkill["maxLevel"] = 300;
+            elseif (secondarySkill["maxLevel"] < 375) then
+                secondarySkill["maxLevel"] = 375;
+            end
+
+            table.insert(secondarySkills, secondarySkill);
+        end
+    end
+
+    return secondarySkills;
+end
+
+function CharacterExport.buildWeaponSkills()
+    local weaponSkills = {};
+    local weaponSkillsStarted = false;
+
+    for i=1,GetNumSkillLines() do
+        local info = {GetSkillLineInfo(i)}
+        if (info[2] == 1) then
+            weaponSkillsStarted = info[1] == "Weapon Skills";
+        elseif (weaponSkillsStarted) then
+            local weaponSkill = {
+                ["name"] = info[1],
+                ["currentLevel"]  = info[4],
+                ["maxLevel"] = info[7]
+            }
+
+            table.insert(weaponSkills, weaponSkill);
+        end
+    end
+
+    return weaponSkills;
 end
 
 function CharacterExport.buildItems()
