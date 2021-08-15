@@ -33,3 +33,11 @@ end
 function oct.SetBankItems(info, value)
   oct.db.profile.BankItems = value;
 end
+
+function oct.GetTradeSkillRecipes()
+  return oct.db.profile.TradeSkillRecipes;
+end
+
+function oct.SetTradeSkillRecipes(info, value)
+  oct.db.profile.TradeSkillRecipes = value;
+end

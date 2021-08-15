@@ -18,6 +18,7 @@ LootCollector/LootCollectorFrame.lua
 LootCollector/LootCollector.lua
 
 CharacterExport/Bank.lua
+CharacterExport/TradeSkill.lua
 CharacterExport/CharacterExport.lua
 CharacterExport/CharacterExportFrame.lua
 

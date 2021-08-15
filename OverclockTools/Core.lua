@@ -21,6 +21,7 @@ function oct:OnEnable()
     self:RegisterEvent("BANKFRAME_OPENED")
     self:RegisterEvent("BANKFRAME_CLOSED")
     self:RegisterEvent("BAG_UPDATE")
+    self:RegisterEvent("TRADE_SKILL_SHOW")
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
     self:RegisterComm("OverclockTools", "ChatComm");
@@ -52,10 +53,6 @@ function oct:ZONE_CHANGED_NEW_AREA()
   -- Zone Changed New Area
 end
 
--- Bank
--- https://wowpedia.fandom.com/wiki/BAG_UPDATE
--- https://wowpedia.fandom.com/wiki/BANKFRAME_OPENED
--- https://wowpedia.fandom.com/wiki/BANKFRAME_CLOSED
 function oct:BANKFRAME_OPENED()
   oct.State.BankOpen = true;
   oct.Bank.ScanBank();
@@ -69,6 +66,14 @@ function oct:BAG_UPDATE()
   if (oct.State.BankOpen) then
     oct.Bank.ScanBank();
   end
+end
+
+function oct:TRADE_SKILL_SHOW()
+  self:ScheduleTimer("TRADE_SKILL_SCAN", 0.5)
+end
+
+function oct:TRADE_SKILL_SCAN()
+  oct.TradeSkill.ScanSkills();
 end
 
 function oct:ChatCommand(input)

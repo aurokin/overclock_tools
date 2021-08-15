@@ -112,6 +112,7 @@ end
 function CharacterExport.buildProfessions()
     local professions = {};
     local professionsStarted = false;
+    local TradeSkillRecipes = oct.GetTradeSkillRecipes()
 
     for i=1,GetNumSkillLines() do
         local info = {GetSkillLineInfo(i)}
@@ -121,11 +122,16 @@ function CharacterExport.buildProfessions()
             local profession = {
                 ["name"] = info[1],
                 ["currentLevel"]  = info[4],
-                ["maxLevel"] = info[7]
+                ["maxLevel"] = info[7],
+                ["recipes"] = {},
             }
 
             if (profession["maxLevel"] < 375) then
                 profession["maxLevel"] = 375;
+            end
+
+            if (TradeSkillRecipes[profession["name"]] ~= nil) then
+                profession["recipes"] = TradeSkillRecipes[profession["name"]];
             end
 
             table.insert(professions, profession);
