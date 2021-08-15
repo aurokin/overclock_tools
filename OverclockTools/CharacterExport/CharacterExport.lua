@@ -113,6 +113,7 @@ function CharacterExport.buildProfessions()
     local professions = {};
     local professionsStarted = false;
     local TradeSkillRecipes = oct.GetTradeSkillRecipes()
+    local unitName = UnitName("player");
 
     for i=1,GetNumSkillLines() do
         local info = {GetSkillLineInfo(i)}
@@ -130,8 +131,8 @@ function CharacterExport.buildProfessions()
                 profession["maxLevel"] = 375;
             end
 
-            if (TradeSkillRecipes[profession["name"]] ~= nil) then
-                profession["recipes"] = TradeSkillRecipes[profession["name"]];
+            if (TradeSkillRecipes[unitName] ~= nil and TradeSkillRecipes[unitName][profession["name"]] ~= nil) then
+                profession["recipes"] = TradeSkillRecipes[unitName][profession["name"]];
             end
 
             table.insert(professions, profession);
@@ -214,8 +215,12 @@ end
 
 function CharacterExport.buildBank(items)
     local bankItems = oct.GetBankItems();
-    for k, item in ipairs(bankItems) do
-        table.insert(items, item);
+    local unitName = UnitName("player");
+
+    if (bankItems[unitName] ~= nil) then
+        for k, item in ipairs(bankItems[unitName]) do
+            table.insert(items, item);
+        end
     end
 end
 

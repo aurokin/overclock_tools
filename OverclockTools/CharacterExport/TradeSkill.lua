@@ -28,7 +28,11 @@ function TradeSkill.ScanSkills()
         end
 
         local TradeSkillRecipes = oct.GetTradeSkillRecipes()
-        TradeSkillRecipes[activeTradeSkill] = recipes;
+        local unitName = UnitName("player");
+        if (TradeSkillRecipes[unitName] == nil) then
+            TradeSkillRecipes[unitName] = {};
+        end
+        TradeSkillRecipes[unitName][activeTradeSkill] = recipes;
         oct.SetTradeSkillRecipes(nil, TradeSkillRecipes);
     end
 end

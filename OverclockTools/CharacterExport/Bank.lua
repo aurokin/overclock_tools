@@ -16,7 +16,13 @@ function Bank.ScanBank()
                 end
             end
         end
-        oct.SetBankItems(nil, items);
+        local BankItems = oct.GetBankItems();
+        local unitName = UnitName("player");
+        if (BankItems[unitName] == nil) then
+            BankItems[unitName] = {};
+        end
+        BankItems[unitName] = items;
+        oct.SetBankItems(nil, BankItems);
         oct.State.LastBankScan = now;
     end
 end
