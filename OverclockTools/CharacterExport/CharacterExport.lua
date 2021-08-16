@@ -207,7 +207,17 @@ function CharacterExport.buildBags(items)
             local item = CharacterExport.parseItemIfGear(itemId)
 
             if (item ~= nil) then
-                table.insert(items, item);
+                local itemFound = false;
+                for k, sItem in ipairs(items) do
+                    if (item.id == sItem.id) then
+                        itemFound = true;
+                        sItem.copies = sItem.copies + 1;
+                    end
+                end
+
+                if (not itemFound) then
+                    table.insert(items, item);
+                end
             end
         end
     end
@@ -219,7 +229,18 @@ function CharacterExport.buildBank(items)
 
     if (bankItems[unitName] ~= nil) then
         for k, item in ipairs(bankItems[unitName]) do
-            table.insert(items, item);
+            local itemFound = false;
+            for k, sItem in ipairs(items) do
+                if (item.id == sItem.id) then
+                    itemFound = true;
+                    sItem.copies = sItem.copies + 1;
+                end
+            end
+
+            if (not itemFound) then
+                item.copies = 1;
+                table.insert(items, item);
+            end
         end
     end
 end
@@ -230,7 +251,17 @@ function CharacterExport.buildGear(items)
             local item = CharacterExport.parseItemIfGear(itemId)
 
             if (item ~= nil) then
-                table.insert(items, item);
+                local itemFound = false;
+                for k, sItem in ipairs(items) do
+                    if (item.id == sItem.id) then
+                        itemFound = true;
+                        sItem.copies = sItem.copies + 1;
+                    end
+                end
+
+                if (not itemFound) then
+                    table.insert(items, item);
+                end
             end
     end
 end
@@ -249,12 +280,15 @@ end
 
 function CharacterExport.parseItem(itemInfo, itemId)
     local name = itemInfo[1];
+    local levelRequired = itemInfo[5];
     local unparsedSlot = itemInfo[9];
     local slot = getglobal(CharacterExport.parseSlot(itemInfo[9]));
     local quality = getglobal("ITEM_QUALITY%d_DESC", itemInfo[4]);
     local item = {
         ["id"] = itemId,
+        ["copies"] = 1,
         ["name"] = name,
+        ["levelRequired"] = levelRequired,
         ["slot"] = slot,
         ["quality"] = quality,
     };
