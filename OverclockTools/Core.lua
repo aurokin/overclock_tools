@@ -21,6 +21,7 @@ function oct:OnEnable()
     self:RegisterEvent("BANKFRAME_OPENED")
     self:RegisterEvent("BANKFRAME_CLOSED")
     self:RegisterEvent("BAG_UPDATE")
+    self:RegisterEvent("CRAFT_SHOW")
     self:RegisterEvent("TRADE_SKILL_SHOW")
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
@@ -68,8 +69,16 @@ function oct:BAG_UPDATE()
   end
 end
 
+function oct:CRAFT_SHOW()
+  self:ScheduleTimer("CRAFT_SCAN", 0.5)
+end
+
 function oct:TRADE_SKILL_SHOW()
   self:ScheduleTimer("TRADE_SKILL_SCAN", 0.5)
+end
+
+function oct:CRAFT_SCAN()
+  oct.TradeSkill.ScanCrafts();
 end
 
 function oct:TRADE_SKILL_SCAN()
