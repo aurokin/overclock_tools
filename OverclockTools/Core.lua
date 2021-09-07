@@ -102,7 +102,7 @@ function oct:ChatCommand(input)
 end
 
 function oct:ChatComm(prefix, input, distribution, sender)
-  if (prefix == "OVERCLOCK_WA") then
+  if (prefix == "OverclockTools" or prefix == "OVERCLOCK_WA") then
     local LibDeflate = LibStub:GetLibrary("LibDeflate")
     local LibSerialize = LibStub("LibSerialize")
     
@@ -112,9 +112,20 @@ function oct:ChatComm(prefix, input, distribution, sender)
     if not decompressed then return nil end
     local success, data = LibSerialize:Deserialize(decompressed)
     if not success then return nil end
-    
-    if (data ~= nil and data["id"] ~= nil and WeakAuras ~= nil) then
-      WeakAuras.ScanEvents(data["id"], data);  
+
+    if (prefix == "OverclockTools") then
+      if (data ~= nil and data["id"] ~= nil) then
+          if (data["id"] == "SEND_INFO") then
+            -- Gather Data To Be Sent
+          elseif (data["id"] == "RECEIVE_INFO") then
+            -- Updates Data Saved
+            -- Updates Display If Open
+          end
+      end
+    elseif (prefix == "OVERCLOCK_WA") then
+      if (data ~= nil and data["id"] ~= nil and WeakAuras ~= nil) then
+        WeakAuras.ScanEvents(data["id"], data);  
+      end
     end
   end
 end
