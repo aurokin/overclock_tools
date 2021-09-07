@@ -26,6 +26,7 @@ function oct:OnEnable()
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
     self:RegisterComm("OverclockTools", "ChatComm");
+    self:RegisterComm("OVERCLOCK_WA", "ChatComm");
 
     -- Setup AddOn
     oct.InitOptions();
@@ -101,5 +102,19 @@ function oct:ChatCommand(input)
 end
 
 function oct:ChatComm(prefix, input, distribution, sender)
-  oct.Utility.DebugPrint("History Message (From History Addon) Received");
+  if (prefix == "OVERCLOCK_WA") then
+    local LibDeflate = LibStub:GetLibrary("LibDeflate")
+    local LibSerialize = LibStub("LibSerialize")
+    
+    local decoded = LibDeflate:DecodeForWoWAddonChannel(input)
+    if not decoded then return nil end
+    local decompressed = LibDeflate:DecompressDeflate(decoded)
+    if not decompressed then return nil end
+    local success, data = LibSerialize:Deserialize(decompressed)
+    if not success then return nil end
+    
+    if (data ~= nil and data["id"] ~= nil and WeakAuras ~= nil) then
+      WeakAuras.ScanEvents(data["id"], data);  
+    end
+  end
 end
