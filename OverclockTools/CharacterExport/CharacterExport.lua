@@ -22,6 +22,9 @@ function CharacterExport.exportCharacter()
     local data = {};
     data["name"] = UnitName("player");
     data["class"] = UnitClass("player");
+    data["race"] = UnitRace("player");
+    data["realm"] = GetRealmName();
+    data["sex"] = UnitSex("player");
     data["attunements"] = CharacterExport.buildAttunments();
     data["reputation"] = CharacterExport.buildReputation();
     data["items"] = CharacterExport.buildItems();

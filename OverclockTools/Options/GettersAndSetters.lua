@@ -41,3 +41,11 @@ end
 function oct.SetTradeSkillRecipes(info, value)
   oct.db.profile.TradeSkillRecipes = value;
 end
+
+function oct.GetWeakAurasSaved()
+  return oct.db.profile.WeakAurasSaved;
+end
+
+function oct.SetWeakAurasSaved(info, value)
+  oct.db.profile.WeakAurasSaved = value;
+end

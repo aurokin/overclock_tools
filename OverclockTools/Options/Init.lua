@@ -11,6 +11,7 @@ function oct.InitOptions()
       LootLogging = false,
       BankItems = {},
       TradeSkillRecipes = {},
+      WeakAurasSaved = {},
     },
   }
   local options = {

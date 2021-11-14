@@ -27,4 +27,28 @@ function wa.SendData(data, where)
     end
 end
 
+function wa.SaveData(key, data, sDate)
+    if (key ~= nil and data ~= nil) then
+        local allData = oct.GetWeakAurasSaved();
+        allData[key] = data;
+
+        if (sDate ~= nil) then
+            local dateKey = string.format("%s_date", key);
+            allData[dateKey] = sDate;
+        end
+
+        return true;
+    end
+
+    return false;
+end
+
+function wa.GetData(key)
+    local allData = oct.GetWeakAurasSaved();
+    if (key ~= nil and allData[key] ~= nil) then
+        return allData[key];
+    end
+    return nil;
+end
+
 oct.WeakAuras = wa;
