@@ -52,6 +52,21 @@ function Utility.PrintVar(o)
   end
 end
 
+function Utility.getNpcIdFromUnit(unit)
+    local guid = UnitGUID(unit);
+    if (type(guid) == "string") then
+        local guidTbl = { strsplit("-", guid) }
+        if (guidTbl[6] ~= nil) then
+            local npcId = tonumber(guidTbl[6]);
+            if (npcId ~= nil) then
+                return npcId;
+            end
+        end
+    end
+
+    return 0;
+end
+
 -------------------------------------------------------------------------------
 -- Encode
 -------------------------------------------------------------------------------
