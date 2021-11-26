@@ -44,7 +44,7 @@ function Utility.PrintVar(o)
       local s = '{ '
       for k,v in pairs(o) do
         if type(k) ~= 'number' then k = '"'..k..'"' end
-        s = s .. '['..k..'] = ' .. dump(v) .. ','
+        s = s .. '['..k..'] = ' .. Utility.PrintVar(v) .. ','
       end
       return s .. '} '
   else
@@ -195,7 +195,7 @@ function Utility.EncodeBase64(data)
     end)..({ '', '==', '=' })[#data%3+1])
 end
 
-function Utility.LoopGroup()
+function Utility.LoopGroup(reversed, forceParty)
   -- WA_IterateGroupMembers
   local unit = (not forceParty and IsInRaid()) and 'raid' or 'party'
   local numGroupMembers = unit == 'party' and GetNumSubgroupMembers() or GetNumGroupMembers()
@@ -231,15 +231,16 @@ end
 
 function Utility.GetUnitAura(unit, spell, filter)
   -- WA_GetUnitAura
-  local name, icon, count, debuffType, duration, expirationTime, source, isStealable, nameplateShowPersonal, spellId, canApplyAura, isBossDebuff, castByPlayer, nameplateShowAll, timeMod = WA_GetUnitAuraBase(unit, spell, filter)
-  if spellId then
-    local durationNew, expirationTimeNew = LCD:GetAuraDurationByUnit(unit, spellId, source, name)
-    if duration == 0 and durationNew then
-        duration = durationNew
-        expirationTime = expirationTimeNew
+  if filter and not filter:upper():find("FUL") then
+      filter = filter.."|HELPFUL"
+  end
+  for i = 1, 255 do
+    local name, _, _, _, _, _, _, _, _, spellId = UnitAura(unit, i, filter)
+    if not name then return end
+    if spell == spellId or spell == name then
+      return UnitAura(unit, i, filter)
     end
   end
-  return name, icon, count, debuffType, duration, expirationTime, source, isStealable, nameplateShowPersonal, spellId, canApplyAura, isBossDebuff, castByPlayer, nameplateShowAll, timeMod
 end
 
 function Utility.GetUnitBuff(unit, spell, filter)

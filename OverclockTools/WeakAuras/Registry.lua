@@ -78,3 +78,9 @@ end
 function wa.GetLogicById(id)
     return wa.Logic[id];
 end
+
+function wa.PrintRegisteredLogic()
+    for name, info in pairs(logicRegistry) do
+        print(string.format("%s (%s) - v%d", name, info.id, info.version));
+    end
+end

@@ -8,7 +8,7 @@ local logicVersion = 1;
 
 local versionDisplay = {
     ["id"] = logicId,
-    ["name"] = "OCT Version Checker",
+    ["name"] = logicName,
     ["version"] = logicVersion,
 }
 
