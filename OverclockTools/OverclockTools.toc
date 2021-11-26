@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00005
+## Version: 00007
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
@@ -23,6 +23,8 @@ CharacterExport/CharacterExport.lua
 CharacterExport/CharacterExportFrame.lua
 
 WeakAuras/Core.lua
+WeakAuras/Registry.lua
+WeakAuras/Logic/VersionDisplay.lua
 
 Core.lua
 

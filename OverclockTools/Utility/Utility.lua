@@ -195,4 +195,63 @@ function Utility.EncodeBase64(data)
     end)..({ '', '==', '=' })[#data%3+1])
 end
 
+function Utility.LoopGroup()
+  -- WA_IterateGroupMembers
+  local unit = (not forceParty and IsInRaid()) and 'raid' or 'party'
+  local numGroupMembers = unit == 'party' and GetNumSubgroupMembers() or GetNumGroupMembers()
+  local i = reversed and numGroupMembers or (unit == 'party' and 0 or 1)
+  return function()
+    local ret
+    if i == 0 and unit == 'party' then
+      ret = 'player'
+    elseif i <= numGroupMembers and i > 0 then
+      ret = unit .. i
+    end
+    i = i + (reversed and -1 or 1)
+    return ret
+  end
+end
+
+function Utility.ColorName(unit)
+  -- WA_ClassColorName
+  if unit and UnitExists(unit) then
+    local name = UnitName(unit)
+    local _, class = UnitClass(unit)
+    if not class then
+      return name
+    else
+      local classData = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
+      local coloredName = ("|c%s%s|r"):format(classData.colorStr, name)
+      return coloredName
+    end
+  else
+    return "" -- ¯\_(ツ)_/¯
+  end
+end
+
+function Utility.GetUnitAura(unit, spell, filter)
+  -- WA_GetUnitAura
+  local name, icon, count, debuffType, duration, expirationTime, source, isStealable, nameplateShowPersonal, spellId, canApplyAura, isBossDebuff, castByPlayer, nameplateShowAll, timeMod = WA_GetUnitAuraBase(unit, spell, filter)
+  if spellId then
+    local durationNew, expirationTimeNew = LCD:GetAuraDurationByUnit(unit, spellId, source, name)
+    if duration == 0 and durationNew then
+        duration = durationNew
+        expirationTime = expirationTimeNew
+    end
+  end
+  return name, icon, count, debuffType, duration, expirationTime, source, isStealable, nameplateShowPersonal, spellId, canApplyAura, isBossDebuff, castByPlayer, nameplateShowAll, timeMod
+end
+
+function Utility.GetUnitBuff(unit, spell, filter)
+  -- WA_GetUnitBuff
+  filter = filter and filter.."|HELPFUL" or "HELPFUL"
+  return Utility.GetUnitAura(unit, spell, filter)
+end
+
+function Utility.GetUnitDebuff(unit, spell, filter)
+  -- WA_GetUnitDebuff
+  filter = filter and filter.."|HARMFUL" or "HARMFUL"
+  return Utility.GetUnitAura(unit, spell, filter)
+end
+
 oct.Utility = Utility;

@@ -1,9 +1,25 @@
 local oct = OverclockTools;
 local Utility = oct.Utility;
-local wa = {};
+local wa = {
+    ["Logic"] = {}
+};
 
-function wa.SendData(data, where)
+function wa.isPresent()
+    -- Stub swap would be more efficient, have table of empty fns, swap it in when WAs is present
+    if (oct.Cache.WeakAurasIsPresent) then
+        return oct.Cache.WeakAurasIsPresent
+    else
+        oct.Cache.WeakAurasIsPresent = WeakAuras;
+        return oct.Cache.WeakAurasIsPresent;
+    end
+end
+
+function wa.SendData(data, where, channel)
     if (data ~= nil) then
+        if (channel == nil) then
+            channel = "OVERCLOCK_WA"
+        end
+
         local Comm = LibStub:GetLibrary("AceComm-3.0")
         local LibDeflate = LibStub:GetLibrary("LibDeflate")
         local LibSerialize = LibStub("LibSerialize")
@@ -13,16 +29,14 @@ function wa.SendData(data, where)
         local encoded = LibDeflate:EncodeForWoWAddonChannel(compressed)
 
         local to = nil;
-        if (UnitInRaid("player") and where == "RAID") then
-            to = where;
-        end
-
-        if (UnitInParty("player") and where == "PARTY") then
-            to = where;
+        if (UnitInRaid("player") and (where == "RAID" or where == "GROUP")) then
+            to = "RAID";
+        elseif (UnitInParty("player") and (where == "PARTY" or where ==  "GROUP")) then
+            to = "PARTY";
         end
 
         if (to ~= nil) then
-            Comm:SendCommMessage("OVERCLOCK_WA", encoded, to);
+            Comm:SendCommMessage(channel, encoded, to);
         end
     end
 end
@@ -50,5 +64,7 @@ function wa.GetData(key)
     end
     return nil;
 end
+
+
 
 oct.WeakAuras = wa;

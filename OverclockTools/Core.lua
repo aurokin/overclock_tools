@@ -115,14 +115,13 @@ function oct:ChatComm(prefix, input, distribution, sender)
 
     if (prefix == "OverclockTools") then
       if (data ~= nil and data["id"] ~= nil) then
-          if (data["id"] == "SEND_INFO") then
+          if (data["id"] == "GET_OCT_INFO" and data["targetId"] ~= nil) then
             -- Gather Data To Be Sent
-          elseif (data["id"] == "RECEIVE_INFO") then
-            -- Updates Data Saved
-            -- Updates Display If Open
+            oct.WeakAuras.SendInfoForWA(data["targetId"]);
           end
       end
     elseif (prefix == "OVERCLOCK_WA") then
+      -- Use WeakAuras is Present Fn
       if (data ~= nil and data["id"] ~= nil and WeakAuras ~= nil) then
         WeakAuras.ScanEvents(data["id"], data);  
       end
