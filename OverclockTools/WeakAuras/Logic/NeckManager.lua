@@ -51,10 +51,11 @@ function neckManager.resetState(env, wagoVersion)
     env.currentKeys = {};
     env.playerNeckState = {};
     env.groupNeckState = {};
+    env.cdTimers = {};
 end
 
 function neckManager.trigger(env, s, e, ...)
-    -- OC_NECK_INFO, PLAYER_ENTERING_WORLD, OC_UPDATE_NECK_INFO, GROUP_ROSTER_UPDATE, PLAYER_EQUIPMENT_CHANGED, CLEU:SPELL_CAST_SUCCESS, CLEU:SPELL_AURA_REMOVED, CLEU:UNIT_DIED, OC_NECK_STATE_UPDATE
+    -- OC_NECK_INFO, PLAYER_ENTERING_WORLD, OC_UPDATE_NECK_INFO, GROUP_ROSTER_UPDATE, PLAYER_EQUIPMENT_CHANGED, CLEU:SPELL_CAST_SUCCESS, CLEU:SPELL_AURA_REMOVED, CLEU:UNIT_DIED, OC_NECK_STATE_UPDATE, OC_NECK_READY
     if (e == "OC_NECK_INFO") then
         -- Receieved Update
         local data = select(1, ...);
@@ -67,7 +68,7 @@ function neckManager.trigger(env, s, e, ...)
         local isInitialLogin = select(1, ...);
 
         if (isInitialLogin ~= nil) then
-            -- Reload or ZoneIn [Perhaps Load From Backup?]
+            -- Login or Reload, ZONE_CHANGED_NEW_AREA for ReZone
             neckManager.askForNeckState()
         end
     elseif (e == "OC_UPDATE_NECK_INFO") then
@@ -120,6 +121,12 @@ function neckManager.trigger(env, s, e, ...)
                     WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
                 end
             end
+        end
+    elseif (e == "OC_NECK_READY") then
+        local itemId = select(1, ...);
+        if (itemId ~= nil) then
+            env.cdTimers[itemId] = nil;
+            WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
         end
     elseif (e == "OC_NECK_STATE_UPDATE") then
         -- Edit State
@@ -207,6 +214,12 @@ function neckManager.getStateForNeck(env, neckKey)
     local isReady = cooldown == 0;
     if (not isReady) then
         whenReady = cooldown + cdDuration - GetTime();
+        if (env.cdTimers[neckId] == nil) then
+            C_Timer.After(whenReady + 0.1, function()
+                WeakAuras.ScanEvents("OC_NECK_READY", neckId);
+            end)
+            env.cdTimers[neckId] = true;
+        end
     end
     local isActive = false;
     local activeLeft = 0;
@@ -264,6 +277,7 @@ function neckManager.getStateForNecks(env)
 end
 
 function neckManager.buildStateAndSend(env, forced)
+    -- If Forced, If State Cached, Do We Need To Rebuild?
     local hasUpdated = neckManager.getStateForNecks(env);
     if (hasUpdated or forced) then
         local name = UnitName("player");
@@ -319,15 +333,18 @@ function neckManager.addNeckToState(env, s, info, neckKey, order)
 
     local curNeckState = info["neckState"][neckKey];
     local dbNeckInfo = neckInfo[neckKey];
+
+    local index = ((order - 1) * 3) + dbNeckInfo.order;
     
     local newNeckState = {
         show = true,
         changed = true,
         icon = dbNeckInfo.icon,
-        index = ((order - 1) * 3) + dbNeckInfo.order,
+        index = index,
         autoHide = false,
         isFirst = dbNeckInfo.order == 1,
         name = info["coloredName"],
+        progressType = "timed",
     }
 
     for prop, value in pairs(curNeckState) do
@@ -335,11 +352,10 @@ function neckManager.addNeckToState(env, s, info, neckKey, order)
     end
 
     if (not newNeckState["hasItem"] or newNeckState["isReady"]) then
-        newNeckState["progressType"] = "static";
-        newNeckState["value"] = 1;
-        newNeckState["total"] = 1;
+        -- Should be static, but WAs has a bug
+        newNeckState["duration"] = 1;
+        newNeckState["expirationTime"] = GetTime();
     else
-        newNeckState["progressType"] = "timed";
         local now = GetTime();
         if (newNeckState["isActive"]) then
             newNeckState["duration"] = newNeckState["activeDuration"];
@@ -360,7 +376,6 @@ function neckManager.addNeckToState(env, s, info, neckKey, order)
             end
         end
     end
-
 
     -- For Debugging Purposes
     -- updated = true;
