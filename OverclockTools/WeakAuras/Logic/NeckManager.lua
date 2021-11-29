@@ -67,10 +67,8 @@ function neckManager.trigger(env, s, e, ...)
     elseif (e == "PLAYER_ENTERING_WORLD") then
         local isInitialLogin = select(1, ...);
 
-        if (isInitialLogin ~= nil) then
-            -- Login or Reload, ZONE_CHANGED_NEW_AREA for ReZone
-            neckManager.askForNeckState()
-        end
+        -- Should handle Logging In, Reloading, Closing WAs, ZONE_CHANGED_NEW_AREA for moving zones
+        neckManager.askForNeckState()
     elseif (e == "OC_UPDATE_NECK_INFO") then
         local data = select(1, ...);
         if (data ~= nil) then
@@ -85,8 +83,8 @@ function neckManager.trigger(env, s, e, ...)
             removed = neckManager.removePlayersWhoLeft(env)
         end
         if (oldGroup == nil or oldGroup ~= env.currentGroup) then
-            -- Closed WAs or Group Has Changed or Converted To Raid
-            neckManager.askForNeckState()
+            -- Group Has Changed or Converted To Raid
+            neckManager.askForNeckState();
         end
 
         if (removed) then
@@ -197,8 +195,10 @@ function neckManager.setCurrentGroup(env)
     if (index ~= nil) then
         local _, _, newGroup = GetRaidRosterInfo(index);
         env.currentGroup = newGroup;
-    else
+    elseif (UnitInParty("player")) then
         env.currentGroup = 0;
+    else
+        env.currentGroup = nil;
     end
 end
 
