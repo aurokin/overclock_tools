@@ -26,8 +26,8 @@ WeakAuras/Core.lua
 WeakAuras/Registry.lua
 WeakAuras/Logic/VersionDisplay.lua
 WeakAuras/Logic/NeckManager.lua
-WeakAuras/Logic/Data/SpeedrunTimerData.lua
 WeakAuras/Logic/SpeedrunTimer.lua
+WeakAuras/Logic/Data/SpeedrunTimerData.lua
 
 Core.lua
 

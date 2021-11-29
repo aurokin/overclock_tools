@@ -1,0 +1,271 @@
+local oct = OverclockTools;
+local constants = oct.Constants;
+local wa = oct.WeakAuras
+
+local bannedSpells = {
+    [35915] = true, -- Molten Armor
+    [14325] = true, -- Hunter's Mark
+    [25596] = true, -- Mind Soothe
+    [26995] = true, -- Soothe Animal
+    [10909] = true, -- Mind Vision
+    [37935] = true, -- Cleaning Field
+}
+
+local zonesDb = {
+    -- SSC
+    [332] = {
+        ["zoneName"] = "SSC",
+        ["zoneIcon"] = 17751,
+        ["special"] = {
+            ["console"] = {
+                ["displayId"] = 17751,
+                ["name"] = "Consoles",
+                ["amount"] = 5,
+                ["order"] = 1,
+                ["emote"] = "You hear the sound of giant gears churning to life below the depths..."
+            }
+        },
+        ["bosses"] = {
+            ["lurker"] = {
+                ["id"] = 21217,
+                ["displayId"] = 20216,
+                ["name"] = "The Lurker Below",
+                ["order"] = 1,
+            },
+            ["hydross"] = {
+                ["id"] = 21216,
+                ["displayId"] = 20162,                
+                ["name"] = "Hydross the Unstable",
+                ["order"] = 2,
+            },
+            ["leo"] = {
+                ["id"] = 21215,
+                ["displayId"] = 20514,                
+                ["name"] = "Leotheras the Blind",
+                ["order"] = 3,
+            },
+            ["flk"] = {
+                ["id"] = 21214,
+                ["displayId"] = 20662,
+                ["name"] = "Fathom-Lord Karathress",
+                ["order"] = 4,
+            },
+            ["tide"] = {
+                ["id"] = 21213,
+                ["displayId"] = 20739,
+                ["name"] = "Morogrim Tidewalker",
+                ["order"] = 5,
+            },
+            ["vashj"] = {
+                ["id"] = 21212,
+                ["displayId"] = 20748,
+                ["name"] = "Lady Vashj",
+                ["order"] = 6,
+            }
+        },
+        ["trash"] = {
+            ["colossus"] = {
+                ["ids"] = {
+                    [21251] = true,
+                },
+                ["name"] = "Underbog Colossus",
+                ["amount"] = 6,
+                ["order"] = 1,
+                ["displayId"] = 20812,
+            },
+            ["shatterer"] = {
+                ["ids"] = {
+                    [21301] = true,
+                },
+                ["name"] = "Coilfang Shatterers",
+                ["amount"] = 14,
+                ["order"] = 2,
+                ["displayId"] = 20205,
+            },
+            ["tidecaller"] = {
+                ["ids"] = {
+                    [21229] = true,
+                },
+                ["name"] = "Greyheart Tidecallers",
+                ["amount"] = 16,
+                ["order"] = 3,
+                ["displayId"] = 20640,
+            },
+            ["witch"] = {
+                ["ids"] = {
+                    [21299] = true,
+                },
+                ["name"] = "Coilfang Fathom-Witches",
+                ["amount"] = 6,
+                ["order"] = 4,
+                ["displayId"] = 20641,
+            },
+            ["murloc"] = {
+                ["ids"] = {
+                    [21224] = true,
+                    [21225] = true,
+                    [21226] = true,
+                    [21227] = true,
+                    [21228] = true,
+                },
+                ["name"] = "Murlocs",
+                ["amount"] = 20,
+                ["order"] = 5,
+                ["displayId"] = 5293,
+            },
+            ["honor"] = {
+                ["ids"] = {
+                    [21218] = true,
+                },
+                ["name"] = "Vashj'ir Honor Guards",
+                ["amount"] = 6,
+                ["order"] = 6,  
+                ["displayId"] = 20200,              
+            }
+        },
+        ["starters"] = {
+            [21217] = true, -- Lurker
+            [21216] = true, -- Hydross
+            -- Need Stuff from Shatter Pack
+            -- Need Stuff from Tide Pack
+        },
+        ["version"] = 1,
+    },
+    -- TK
+    [334] = {
+        ["zoneName"] = "TK",
+        ["zoneIcon"] = 135739,
+        ["special"] = {},
+        ["bosses"] = {
+            ["solarian"] = {
+                ["id"] = 18805,
+                ["displayId"] = 18239,
+                ["name"] = "High Astromancer Solarion",
+                ["order"] = 1,
+            },
+            ["alar"] = {
+                ["id"] = 19514,
+                ["displayId"] = 18945,
+                ["name"] = "Al'ar",
+                ["order"] = 2,
+            },
+            ["void"] = {
+                ["id"] = 19516,
+                ["displayId"] = 18951,
+                ["name"] = "Void Reaver",
+                ["order"] = 3,
+            },
+            ["kael"] = {
+                ["id"] = 19622,
+                ["displayId"] = 20023,
+                ["name"] = "Kael'thas Sunstrider",
+                ["order"] = 4,
+            },
+        },
+        ["trash"] = {
+            ["legionnaire"] = {
+                ["ids"] = {
+                    [20031] = true,
+                },
+                ["name"] = "Bloodwarder Legionnaire",
+                ["amount"] = 11,
+                ["order"] = 1,
+                ["displayId"] = 19386,
+            },
+            ["vindicator"] = {
+                ["ids"] = {
+                    [20032] = true,
+                },
+                ["name"] = "Bloodwarder Vindicator",
+                ["amount"] = 3,
+                ["order"] = 2,
+                ["displayId"] = 19388,
+            },
+            ["squire"] = {
+                ["ids"] = {
+                    [20036] = true,
+                },
+                ["name"] = "Bloodwarder Squire",
+                ["amount"] = 12,
+                ["order"] = 3,
+                ["displayId"] = 19394,
+            },
+            ["falconer"] = {
+                ["ids"] = {
+                    [20037] = true,
+                },
+                ["name"] = "Tempest Falconer",
+                ["amount"] = 4,
+                ["order"] = 4,
+                ["displayId"] = 19398,
+            },
+            ["hawk"] = {
+                ["ids"] = {
+                    [20039] = true,
+                },
+                ["name"] = "Phoenix-Hawk",
+                ["amount"] = 4,
+                ["order"] = 5,
+                ["displayId"] = 19299,
+            },
+            ["devastator"] = {
+                ["ids"] = {
+                    [20040] = true,
+                },
+                ["name"] = "Crystalcore Devastator",
+                ["amount"] = 4,
+                ["order"] = 6,
+                ["displayId"] = 19410,
+            },
+            ["sentinel"] = {
+                ["ids"] = {
+                    [20041] = true,
+                },
+                ["name"] = "Crystalcore Sentinel",
+                ["amount"] = 10,
+                ["order"] = 7,
+                ["displayId"] = 19300,
+            },
+            ["lord"] = {
+                ["ids"] = {
+                    [20046] = true,
+                },
+                ["name"] = "Astromancer Lord",
+                ["amount"] = 1,
+                ["order"] = 8,
+                ["displayId"] = 19423,
+            },
+            ["scryer"] = {
+                ["ids"] = {
+                    [20045] = true,
+                },
+                ["name"] = "Nether Scryer",
+                ["amount"] = 2,
+                ["order"] = 9,
+                ["displayId"] = 19474,
+            },
+            ["mage"] = {
+                ["ids"] = {
+                    [20047] = true,
+                },
+                ["name"] = "Crimson Hand Battle Mage",
+                ["amount"] = 4,
+                ["order"] = 10,
+                ["displayId"] = 19499,
+            },
+        },
+        ["starters"] = {
+            [20034] = true, -- Star Scryer
+            [20032] = true, -- Bloodwarder Vindicator
+            [20031] = true, -- Bloodwarder Legionnaire
+            [20033] = true, -- Astromancer
+            [20036] = true, -- Bloodwarder Squire
+            [20035] = true, -- Bloodwarder Marshal
+        },
+        ["version"] = 1,
+    }
+}
+
+local logic = wa.GetLogicById("OCT_SpeedrunTimer");
+logic.bannedSpells = bannedSpells;
+logic.zonesDb = zonesDb;
