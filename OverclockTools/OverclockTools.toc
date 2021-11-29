@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00008
+## Version: 00010
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
@@ -26,6 +26,8 @@ WeakAuras/Core.lua
 WeakAuras/Registry.lua
 WeakAuras/Logic/VersionDisplay.lua
 WeakAuras/Logic/NeckManager.lua
+WeakAuras/Logic/Data/SpeedrunTimerData.lua
+WeakAuras/Logic/SpeedrunTimer.lua
 
 Core.lua
 
