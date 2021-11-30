@@ -94,6 +94,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             if (freshZone and not UnitIsGhost("player")) then
                 -- Setup Fresh State
                 -- Ask For Current Run From Others
+                print("Block 1");
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             else
@@ -101,6 +102,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                 -- Check Saved Cache for CurrentRun If Valid Zone
                 -- Wipe Saved Cache for CurrentRun If Invalid Zone
                 -- Ask For Current Run From Others
+                print("Block 2");
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
@@ -108,6 +110,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             -- Closing WA's
             -- Load from Saved Cache
             if (speedrunTimer.loadZone(zoneId) ~= nil) then
+                print("Block 3")
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
@@ -124,6 +127,7 @@ function speedrunTimer.trigger(env, s, e, ...)
         local run = select(1, ...);
         if (run ~= nil and not UnitIsGhost("player")) then
             local zoneId = C_Map.GetBestMapForUnit("player");
+            print("Block 4");
             speedrunTimer.setupRunState(env, zoneId, false);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
         end
@@ -131,17 +135,21 @@ function speedrunTimer.trigger(env, s, e, ...)
         local run = select(1, ...);
         if (run ~= nil) then
             local zoneId = C_Map.GetBestMapForUnit("player");
+            print("Block 5");
             speedrunTimer.setupRunState(env, zoneId, true);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", true);
         end
     elseif (e == "OC_SPLITS_FORCE_RESET_RAID") then
         -- Send Data Event To Raid for OC_SPLITS_FORCE_RESET
-        local data = {
-            ["id"] = "OC_SPLITS_FORCE_RESET",
-            ["forced"] = true,
-        }
-        -- Send Data
-        wa.SendData(data, "RAID");
+        local run = select(1, ...);
+        if (run ~= nil) then
+            local data = {
+                ["id"] = "OC_SPLITS_FORCE_RESET",
+                ["forced"] = true,
+            }
+            -- Send Data
+            wa.SendData(data, "RAID");
+        end
     elseif (e == "OC_SPLITS_UPDATE") then
         local forced = select(1, ...);
         if (forced ~= nil) then
