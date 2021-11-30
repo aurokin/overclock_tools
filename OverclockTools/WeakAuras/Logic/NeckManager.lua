@@ -226,7 +226,7 @@ function neckManager.getStateForNeck(env, neckKey)
     if (isEquipped and not isReady)  then
         local _, _, _, _, activeDuration, expTime, source = util.GetUnitBuff("player", neckBuffId)
         if (source ~= nil) then
-            isActive = source == "player";
+            isActive = UnitGUID(source) == UnitGUID("player");
             activeLeft = expTime - GetTime();
         end
     end
