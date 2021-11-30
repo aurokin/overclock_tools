@@ -104,7 +104,8 @@ function neckManager.trigger(env, s, e, ...)
                 local spellId = select(12, ...);
                 if (guid == sourceGUID and buffIds[spellId] ~= nil) then
                     -- Need to verify spell_cast_success is the same as the buff id
-                    WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
+                    util.DebugPrint(string.format("Neck Casted By You - %d", spellId));
+                    C_Timer.After(0.1, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
                 end
             elseif (subEvent == "SPELL_AURA_REMOVED") then
                 local destGUID = select(8, ...);
@@ -222,11 +223,13 @@ function neckManager.getStateForNeck(env, neckKey)
         end
     end
     local isActive = false;
+    local activeDuration = 0;
     local activeLeft = 0;
-    if (isEquipped and not isReady)  then
-        local _, _, _, _, activeDuration, expTime, source = util.GetUnitBuff("player", neckBuffId)
+    if (isEquipped)  then
+        local _, _, _, _, activeDur, expTime, source = util.GetUnitBuff("player", neckBuffId)
         if (source ~= nil) then
             isActive = UnitGUID(source) == UnitGUID("player");
+            activeDuration = activeDur;
             activeLeft = expTime - GetTime();
         end
     end
@@ -351,7 +354,7 @@ function neckManager.addNeckToState(env, s, info, neckKey, order)
         newNeckState[prop] = value;
     end
 
-    if (not newNeckState["hasItem"] or newNeckState["isReady"]) then
+    if (not newNeckState["hasItem"] or (newNeckState["isReady"] and not newNeckState["isActive"])) then
         -- Should be static, but WAs has a bug
         newNeckState["duration"] = 1;
         newNeckState["expirationTime"] = GetTime();
