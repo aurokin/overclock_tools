@@ -4,7 +4,7 @@ local util = oct.Utility;
 
 local logicId = "OCT_SpeedrunTimer";
 local logicName = "OCT Speedrun Timer";
-local logicVersion = 2;
+local logicVersion = 3;
 
 local speedrunTimer = {
     ["id"] = logicId,
@@ -71,13 +71,13 @@ function speedrunTimer.trigger(env, s, e, ...)
                     if (speedrunTimer.bannedSpells[spellId] ~= nil) then
                         validStart = false;
                     else
-                        print(spellId);
+                        util.DebugPrint(string.format("%d - Valid SpellId For Starting Run", spellId));
                     end
                 end
                 if (validStart) then
-                    print(e);
-                    print(sourceId);
-                    print(destId);
+                    util.DebugPrint(string.format("%s - Valid Start", subEvent));
+                    util.DebugPrint(sourceId);
+                    util.DebugPrint(destId);
                     env.runStarted = true;
                     env.currentRun["startTime"] = GetTime();
                     WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
@@ -94,7 +94,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             if (freshZone and not UnitIsGhost("player")) then
                 -- Setup Fresh State
                 -- Ask For Current Run From Others
-                print("Block 1");
+                util.DebugPrint(string.format("%s - Fresh Zone and Not Ghost", e));
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             else
@@ -102,7 +102,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                 -- Check Saved Cache for CurrentRun If Valid Zone
                 -- Wipe Saved Cache for CurrentRun If Invalid Zone
                 -- Ask For Current Run From Others
-                print("Block 2");
+                util.DebugPrint(string.format("%s - Login or Reload", e));
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
@@ -110,7 +110,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             -- Closing WA's
             -- Load from Saved Cache
             if (speedrunTimer.loadZone(zoneId) ~= nil) then
-                print("Block 3")
+                util.DebugPrint(string.format("%s - Closing WAs", e));
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
@@ -127,15 +127,15 @@ function speedrunTimer.trigger(env, s, e, ...)
         local run = select(1, ...);
         if (run ~= nil and not UnitIsGhost("player")) then
             local zoneId = C_Map.GetBestMapForUnit("player");
-            print("Block 4");
+            util.DebugPrint(e);
             speedrunTimer.setupRunState(env, zoneId, false);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
         end
     elseif (e == "OC_SPLITS_FORCE_RESET") then
         local run = select(1, ...);
-        if (run ~= nil) then
+        if (run ~= nil and (run == true or (type(run) == "table" and run.logicVersion ~= nil))) then
             local zoneId = C_Map.GetBestMapForUnit("player");
-            print("Block 5");
+            util.DebugPrint(e);
             speedrunTimer.setupRunState(env, zoneId, true);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", true);
         end
@@ -146,6 +146,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             local data = {
                 ["id"] = "OC_SPLITS_FORCE_RESET",
                 ["forced"] = true,
+                ["logicVersion"] = logicVersion,
             }
             -- Send Data
             wa.SendData(data, "RAID");
