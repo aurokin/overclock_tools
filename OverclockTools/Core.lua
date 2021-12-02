@@ -14,17 +14,21 @@ function oct:OnEnable()
     -- Called when the addon is enabled
     -- Register Events
     C_ChatInfo.RegisterAddonMessagePrefix("OverclockTools");
+    C_ChatInfo.RegisterAddonMessagePrefix("OVERCLOCK_WA");
+
+    self:RegisterEvent("BAG_UPDATE");
+    self:RegisterEvent("BANKFRAME_OPENED");
+    self:RegisterEvent("BANKFRAME_CLOSED");
     self:RegisterEvent("CHAT_MSG_LOOT");
-    self:RegisterEvent("GOSSIP_SHOW");
-    self:RegisterEvent("PLAYER_ENTERING_WORLD")
-    self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-    self:RegisterEvent("BANKFRAME_OPENED")
-    self:RegisterEvent("BANKFRAME_CLOSED")
-    self:RegisterEvent("BAG_UPDATE")
-    self:RegisterEvent("CRAFT_SHOW")
+    self:RegisterEvent("CRAFT_SHOW");
+    self:RegisterEvent("GROUP_JOINED");
+    self:RegisterEvent("LEARNED_SPELL_IN_TAB");
+    self:RegisterEvent("PLAYER_ENTERING_WORLD");
     self:RegisterEvent("TRADE_SKILL_SHOW")
+    
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
+
     self:RegisterComm("OverclockTools", "ChatComm");
     self:RegisterComm("OVERCLOCK_WA", "ChatComm");
 
@@ -38,22 +42,12 @@ function oct:OnDisable()
   -- Called when the addon is disabled
 end
 
-function oct:CHAT_MSG_LOOT(e, str)
-  -- CHAT MSG LOOT
-  oct.LootCollector.parseLoot(str);
+function oct:BAG_UPDATE()
+  if (oct.State.BankOpen) then
+    oct.Bank.ScanBank();
+  end
 end
 
-function oct:PLAYER_ENTERING_WORLD()
-  -- Player Entering World
-end
-
-function oct:GOSSIP_SHOW()
-  -- Gossip Code
-end
-
-function oct:ZONE_CHANGED_NEW_AREA()
-  -- Zone Changed New Area
-end
 
 function oct:BANKFRAME_OPENED()
   oct.State.BankOpen = true;
@@ -64,26 +58,41 @@ function oct:BANKFRAME_CLOSED()
   oct.State.BankOpen = false;
 end
 
-function oct:BAG_UPDATE()
-  if (oct.State.BankOpen) then
-    oct.Bank.ScanBank();
-  end
-end
 
-function oct:CRAFT_SHOW()
-  self:ScheduleTimer("CRAFT_SCAN", 0.5)
-end
-
-function oct:TRADE_SKILL_SHOW()
-  self:ScheduleTimer("TRADE_SKILL_SCAN", 0.5)
+function oct:CHAT_MSG_LOOT(e, str)
+  -- CHAT MSG LOOT
+  oct.LootCollector.parseLoot(str);
 end
 
 function oct:CRAFT_SCAN()
   oct.TradeSkill.ScanCrafts();
 end
 
+function oct:CRAFT_SHOW()
+  self:ScheduleTimer("CRAFT_SCAN", 0.5)
+end
+
+function oct:GROUP_JOINED()
+  -- Player Entering World
+  oct.SpecSync.GROUP_JOINED();
+end
+
+function oct:PLAYER_ENTERING_WORLD()
+  -- Player Entering World
+  oct.SpecSync.PLAYER_ENTERING_WORLD();
+end
+
+function oct:LEARNED_SPELL_IN_TAB()
+  -- Player Entering World
+  oct.SpecSync.LEARNED_SPELL_IN_TAB();
+end
+
 function oct:TRADE_SKILL_SCAN()
   oct.TradeSkill.ScanSkills();
+end
+
+function oct:TRADE_SKILL_SHOW()
+  self:ScheduleTimer("TRADE_SKILL_SCAN", 0.5)
 end
 
 function oct:ChatCommand(input)
@@ -118,6 +127,10 @@ function oct:ChatComm(prefix, input, distribution, sender)
           if (data["id"] == "GET_OCT_INFO" and data["targetId"] ~= nil) then
             -- Gather Data To Be Sent
             oct.WeakAuras.SendInfoForWA(data["targetId"]);
+          elseif (data["id"] == "SPEC_SYNC_REQUEST") then
+              oct.SpecSync.sendRole(true);
+          elseif (data["id"] == "SPEC_SYNC_ROLE") then
+            oct.SpecSync.receiveRole(data)
           end
       end
     elseif (prefix == "OVERCLOCK_WA") then

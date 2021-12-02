@@ -24,6 +24,9 @@ CharacterExport/CharacterExportFrame.lua
 
 WeakAuras/Core.lua
 WeakAuras/Registry.lua
+
+Modules/SpecSync.lua
+
 WeakAuras/Logic/VersionDisplay.lua
 WeakAuras/Logic/NeckManager.lua
 WeakAuras/Logic/SpeedrunTimer.lua

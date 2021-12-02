@@ -4,7 +4,7 @@ local util = oct.Utility;
 
 local logicId = "OCT_NeckManager";
 local logicName = "OCT Neck Manager";
-local logicVersion = 1;
+local logicVersion = 4;
 
 local neckManager = {
     ["id"] = logicId,
@@ -105,7 +105,7 @@ function neckManager.trigger(env, s, e, ...)
                 if (guid == sourceGUID and buffIds[spellId] ~= nil) then
                     -- Need to verify spell_cast_success is the same as the buff id
                     util.DebugPrint(string.format("Neck Casted By You - %d", spellId));
-                    C_Timer.After(0.1, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
+                    C_Timer.After(0.5, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
                 end
             elseif (subEvent == "SPELL_AURA_REMOVED") then
                 local destGUID = select(8, ...);
@@ -216,7 +216,7 @@ function neckManager.getStateForNeck(env, neckKey)
     if (not isReady) then
         whenReady = cooldown + cdDuration - GetTime();
         if (env.cdTimers[neckId] == nil) then
-            C_Timer.After(whenReady + 0.1, function()
+            C_Timer.After(whenReady + 0.2, function()
                 WeakAuras.ScanEvents("OC_NECK_READY", neckId);
             end)
             env.cdTimers[neckId] = true;

@@ -6,10 +6,10 @@ local wa = {
 
 function wa.isPresent()
     -- Stub swap would be more efficient, have table of empty fns, swap it in when WAs is present
-    if (oct.Cache.WeakAurasIsPresent) then
+    if (oct.Cache.WeakAurasIsPresent ~= nil) then
         return oct.Cache.WeakAurasIsPresent
     else
-        oct.Cache.WeakAurasIsPresent = WeakAuras;
+        oct.Cache.WeakAurasIsPresent = WeakAuras ~= nil;
         return oct.Cache.WeakAurasIsPresent;
     end
 end

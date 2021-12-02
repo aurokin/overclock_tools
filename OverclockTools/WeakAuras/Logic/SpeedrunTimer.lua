@@ -4,7 +4,7 @@ local util = oct.Utility;
 
 local logicId = "OCT_SpeedrunTimer";
 local logicName = "OCT Speedrun Timer";
-local logicVersion = 3;
+local logicVersion = 4;
 
 local speedrunTimer = {
     ["id"] = logicId,
@@ -13,6 +13,7 @@ local speedrunTimer = {
 }
 
 local baseKey = "ocSplits";
+local currentRunStartedKey = string.format("%s-curRunStart", baseKey);
 local currentRunKey = string.format("%s-curRun", baseKey);
 local currentZoneKey = string.format("%s-curZone", baseKey);
 local splitsKey = string.format("%s-splits", baseKey);
@@ -31,6 +32,7 @@ speedrunTimer.resetState = function(env, octReset, wagoVersion)
     env.splits = {};
     
     if (octReset) then
+        wa.SaveData(currentRunStartedKey, nil);
         wa.SaveData(currentRunKey, nil);
         wa.SaveData(currentZoneKey, nil);
     end
@@ -53,7 +55,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                 elseif (env.currentRun["trashIds"][destId]) then
                     env.currentRun["trash"][key]["current"] = env.currentRun["trash"][key]["current"] + 1;
                 end
-                speedrunTimer.backupCurrentRun(env.currentRun);
+                speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
         elseif (env.runLoaded and not env.runStarted) then
@@ -80,6 +82,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                     util.DebugPrint(destId);
                     env.runStarted = true;
                     env.currentRun["startTime"] = GetTime();
+                    speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
                     WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
                 end
             end
@@ -383,14 +386,17 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
         
         if (not forced) then
             local run = wa.GetData(currentRunKey);
+            local runStarted = wa.GetData(currentRunStartedKey);
             local zone = wa.GetData(currentZoneKey);
             
-            if (run ~= nil and zone ~= nil and zone["zoneId"] == zoneId) then
+            if (run ~= nil and runStarted ~= nil and zone ~= nil and zone["zoneId"] == zoneId) then
                 backupLoaded = true;
                 env.currentRun = run;
+                env.runStarted = runStarted;
                 env.zoneTbl = zone;
                 speedrunTimer.loadSplits(env, zoneId);
                 env.runLoaded = true;
+                -- loadRunStarted as well, and backup
             end
         end
         
@@ -451,6 +457,7 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
             env.splits = {};
             env.runLoaded = true;
             
+            wa.SaveData(currentRunStartedKey, env.runStarted);
             wa.SaveData(currentRunKey, t);
             wa.SaveData(currentZoneKey, zoneTbl);
             speedrunTimer.loadSplits(env, zoneId);
@@ -471,8 +478,9 @@ speedrunTimer.loadSplits = function(env, zoneId)
     end
 end
 
-speedrunTimer.backupCurrentRun = function(run)
+speedrunTimer.backupCurrentRun = function(run, runStarted)
     wa.SaveData(currentRunKey, run);
+    wa.SaveData(currentRunStartedKey, runStarted)
 end
 
 speedrunTimer.endRun = function(env)
