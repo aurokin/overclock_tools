@@ -74,7 +74,6 @@ function SpecSync.getRole()
         if (roles ~= nil) then
             for role, ids in pairs(roles) do
                 for spellId, enabled in pairs(ids) do
-                    print(spellId);
                     if (enabled and IsSpellKnown(spellId)) then
                         return role;
                     end
