@@ -90,6 +90,7 @@ function SpecSync.receiveRole(data)
         local storedData = SpecSync.updateCache(data);
         -- if (wa.IsPresent()) then (Idk why this isn't working)
         if (WeakAuras ~= nil) then
+            -- Scan Event should only occur when the information is new
             WeakAuras.ScanEvents("OCT_SPEC_SYNC_UPDATE", data["name"], storedData);
         end
     end

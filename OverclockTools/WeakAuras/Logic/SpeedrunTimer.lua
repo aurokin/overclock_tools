@@ -292,7 +292,11 @@ function speedrunTimer.trigger(env, s, e, ...)
                             -- Get End Time From Splits
                             s["timer"]["startFormatted"] = "00:00";
                             -- Calculate From End Time
-                            s["timer"]["endFormatted"] = "60:00";
+                            local endFormatted = "60:00"
+                            if (env.splits["runTime"] ~= nil) then
+                                endFormatted = speedrunTimer.timeToString(env.splits["runTime"]);
+                            end
+                            s["timer"]["endFormatted"] = endFormatted;
                         else
                             local runTime = curRun["endTime"] - curRun["startTime"];
                             local runTimeFormatted = speedrunTimer.timeToString(runTime);
