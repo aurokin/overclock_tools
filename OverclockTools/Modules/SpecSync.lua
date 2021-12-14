@@ -33,7 +33,7 @@ local dpsOnlyClasses = {
 local specIds = {
     ["DRUID"] = {
         [HEALER] = {
-            [16188] = true -- Nature's Swiftness
+            [17116] = true -- Nature's Swiftness
         },
         [TANK] = {
             [33987] = true -- Mangle

@@ -245,7 +245,10 @@ function speedrunTimer.trigger(env, s, e, ...)
                             ["changed"] = true,
                         } 
                     else
-                        complete = false;
+                        --  Complete should only be false if value is < total
+                        if (complete and info["current"] < info["total"]) then
+                            complete = false;
+                        end
                         s[key] = {
                             ["show"] = true,
                             ["changed"] = true,
@@ -518,7 +521,7 @@ speedrunTimer.endRun = function(env)
             end
         end
         
-        if (complete and octPresent and (env.splits["runTime"] == nil or env.splits["runTime"] > splits["runTime"])) then
+        if (complete and (env.splits["runTime"] == nil or env.splits["runTime"] > splits["runTime"])) then
             -- Save Backup
             local splitsDb = wa.GetData(splitsKey);
             if (splitsDb == nil) then
