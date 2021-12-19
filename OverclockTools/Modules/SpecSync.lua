@@ -41,7 +41,7 @@ local specIds = {
     },
     ["PALADIN"] = {
         [HEALER] = {
-            [33073] = true -- Holy Shock
+            [33072] = true -- Holy Shock
         },
         [TANK] = {
             [27179] = true -- Holy Shield
@@ -126,9 +126,14 @@ function SpecSync.updateCache(data)
         ["role"] = data["role"],
     }
 
+    if (state.SpecSync.roles[data["name"]] ~= nil) then
+        state.SpecSync[DPS][data["name"]] = nil;
+        state.SpecSync[HEALER][data["name"]] = nil;
+        state.SpecSync[TANK][data["name"]] = nil;
+    end
+
     state.SpecSync.roles[data["name"]] = storedData;
 
-    -- Need to remove from other caches incase spec updated
     state.SpecSync[data["role"]][data["name"]] = data["class"];
 
     return storedData;
