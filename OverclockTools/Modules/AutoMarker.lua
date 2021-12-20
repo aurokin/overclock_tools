@@ -33,6 +33,10 @@ end
 
 function AutoMarker.loadMarkers()
     local zoneId = C_Map.GetBestMapForUnit("player");
+
+    AutoMarker.resetMarkersInUse();
+    state.AutoMarker.guids = {};
+    
     if (oct.GetAutoMarkerZone(zoneId)) then
         state.AutoMarker.zone = oct.AutoMarker.MarkersByZone.markers[zoneId];
         state.AutoMarker.zoneNoPrio = oct.AutoMarker.MarkersByZone.markersNoPrio[zoneId];
