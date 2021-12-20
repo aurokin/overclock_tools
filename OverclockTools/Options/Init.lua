@@ -7,6 +7,7 @@ function oct.InitOptions()
     profile = {
       DebugMode = false,
       Version = 0,
+      AutoMarkerZones = {},
       LootCollector = {},
       LootLogging = false,
       BankItems = {},
@@ -14,12 +15,17 @@ function oct.InitOptions()
       WeakAurasSaved = {},
     },
   }
+
+  for k, zoneId in ipairs(oct.Data.Raids.Order) do
+    defaults.profile.AutoMarkerZones[zoneId] = false;
+  end
+
   local options = {
     name = "Overclock Tools",
     handler = oct,
     type = "group",
     args = {
-      cms = {
+      cf = {
         name = "Core Features",
         type = "group",
         args = {
@@ -62,8 +68,16 @@ function oct.InitOptions()
           },
         },
       },
+      am = {
+        name = "Auto Marker",
+        type = "group",
+        args = {},
+      }
     },
   };
+
+  oct.CreateAutoMakerOptions(options)
+
   oct.db = LibStub("AceDB-3.0"):New("OcToolsDB", defaults, true);
   LibStub("AceConfig-3.0"):RegisterOptionsTable("OverclockTools", options);
   oct.optionsFrame = LibStub("AceConfigDialog-3.0"):AddToBlizOptions("OverclockTools", "OverclockTools");

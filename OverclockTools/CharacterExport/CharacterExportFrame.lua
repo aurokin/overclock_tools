@@ -18,7 +18,7 @@ function oct.CharacterExport.ShowCharacterExport()
       f:SetLayout("Flow");
   
       local export = oct.CharacterExport.exportCharacter();
-      local text = oct.Utility.EncodeJson(export)
+      local text = oct.Utility.Json.EncodeJson(export)
       local b64 = oct.Utility.EncodeBase64(text);
       local finalExport = "!OCT!" .. b64
       local t = aGUI:Create("MultiLineEditBox");

@@ -49,3 +49,31 @@ end
 function oct.SetWeakAurasSaved(info, value)
   oct.db.profile.WeakAurasSaved = value;
 end
+
+function oct.GetAutoMarkerZone(zoneId)
+  local v = oct.db.profile.AutoMarkerZones[zoneId];
+  if (v == nil) then
+    return false;
+  end
+
+  return v;
+end
+
+function oct.SetAutoMarkerZone(zoneId, value)
+  oct.db.profile.AutoMarkerZones[zoneId] = value;
+end
+
+function oct.CreateAutoMakerOptions(options)
+  for k, zoneId in ipairs(oct.Data.Raids.Order) do
+    local name = oct.Data.Raids.Zone[zoneId];
+    local desc = string.format("Enables %s Auto Marking", name);
+    options.args.am.args[tostring(zoneId)] = {
+      order = k,
+      type = "toggle",
+      name = name,
+      desc = desc,
+      get = function() return oct.GetAutoMarkerZone(zoneId) end,
+      set = function(info, value) oct.SetAutoMarkerZone(zoneId, value) end,
+    }
+  end
+end

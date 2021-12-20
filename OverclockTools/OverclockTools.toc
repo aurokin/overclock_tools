@@ -10,8 +10,11 @@ Embeds.xml
 
 Init.lua
 
+Data/Raids.lua
+
 Utility/Constants.lua
 Utility/Utility.lua
+Utility/Json.lua
 Utility/FrameHelper.lua
 
 LootCollector/LootCollectorFrame.lua
@@ -25,6 +28,8 @@ CharacterExport/CharacterExportFrame.lua
 WeakAuras/Core.lua
 WeakAuras/Registry.lua
 
+Modules/AutoMarker.lua
+Modules/Data/AutoMarkerData.lua
 Modules/SpecSync.lua
 
 WeakAuras/Logic/VersionDisplay.lua

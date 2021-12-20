@@ -20,11 +20,14 @@ function oct:OnEnable()
     self:RegisterEvent("BANKFRAME_OPENED");
     self:RegisterEvent("BANKFRAME_CLOSED");
     self:RegisterEvent("CHAT_MSG_LOOT");
+    self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
     self:RegisterEvent("CRAFT_SHOW");
     self:RegisterEvent("GROUP_JOINED");
     self:RegisterEvent("LEARNED_SPELL_IN_TAB");
     self:RegisterEvent("PLAYER_ENTERING_WORLD");
-    self:RegisterEvent("TRADE_SKILL_SHOW")
+    self:RegisterEvent("TRADE_SKILL_SHOW");
+    self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
+    self:RegisterEvent("ZONE_CHANGED_NEW_AREA");
     
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
@@ -48,7 +51,6 @@ function oct:BAG_UPDATE()
   end
 end
 
-
 function oct:BANKFRAME_OPENED()
   oct.State.BankOpen = true;
   oct.Bank.ScanBank();
@@ -58,10 +60,13 @@ function oct:BANKFRAME_CLOSED()
   oct.State.BankOpen = false;
 end
 
-
 function oct:CHAT_MSG_LOOT(e, str)
   -- CHAT MSG LOOT
   oct.LootCollector.parseLoot(str);
+end
+
+function oct:COMBAT_LOG_EVENT_UNFILTERED(e)
+  oct.AutoMarker.COMBAT_LOG_EVENT_UNFILTERED(e);
 end
 
 function oct:CRAFT_SCAN()
@@ -79,6 +84,7 @@ end
 
 function oct:PLAYER_ENTERING_WORLD()
   -- Player Entering World
+  oct.AutoMarker.PLAYER_ENTERING_WORLD();
   oct.SpecSync.PLAYER_ENTERING_WORLD();
 end
 
@@ -95,8 +101,18 @@ function oct:TRADE_SKILL_SHOW()
   self:ScheduleTimer("TRADE_SKILL_SCAN", 0.5)
 end
 
+function oct:UPDATE_MOUSEOVER_UNIT()
+  oct.AutoMarker.UPDATE_MOUSEOVER_UNIT();
+end
+
+function oct:ZONE_CHANGED_NEW_AREA()
+  oct.AutoMarker.ZONE_CHANGED_NEW_AREA();
+end
+
 function oct:ChatCommand(input)
-  if (string.lower(input) == "debugmode") then
+  if (string.lower(input) == "cam") then
+    oct.AutoMarker.resetMarkersInUse();
+  elseif (string.lower(input) == "debugmode") then
     oct.SetDebugMode(nil, (not oct.GetDebugMode(nil)));
   elseif (string.lower(input) == "ce") then
     oct.CharacterExport.ShowCharacterExport();

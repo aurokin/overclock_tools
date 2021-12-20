@@ -30,7 +30,7 @@ end
 
 function oct.AddOnIsFullyLoaded() 
   -- Update this anytime a file is added
-  if (oct.SpecSync == nil) then
+  if (oct.AutoMarker == nil) then
     oct:Print("ERROR: This update requires restarting your client, please close all WoW Clients and start them again!");
     -- Display Error Box;
     return false;
