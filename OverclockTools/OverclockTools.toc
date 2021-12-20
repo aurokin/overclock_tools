@@ -37,6 +37,8 @@ WeakAuras/Logic/NeckManager.lua
 WeakAuras/Logic/SpeedrunTimer.lua
 WeakAuras/Logic/Data/SpeedrunTimerData.lua
 
+Modules/SettingSync.lua
+
 Core.lua
 
 Options/GettersAndSetters.lua

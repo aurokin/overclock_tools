@@ -144,6 +144,8 @@ function oct:ChatComm(prefix, input, distribution, sender)
           if (data["id"] == "GET_OCT_INFO" and data["targetId"] ~= nil) then
             -- Gather Data To Be Sent
             oct.WeakAuras.SendInfoForWA(data["targetId"]);
+          elseif (data["id"] == "GET_OCT_SETTING" and data["targetId"] ~= nil) then
+            oct.Modules.SettingSync.SendInfoForSetting(data["targetId"]);
           elseif (data["id"] == "SPEC_SYNC_REQUEST") then
               oct.SpecSync.sendRole(true);
           elseif (data["id"] == "SPEC_SYNC_ROLE") then
