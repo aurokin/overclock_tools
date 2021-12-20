@@ -37,6 +37,9 @@ function AutoMarker.loadMarkers()
     AutoMarker.resetMarkersInUse();
     state.AutoMarker.guids = {};
 
+    -- Manipulate Events should really happen here (Well UPDATE_MOUSEOVER_UNIT, and CLEU) (The others should happen based on enabled settings)
+    -- It would be nice if modules could independently register and unregister events
+    -- Event Registry Module Inc -> That will handle all Registering & Unregistering Events
     if (oct.GetAutoMarkerZone(zoneId)) then
         state.AutoMarker.zone = oct.AutoMarker.MarkersByZone.markers[zoneId];
         state.AutoMarker.zoneNoPrio = oct.AutoMarker.MarkersByZone.markersNoPrio[zoneId];
