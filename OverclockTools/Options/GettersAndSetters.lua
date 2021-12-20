@@ -61,6 +61,7 @@ end
 
 function oct.SetAutoMarkerZone(zoneId, value)
   oct.db.profile.AutoMarkerZones[zoneId] = value;
+  oct.AutoMarker.ManipulateEvents();
 end
 
 function oct.CreateAutoMakerOptions(options)

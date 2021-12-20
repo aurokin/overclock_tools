@@ -20,14 +20,14 @@ function oct:OnEnable()
     self:RegisterEvent("BANKFRAME_OPENED");
     self:RegisterEvent("BANKFRAME_CLOSED");
     self:RegisterEvent("CHAT_MSG_LOOT");
-    self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
+    -- self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
     self:RegisterEvent("CRAFT_SHOW");
     self:RegisterEvent("GROUP_JOINED");
     self:RegisterEvent("LEARNED_SPELL_IN_TAB");
     self:RegisterEvent("PLAYER_ENTERING_WORLD");
     self:RegisterEvent("TRADE_SKILL_SHOW");
-    self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
-    self:RegisterEvent("ZONE_CHANGED_NEW_AREA");
+    -- self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
+    -- self:RegisterEvent("ZONE_CHANGED_NEW_AREA");
     
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
@@ -38,6 +38,7 @@ function oct:OnEnable()
     -- Setup AddOn
     oct.InitOptions();
     oct.VersionCheck();
+    oct.AutoMarker.ManipulateEvents();
 
 end
 

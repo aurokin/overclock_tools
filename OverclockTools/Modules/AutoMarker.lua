@@ -36,7 +36,7 @@ function AutoMarker.loadMarkers()
 
     AutoMarker.resetMarkersInUse();
     state.AutoMarker.guids = {};
-    
+
     if (oct.GetAutoMarkerZone(zoneId)) then
         state.AutoMarker.zone = oct.AutoMarker.MarkersByZone.markers[zoneId];
         state.AutoMarker.zoneNoPrio = oct.AutoMarker.MarkersByZone.markersNoPrio[zoneId];
@@ -46,6 +46,29 @@ function AutoMarker.loadMarkers()
         state.AutoMarker.zoneNoPrio = nil;
         state.AutoMarker.loaded = false;
     end
+end
+
+function AutoMarker.ManipulateEvents()
+    local settings = oct.db.profile.AutoMarkerZones;
+    local loadEvents = false;
+    for zoneId, enabled in pairs(settings) do
+        if (enabled) then
+            loadEvents = true;
+        end
+    end
+
+    -- Will need to be re-modeled later
+    if (loadEvents) then
+        oct:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
+        oct:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
+        oct:RegisterEvent("ZONE_CHANGED_NEW_AREA");
+    else
+        oct:UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
+        oct:UnregisterEvent("UPDATE_MOUSEOVER_UNIT");
+        oct:UnregisterEvent("ZONE_CHANGED_NEW_AREA");
+    end
+
+    AutoMarker.loadMarkers()
 end
 
 function AutoMarker.markMob(unit)
@@ -89,7 +112,6 @@ function AutoMarker.COMBAT_LOG_EVENT_UNFILTERED(e)
                 state.AutoMarker.inUse[index] = false;
                 state.AutoMarker.guids[destGUID] = nil;
             end
-            print(destGUID);
         end
     end
 end
