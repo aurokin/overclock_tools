@@ -7,6 +7,10 @@ function oct.InitOptions()
     profile = {
       DebugMode = false,
       Version = 0,
+      AutoAssist = {
+        Healers = false,
+        Tanks = false,
+      },
       AutoMarkerZones = {},
       LootCollector = {},
       LootLogging = false,
@@ -26,6 +30,7 @@ function oct.InitOptions()
     type = "group",
     args = {
       cf = {
+        order = 1,
         name = "Core Features",
         type = "group",
         args = {
@@ -68,7 +73,31 @@ function oct.InitOptions()
           },
         },
       },
+      aa = {
+        order = 2,
+        name = "Auto Assist",
+        type = "group",
+        args = {
+          Healers = {
+            order = 1,
+            name = "Auto Assist Healers",
+            desc = "Auto Assist Healers",
+            type = "toggle",
+            get = oct.GetAutoAssistHealers,
+            set = oct.SetAutoAssistHealers,
+          },
+          Tanks = {
+            order = 2,
+            name = "Auto Assist Tanks",
+            desc = "Auto Assist Tanks",
+            type = "toggle",
+            get = oct.GetAutoAssistTanks,
+            set = oct.SetAutoAssistTanks,
+          },
+        },
+      },
       am = {
+        order = 3,
         name = "Auto Marker",
         type = "group",
         args = {},

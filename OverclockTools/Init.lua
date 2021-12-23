@@ -3,4 +3,5 @@ OverclockTools.AceGUI = LibStub("AceGUI-3.0", true);
 OverclockTools.Cache = {};
 OverclockTools.Data = {};
 OverclockTools.Modules = {};
+OverclockTools.Options = {};
 OverclockTools.State = {};

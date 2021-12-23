@@ -38,6 +38,7 @@ function oct:OnEnable()
     -- Setup AddOn
     oct.InitOptions();
     oct.VersionCheck();
+    oct.Modules.AutoAssist.ManipulateEvents()
     oct.AutoMarker.ManipulateEvents();
 
 end
@@ -87,6 +88,10 @@ function oct:PLAYER_ENTERING_WORLD()
   -- Player Entering World
   oct.AutoMarker.PLAYER_ENTERING_WORLD();
   oct.SpecSync.PLAYER_ENTERING_WORLD();
+end
+
+function oct:PARTY_LEADER_CHANGED()
+  oct.Modules.AutoAssist.PARTY_LEADER_CHANGED();
 end
 
 function oct:LEARNED_SPELL_IN_TAB()

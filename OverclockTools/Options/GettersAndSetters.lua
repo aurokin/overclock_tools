@@ -78,3 +78,23 @@ function oct.CreateAutoMakerOptions(options)
     }
   end
 end
+
+function oct.GetAutoAssistHealers()
+  return oct.db.profile.AutoAssist.Healers;
+end
+
+function oct.SetAutoAssistHealers(info, value)
+  oct.db.profile.AutoAssist.Healers = value;
+  oct.Modules.AutoAssist.ManipulateEvents();
+end
+
+function oct.GetAutoAssistTanks()
+  return oct.db.profile.AutoAssist.Tanks;
+end
+
+function oct.SetAutoAssistTanks(info, value)
+  oct.db.profile.AutoAssist.Tanks = value;
+  oct.Modules.AutoAssist.ManipulateEvents();
+end
+
+-- Move to OverclockTools.Options

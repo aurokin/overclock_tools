@@ -91,6 +91,7 @@ function SpecSync.receiveRole(data)
         -- if (wa.IsPresent()) then (Idk why this isn't working)
         if (WeakAuras ~= nil) then
             -- Scan Event should only occur when the information is new
+            SpecSync.SpecSyncUpdate(data["name"], storedData);
             WeakAuras.ScanEvents("OCT_SPEC_SYNC_UPDATE", data["name"], storedData);
         end
     end
@@ -160,6 +161,10 @@ end
 
 function SpecSync.LEARNED_SPELL_IN_TAB(...)
     SpecSync.sendRole(false);
+end
+
+function SpecSync.SpecSyncUpdate(name, data)
+    oct.Modules.AutoAssist.SpecSyncUpdate(name, data);
 end
 
 state.SpecSync = {

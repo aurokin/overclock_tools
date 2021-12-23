@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00019
+## Version: 00020
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
@@ -28,6 +28,7 @@ CharacterExport/CharacterExportFrame.lua
 WeakAuras/Core.lua
 WeakAuras/Registry.lua
 
+Modules/AutoAssist.lua
 Modules/AutoMarker.lua
 Modules/Data/AutoMarkerData.lua
 Modules/SpecSync.lua
