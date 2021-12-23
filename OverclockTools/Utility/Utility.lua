@@ -52,8 +52,10 @@ function Utility.PrintVar(o)
   end
 end
 
-function Utility.getNpcIdFromUnit(unit)
-    local guid = UnitGUID(unit);
+function Utility.getNpcIdFromUnit(unit, guid)
+    if (guid == nil) then
+      guid = UnitGUID(unit);
+    end
     if (type(guid) == "string") then
         local guidTbl = { strsplit("-", guid) }
         if (guidTbl[6] ~= nil) then
@@ -142,6 +144,30 @@ function Utility.GetUnitDebuff(unit, spell, filter)
   -- WA_GetUnitDebuff
   filter = filter and filter.."|HARMFUL" or "HARMFUL"
   return Utility.GetUnitAura(unit, spell, filter)
+end
+
+function Utility.IsGroupAssist(unit)
+  if (unit == nil) then
+    unit = "player";
+  end
+
+  return UnitIsGroupAssistant(unit);
+end
+
+function Utility.IsGroupLead(unit)
+  if (unit == nil) then
+    unit = "player";
+  end
+
+  return UnitIsGroupLeader(unit);
+end
+
+function Utility.IsGroupPromoted(unit)
+  if (unit == nil) then
+    unit = "player";
+  end
+
+  return Utility.IsGroupLead(unit) or Utility.IsGroupAssist(unit);
 end
 
 oct.Utility = Utility;

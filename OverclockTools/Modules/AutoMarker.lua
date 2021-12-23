@@ -5,26 +5,32 @@ local util = oct.Utility;
 local wa = oct.WeakAuras;
 local AutoMarker = {};
 
-function AutoMarker.getMarkerForId(id, unit)
+function AutoMarker.getMarkerForId(id, unit, guid)
     local markers = state.AutoMarker.zone[id];
     local markersNoPrio = state.AutoMarker.zoneNoPrio[id];
-    if (markers == nil) then
+    if (markers == nil or markersNoPrio == nil) then
         return nil;
     end
 
     local curMarker = GetRaidTargetIndex(unit);
-    if (curMarker == 8 or (curMarker ~= nil and markersNoPrio[curMarker] ~= nil)) then
+
+    if (UnitIsDead(unit)) then
+        return nil, false;
+    end
+
+    local markedProperly = (curMarker ~= nil and markersNoPrio[curMarker] ~= nil);
+    if (curMarker == 8 or markedProperly or state.AutoMarker.guids[guid] ~= nil) then
         -- Skull Marker or Already Marked With Proper Marker
-        return nil;
+        return curMarker, markedProperly, state.AutoMarker.guids[guid];
     end
 
     for k, index in ipairs(markers) do
         if (not state.AutoMarker.inUse[index]) then
-            return index;
+            return index, false, state.AutoMarker.guids[guid];
         end
     end
 
-    return nil;
+    return nil, false, nil;
 end
 
 function AutoMarker.isLoaded()
@@ -32,18 +38,19 @@ function AutoMarker.isLoaded()
 end
 
 function AutoMarker.loadMarkers()
-    local zoneId = C_Map.GetBestMapForUnit("player");
+    local instanceInfo = {GetInstanceInfo()};
+    local zoneId = instanceInfo[8];
 
     AutoMarker.resetMarkersInUse();
-    state.AutoMarker.guids = {};
 
     -- Manipulate Events should really happen here (Well UPDATE_MOUSEOVER_UNIT, and CLEU) (The others should happen based on enabled settings)
     -- It would be nice if modules could independently register and unregister events
     -- Event Registry Module Inc -> That will handle all Registering & Unregistering Events
+    -- Fn for Scanning all nameplates (maybe with reset option?), Called via Chat Cmd
     if (oct.GetAutoMarkerZone(zoneId)) then
         state.AutoMarker.zone = oct.AutoMarker.MarkersByZone.markers[zoneId];
         state.AutoMarker.zoneNoPrio = oct.AutoMarker.MarkersByZone.markersNoPrio[zoneId];
-        state.AutoMarker.loaded = true;
+        state.AutoMarker.loaded = state.AutoMarker.zone ~= nil and state.AutoMarker.zoneNoPrio ~= nil;
     else
         state.AutoMarker.zone = nil;
         state.AutoMarker.zoneNoPrio = nil;
@@ -76,16 +83,23 @@ end
 
 function AutoMarker.markMob(unit)
     if (AutoMarker.isLoaded()) then
-        local id = util.getNpcIdFromUnit(unit)
+        local guid = UnitGUID(unit);
+        local id = util.getNpcIdFromUnit(unit, guid)
 
         if (id ~= 0) then
-            local index = AutoMarker.getMarkerForId(id, unit)
+            local index, markedProperly, oldMarker = AutoMarker.getMarkerForId(id, unit, guid)
 
             if (index ~= nil) then
-                local guid = UnitGUID("mouseover");
                 state.AutoMarker.inUse[index] = true;
                 state.AutoMarker.guids[guid] = index;
-                SetRaidTarget(unit, index);
+
+                if (not markedProperly) then
+                    SetRaidTarget(unit, index);
+                end
+                
+                if (oldMarker ~= nil and oldMarker ~= index) then
+                    state.AutoMarker.inUse[oldMarker] = false;
+                end
             end
         end
     end
@@ -101,6 +115,7 @@ function AutoMarker.resetMarkersInUse()
         [2] = false,
     }
 
+    state.AutoMarker.guids = {};
     state.AutoMarker.inUse = inUse;
 end
 
