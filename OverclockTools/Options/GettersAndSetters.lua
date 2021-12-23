@@ -79,21 +79,40 @@ function oct.CreateAutoMakerOptions(options)
   end
 end
 
-function oct.GetAutoAssistHealers()
+function oct.Options.GetAutoAssistAdvisors()
+  return oct.db.profile.AutoAssist.Advisors;
+end
+
+function oct.Options.SetAutoAssistAdvisors(info, value)
+  oct.db.profile.AutoAssist.Advisors = value;
+  oct.Modules.AutoAssist.ManipulateEvents();
+end
+
+
+function oct.Options.GetAutoAssistHealers()
   return oct.db.profile.AutoAssist.Healers;
 end
 
-function oct.SetAutoAssistHealers(info, value)
+function oct.Options.SetAutoAssistHealers(info, value)
   oct.db.profile.AutoAssist.Healers = value;
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
-function oct.GetAutoAssistTanks()
+function oct.Options.GetAutoAssistTanks()
   return oct.db.profile.AutoAssist.Tanks;
 end
 
-function oct.SetAutoAssistTanks(info, value)
+function oct.Options.SetAutoAssistTanks(info, value)
   oct.db.profile.AutoAssist.Tanks = value;
+  oct.Modules.AutoAssist.ManipulateEvents();
+end
+
+function oct.Options.GetAutoAssistOfficers()
+  return oct.db.profile.AutoAssist.Officers;
+end
+
+function oct.Options.SetAutoAssistOfficers(info, value)
+  oct.db.profile.AutoAssist.Officers = value;
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 

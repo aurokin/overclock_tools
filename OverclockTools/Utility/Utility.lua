@@ -86,6 +86,16 @@ function Utility.EncodeBase64(data)
     end)..({ '', '==', '=' })[#data%3+1])
 end
 
+function Utility.FindUnitByName(name)
+  for unit in Utility.LoopGroup() do
+    if (name == UnitName(unit)) then
+      return unit;
+    end
+  end
+
+  return nil;
+end
+
 function Utility.LoopGroup(reversed, forceParty)
   -- WA_IterateGroupMembers
   local unit = (not forceParty and IsInRaid()) and 'raid' or 'party'

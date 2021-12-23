@@ -126,6 +126,8 @@ function oct:ChatCommand(input)
     oct.Changelog();
   elseif (string.lower(input) == "lc") then
     oct.LootCollectorFrame.createFrame();
+  elseif (string.lower(input) == "assist") then
+    oct.Modules.AutoAssist.Assist();
   else
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
