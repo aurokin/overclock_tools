@@ -73,6 +73,18 @@ function CharacterExport.buildAttunments()
     bumpStep(tk, 10888)
     table.insert(attunements, tk);
 
+    local hyjal = createAttune("Mount Hyjal", 1);
+    bumpStep(hyjal, 10445);
+    table.insert(attunements, hyjal);
+
+    local bt = createAttune("Black Temple", 5);
+    bumpStep(bt, 10705); -- Arcatraz
+    bumpStep(bt, 10944); -- FLK
+    bumpStep(bt, 10946); -- Alar
+    bumpStep(bt, 10947); -- Rage Winterchill
+    bumpStep(bt, 10985); -- Medallion / Attuned
+    table.insert(attunements, bt);
+
     return attunements;
 end
 
