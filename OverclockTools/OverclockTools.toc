@@ -34,6 +34,7 @@ Modules/Data/AutoMarkerData.lua
 Modules/SpecSync.lua
 
 WeakAuras/Logic/VersionDisplay.lua
+WeakAuras/Logic/Alerts.lua
 WeakAuras/Logic/AoeThreatMeter.lua
 WeakAuras/Logic/NeckManager.lua
 WeakAuras/Logic/SpeedrunTimer.lua

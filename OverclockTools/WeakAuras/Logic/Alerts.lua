@@ -1,0 +1,75 @@
+local oct = OverclockTools;
+local wa = oct.WeakAuras;
+local util = oct.Utility;
+
+local logicId = "OCT_Alerts";
+local logicName = "OCT Alerts";
+local logicVersion = 1;
+
+local alerts = {
+    ["id"] = logicId,
+    ["name"] = logicName,
+    ["version"] = logicVersion,
+};
+
+function alerts.resetState(env, wagoVersion)
+    if (not env.loaded) then
+        env.loaded = wa.RegisterWA(logicId, logicName, logicVersion, wagoVersion);
+        env.logic = alerts;
+    end
+end
+
+function alerts.trigger(env, s, e, msg, icon, time, sound, options, isIcon)
+    if (e == "OCT_ALERT_SHOW" and msg ~= nil and icon ~= nil and time ~= nil) then
+        local color = nil;
+        if (options ~= nil and options.color ~= nil) then
+            color = options.color; 
+        end
+
+        order = 1;
+        if (isIcon) then
+            order = 2;
+        end
+        
+        s[msg] = {
+            show = true,
+            changed = true,
+            name = msg,
+            progressType = "timed",
+            duration = time,
+            icon = icon,
+            color = color,
+            sound = sound,
+            expirationTime = GetTime() + time,
+            autoHide = true,
+            icon = icon,
+            order = order,
+        } 
+        
+        return true;
+    elseif (e == "OCT_ALERT_HIDE" and msg ~= nil and s[msg] ~= nil) then
+        s[msg] = {
+            show = false,
+            changed = true,
+        }
+
+        return true;
+    end
+end
+
+function alerts.onShow(env) 
+    if (env.state ~= nil) then
+        if (env.state.sound ~= nil) then
+            local path = LibStub("LibSharedMedia-3.0"):Fetch("sound", env.state.sound);
+            PlaySoundFile(path, "Master"); 
+        end
+        
+        local region = WeakAuras.GetRegion(env.id, env.cloneId);
+        if (env.state.color ~= nil and region ~= nil) then
+            local color = env.state.color;
+            region:Color(color.r, color.g, color.b, color.a);
+        end
+    end
+end
+
+wa.RegisterLogic(alerts);
