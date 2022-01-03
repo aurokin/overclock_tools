@@ -96,6 +96,29 @@ function Utility.FindUnitByName(name)
   return nil;
 end
 
+function Utility.FindEnemyById(id)
+  for unit in Utility.LoopGroup() do
+    local enemyUnit = string.format("%starget", unit);
+    if (id == Utility.getNpcIdFromUnit(enemyUnit)) then
+      return enemyUnit;
+    end
+  end
+
+  return nil;
+end
+
+function Utility.ShortenNumber(x)
+  local marker = "";
+  if (x > 999 and x < 1000000) then
+    marker = "k";
+    x = x / 1000;
+  elseif (marker > 999999) then
+    marker = "m";
+    x = x / 1000000
+  end
+  return string.format("%.1f%s", x, marker);
+end
+
 function Utility.LoopGroup(reversed, forceParty)
   -- WA_IterateGroupMembers
   local unit = (not forceParty and IsInRaid()) and 'raid' or 'party'
