@@ -118,6 +118,10 @@ end
 function oct:ChatCommand(input)
   if (string.lower(input) == "cam") then
     oct.AutoMarker.resetMarkersInUse();
+  elseif (string.lower(input) == "am") then
+    oct.AutoMarker.markNameplates(false);
+  elseif (string.lower(input) == "am reset") then
+    oct.AutoMarker.markNameplates(true);
   elseif (string.lower(input) == "debugmode") then
     oct.SetDebugMode(nil, (not oct.GetDebugMode(nil)));
   elseif (string.lower(input) == "ce") then

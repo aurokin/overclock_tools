@@ -5,9 +5,25 @@ local util = oct.Utility;
 local wa = oct.WeakAuras;
 local AutoMarker = {};
 
+function AutoMarker.getMarkerSetForId(id, priority)
+    if (state.AutoMarker.dungeonMode) then
+        if (priority) then
+            return { [1] = 7, [2] = 2, [3] = 3, [4] = 4, [5] = 5, [6] = 6 };
+        else
+            return { [2] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true };
+        end
+    else
+        if (priority) then
+            return state.AutoMarker.zone[id];
+        else
+            return state.AutoMarker.zoneNoPrio[id];
+        end
+    end
+end
+
 function AutoMarker.getMarkerForId(id, unit, guid)
-    local markers = state.AutoMarker.zone[id];
-    local markersNoPrio = state.AutoMarker.zoneNoPrio[id];
+    local markers = AutoMarker.getMarkerSetForId(id, true); -- state.AutoMarker.zone[id];
+    local markersNoPrio = AutoMarker.getMarkerSetForId(id, false);
     if (markers == nil or markersNoPrio == nil) then
         return nil;
     end
@@ -19,8 +35,9 @@ function AutoMarker.getMarkerForId(id, unit, guid)
     end
 
     local markedProperly = (curMarker ~= nil and markersNoPrio[curMarker] ~= nil);
-    if (curMarker == 8 or markedProperly or state.AutoMarker.guids[guid] ~= nil) then
-        -- Skull Marker or Already Marked With Proper Marker
+    local isManualMarker = curMarker == 1 or curMarker == 8;
+    if (isManualMarker or markedProperly or state.AutoMarker.guids[guid] ~= nil) then
+        -- Star Marker or Skull Marker or Already Marked With Proper Marker
         return curMarker, markedProperly, state.AutoMarker.guids[guid];
     end
 
@@ -38,7 +55,8 @@ function AutoMarker.isLoaded()
 end
 
 function AutoMarker.loadMarkers()
-    local instanceInfo = {GetInstanceInfo()};
+    local instanceInfo = {GetInstanceInfo()}
+    local isDungeon = (instanceInfo[4] == "Normal" or instanceInfo[4] == "Heroic") and instanceInfo[5] == 5; -- Normal / Heroic & 5 Max Players
     local zoneId = instanceInfo[8];
 
     AutoMarker.resetMarkersInUse();
@@ -47,20 +65,30 @@ function AutoMarker.loadMarkers()
     -- It would be nice if modules could independently register and unregister events
     -- Event Registry Module Inc -> That will handle all Registering & Unregistering Events
     -- Fn for Scanning all nameplates (maybe with reset option?), Called via Chat Cmd
+    state.AutoMarker.zone = nil;
+    state.AutoMarker.zoneNoPrio = nil;
+    state.AutoMarker.dungeonMode = false;
+
     if (oct.GetAutoMarkerZone(zoneId)) then
         state.AutoMarker.zone = oct.AutoMarker.MarkersByZone.markers[zoneId];
         state.AutoMarker.zoneNoPrio = oct.AutoMarker.MarkersByZone.markersNoPrio[zoneId];
-        state.AutoMarker.loaded = state.AutoMarker.zone ~= nil and state.AutoMarker.zoneNoPrio ~= nil;
-    else
-        state.AutoMarker.zone = nil;
-        state.AutoMarker.zoneNoPrio = nil;
-        state.AutoMarker.loaded = false;
+    elseif (isDungeon and oct.Options.GetAutoMarkerDungeons) then
+        state.AutoMarker.zone = {};
+        state.AutoMarker.zoneNoPrio = {};
+        state.AutoMarker.dungeonMode = true;
     end
+
+    state.AutoMarker.loaded = state.AutoMarker.zone ~= nil and state.AutoMarker.zoneNoPrio ~= nil;
 end
 
 function AutoMarker.ManipulateEvents()
     local settings = oct.db.profile.AutoMarkerZones;
     local loadEvents = false;
+
+    if oct.Options.GetAutoMarkerDungeons() then
+        loadEvents = true;
+    end
+
     for zoneId, enabled in pairs(settings) do
         if (enabled) then
             loadEvents = true;
@@ -105,14 +133,29 @@ function AutoMarker.markMob(unit)
     end
 end
 
+function AutoMarker.markNameplates(withReset)
+    if (AutoMarker.isLoaded()) then
+        if (withReset) then
+            AutoMarker.resetMarkersInUse();
+        end
+
+        for k, v in pairs(C_NamePlate.GetNamePlates()) do
+            local unit = v["namePlateUnitToken"];
+            AutoMarker.markMob(unit);
+        end
+    end
+end
+
 function AutoMarker.resetMarkersInUse()
     local inUse = {
+        [8] = false,
         [7] = false,
         [6] = false,
         [5] = false,
         [4] = false,
         [3] = false,
         [2] = false,
+        [1] = false,
     }
 
     state.AutoMarker.guids = {};

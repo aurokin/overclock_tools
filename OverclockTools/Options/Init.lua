@@ -14,6 +14,7 @@ function oct.InitOptions()
         Officers = false,
       },
       AutoMarkerZones = {},
+      AutoMarkerDungeons = false,
       LootCollector = {},
       LootLogging = false,
       BankItems = {},
@@ -118,7 +119,16 @@ function oct.InitOptions()
         order = 3,
         name = "Auto Marker",
         type = "group",
-        args = {},
+        args = {
+          Dungeons = {
+            order = 1,
+            name = "Dungeons",
+            desc = "Auto Marker Dungeons with a default priority",
+            type = "toggle",
+            get = oct.Options.GetAutoMarkerDungeons,
+            set = oct.Options.SetAutoMarkerDungeons,
+          },
+        },
       }
     },
   };

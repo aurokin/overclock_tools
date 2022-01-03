@@ -64,12 +64,21 @@ function oct.SetAutoMarkerZone(zoneId, value)
   oct.AutoMarker.ManipulateEvents();
 end
 
+function oct.Options.GetAutoMarkerDungeons()
+  return oct.db.profile.AutoMarkerDungeons;
+end
+
+function oct.Options.SetAutoMarkerDungeons(info, value)
+  oct.db.profile.AutoMarkerDungeons = value;
+  oct.AutoMarker.ManipulateEvents();
+end
+
 function oct.CreateAutoMakerOptions(options)
   for k, zoneId in ipairs(oct.Data.Raids.Order) do
     local name = oct.Data.Raids.Zone[zoneId];
     local desc = string.format("Enables %s Auto Marking", name);
     options.args.am.args[tostring(zoneId)] = {
-      order = k,
+      order = k + 1,
       type = "toggle",
       name = name,
       desc = desc,

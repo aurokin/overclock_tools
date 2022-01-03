@@ -22,6 +22,7 @@ function CharacterExport.exportCharacter()
     local data = {};
     data["name"] = UnitName("player");
     data["class"] = UnitClass("player");
+    data["level"] = UnitLevel("player");
     data["race"] = UnitRace("player");
     data["realm"] = GetRealmName();
     data["sex"] = UnitSex("player");
@@ -99,6 +100,8 @@ function CharacterExport.buildReputation()
         [932] = true, -- The Aldor
         [934] = true, -- The Scryer
         [967] = true, -- The Violet Eye
+        [990] = true, -- Scale of the Sands
+        [1012] = true, -- Ashtongue Deathsworn
     };
 
     for factionIndex = 1, GetNumFactions() do
