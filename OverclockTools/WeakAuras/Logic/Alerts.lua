@@ -12,10 +12,15 @@ local alerts = {
     ["version"] = logicVersion,
 };
 
-function alerts.resetState(env, wagoVersion)
+function alerts.resetState(env, wagoVersion, soundOverrides)
     if (not env.loaded) then
         env.loaded = wa.RegisterWA(logicId, logicName, logicVersion, wagoVersion);
         env.logic = alerts;
+    end
+
+    env.soundOverrides = {};
+    if (soundOverrides ~= nil) then
+        env.soundOverrides = soundOverrides;
     end
 end
 
@@ -59,13 +64,21 @@ end
 
 function alerts.onShow(env) 
     if (env.state ~= nil) then
-        if (env.state.sound ~= nil) then
-            local path = LibStub("LibSharedMedia-3.0"):Fetch("sound", env.state.sound);
+        if (env.state.sound ~= nil and env.config.sound) then
+            local sound = env.state.sound;
+            local msg = env.state.name;
+
+            local overrideSound = env.soundOverrides[msg];
+            if (overrideSound ~= nil) then
+                sound = overrideSound;
+            end
+
+            local path = LibStub("LibSharedMedia-3.0"):Fetch("sound", sound);
             PlaySoundFile(path, "Master"); 
         end
         
         local region = WeakAuras.GetRegion(env.id, env.cloneId);
-        if (env.state.color ~= nil and region ~= nil) then
+        if (env.state.color ~= nil and region ~= nil and env.config.color) then
             local color = env.state.color;
             region:Color(color.r, color.g, color.b, color.a);
         end

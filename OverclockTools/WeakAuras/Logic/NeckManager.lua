@@ -36,9 +36,14 @@ local neckInfo = {
     },
 }
 
-local buffIds = {}
+local buffIds = {};
 for key, info in pairs(neckInfo) do
     buffIds[info["buffId"]] = true;
+end
+
+local itemIdToKey = {};
+for key, info in pairs(neckInfo) do
+    itemIdToKey[info.itemId] = key;
 end
 
 function neckManager.resetState(env, wagoVersion)
@@ -55,12 +60,19 @@ function neckManager.resetState(env, wagoVersion)
 end
 
 function neckManager.trigger(env, s, e, ...)
-    -- OC_NECK_INFO, PLAYER_ENTERING_WORLD, OC_UPDATE_NECK_INFO, GROUP_ROSTER_UPDATE, PLAYER_EQUIPMENT_CHANGED, CLEU:SPELL_CAST_SUCCESS, CLEU:SPELL_AURA_REMOVED, CLEU:UNIT_DIED, OC_NECK_STATE_UPDATE, OC_NECK_READY
+    -- OC_NECK_INFO, PLAYER_ENTERING_WORLD, OC_UPDATE_NECK_INFO, GROUP_ROSTER_UPDATE, PLAYER_EQUIPMENT_CHANGED, CLEU:SPELL_CAST_SUCCESS, CLEU:SPELL_AURA_REMOVED, CLEU:UNIT_DIED, OC_NECK_STATE_UPDATE, OC_NECK_READY, OC_NECK_READY_ALERT, PLAYER_REGEN_ENABLED
     if (e == "OC_NECK_INFO") then
         -- Receieved Update
         local data = select(1, ...);
         if (data ~= nil) then
+            local oldPlayerData = env.groupNeckState[data["name"]];
             neckManager.addPlayerToGroupState(env, data);
+
+            if (oldPlayerData ~= nil) then
+                if (data["name"] ~= UnitName("player")) then
+                    neckManager.manageDeadNeckInGroup(env, oldPlayerData["neckState"], data["neckState"]);
+                end
+            end
 
             WeakAuras.ScanEvents("OC_NECK_STATE_UPDATE", true);
         end
@@ -68,7 +80,7 @@ function neckManager.trigger(env, s, e, ...)
         local isInitialLogin = select(1, ...);
 
         -- Should handle Logging In, Reloading, Closing WAs, ZONE_CHANGED_NEW_AREA for moving zones
-        neckManager.askForNeckState()
+        neckManager.askForNeckState();
     elseif (e == "OC_UPDATE_NECK_INFO") then
         local data = select(1, ...);
         if (data ~= nil) then
@@ -121,12 +133,18 @@ function neckManager.trigger(env, s, e, ...)
                 end
             end
         end
+    elseif (e == "PLAYER_REGEN_ENABLED") then
+        neckManager.manageDeadNeckAlert(env);
     elseif (e == "OC_NECK_READY") then
         local itemId = select(1, ...);
         if (itemId ~= nil) then
             env.cdTimers[itemId] = nil;
             WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
+            WeakAuras.ScanEvents("OC_NECK_READY_ALERT", itemId);
         end
+    elseif (e == "OC_NECK_READY_ALERT") then
+        local itemId = select(1, ...);
+        neckManager.managePopNeckAlert(env, itemId);
     elseif (e == "OC_NECK_STATE_UPDATE") then
         -- Edit State
         local run = select(1, ...);
@@ -225,7 +243,7 @@ function neckManager.getStateForNeck(env, neckKey)
     local isActive = false;
     local activeDuration = 0;
     local activeLeft = 0;
-    if (isEquipped)  then
+    if (isEquipped) then
         local _, _, _, _, activeDur, expTime, source = util.GetUnitBuff("player", neckBuffId)
         if (source ~= nil) then
             isActive = UnitGUID(source) == UnitGUID("player");
@@ -282,6 +300,11 @@ end
 function neckManager.buildStateAndSend(env, forced)
     -- If Forced, If State Cached, Do We Need To Rebuild?
     local hasUpdated = neckManager.getStateForNecks(env);
+
+    if (hasUpdated) then
+        -- Check For Neck Ready To Pop
+    end
+
     if (hasUpdated or forced) then
         local name = UnitName("player");
         local coloredName = util.ColorName("player");
@@ -387,6 +410,63 @@ function neckManager.addNeckToState(env, s, info, neckKey, order)
     end
 
     return updated;
+end
+
+function neckManager.manageDeadNeckAlert(env)
+    if (env.config.deadNeck ~= nil and env.config.deadNeck.enabled and env.playerNeckState ~= nil) then
+        for key, neck in pairs(env.playerNeckState) do
+            if (neck ~= nil and neck.isEquipped and not neck.isActive and not neck.isReady and neck.cdDuration > 30) then
+                local msg = string.format("Replace %s!", neckInfo[key].name);
+                local icon = neckInfo[key].icon;
+                local length = 5;
+                local sound = env.config.deadNeck.sound;
+
+                neckManager.sendAlert(msg, icon, length, sound);
+            end
+        end
+    end
+end
+
+function neckManager.managePopNeckAlert(env, itemId)
+    local key = itemIdToKey[itemId];
+    if (key ~= nil and env.config.popNeck ~= nil and env.config.popNeck.enabled) then
+        local neck = env.playerNeckState[key];
+        if (neck ~= nil and neck.isEquipped and not neck.isActive and neck.isReady) then
+            if (not UnitIsDeadOrGhost("player")) then
+                local msg = string.format("Pop %s!", neckInfo[key].name);
+                local icon = neckInfo[key].icon;
+                local length = 5;
+                local sound = env.config.popNeck.sound;
+
+                neckManager.sendAlert(msg, icon, length, sound);
+            end
+
+            -- Loop
+            C_Timer.After(15, function() WeakAuras.ScanEvents("OC_NECK_READY_ALERT", itemId); end);
+        end
+    end
+end
+
+function neckManager.manageDeadNeckInGroup(env, old, new)
+    if (env.config.deadNeckInGroup ~= nil and env.config.deadNeckInGroup.enabled) then
+        local neckIsDead = function(info)
+            return not info.isReady and not info.isActive and info.isEquipped and info.cdDuration > 30;
+        end
+
+        for key, info in pairs(old) do
+            if (not neckIsDead(info) and neckIsDead(new[key])) then
+                local msg = string.format("%s Dead (Group)!", neckInfo[key].name);
+                local icon = neckInfo[key].icon;
+                local length = 5;
+                local sound = env.config.deadNeckInGroup.sound;
+                neckManager.sendAlert(msg, icon, length, sound);
+            end
+        end
+    end
+end
+
+function neckManager.sendAlert(msg, icon, length, sound)
+    WeakAuras.ScanEvents("OCT_ALERT_SHOW", msg, icon, length, sound);
 end
 
 wa.RegisterLogic(neckManager);

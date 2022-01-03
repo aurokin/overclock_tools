@@ -57,22 +57,22 @@ function aoeThreatMeter.trigger(env, s, e, ...)
                 local isTanking, threatStatus, scaledPerc, rawPerc, rawThreat = UnitDetailedThreatSituation("player", unit);
                 if (rawThreat ~= nil) then
                     local now = GetTime();
-                    local miniRawThreat = env.logic.rawThreatMinify(rawThreat);
-                    local maxThreatInfo = env.logic.findThreatTarget(env, unit);
-                    local marker = env.logic.parseMarker(unit);
+                    local miniRawThreat = aoeThreatMeter.rawThreatMinify(rawThreat);
+                    local maxThreatInfo = aoeThreatMeter.findThreatTarget(unit);
+                    local marker = aoeThreatMeter.parseMarker(unit);
                     
                     local show = true;
                     
                     if (env.config.ignoreThreatThreshold) then
-                        show = not env.logic.hideSmallMob(env, name, scaledPerc, maxThreatInfo["unit"]);
+                        show = not aoeThreatMeter.hideSmallMob(env, name, scaledPerc, maxThreatInfo["unit"]);
                     end
                     
                     if (env.config.threatThreshold and show) then
-                        show = env.logic.shouldShow(env, scaledPerc, maxThreatInfo["rawThreatNum"], maxThreatInfo["unit"]);
+                        show = aoeThreatMeter.shouldShow(env, scaledPerc, maxThreatInfo["rawThreatNum"], maxThreatInfo["unit"]);
                     end
                     
                     if ((env.config.showFilter == 2 and not show) or env.config.showFilter == 3) then
-                        show = not env.logic.isTank(nil, maxThreatInfo["unit"]);
+                        show = not aoeThreatMeter.isTank(nil, maxThreatInfo["unit"]);
                     end
                     
                     if (show) then
@@ -96,15 +96,15 @@ function aoeThreatMeter.trigger(env, s, e, ...)
                             lastUpdate = now;
                         };
                         
-                        if (env.logic.shouldSendAlert(env, scaledPerc)) then
-                            env.logic.sendAlert(env);
+                        if (aoeThreatMeter.shouldSendAlert(env, scaledPerc)) then
+                            aoeThreatMeter.sendAlert(env);
                         end
                         
                     elseif (s[guid] ~= nil) then
                         s[guid] = { show = false, changed = true }
                     end
                     
-                    env.logic.checkThreshold(env, s);
+                    aoeThreatMeter.checkThreshold(env, s);
                     
                     return true;
                 end
@@ -160,16 +160,16 @@ aoeThreatMeter.checkThreshold = function(env, s)
     end
 end
 
-aoeThreatMeter.findThreatTarget = function(env, unit)
+aoeThreatMeter.findThreatTarget = function(unit)
     local ttUnit = string.format("%starget", unit);
     local isTanking, threatStatus, scaledPerc, rawPerc, rawThreat = UnitDetailedThreatSituation(ttUnit, unit); 
     if (isTanking) then
         -- Return Target
         return {
             ["name"] = util.ColorName(ttUnit),
-            ["rawThreat"] = env.logic.rawThreatMinify(rawThreat),
+            ["rawThreat"] = aoeThreatMeter.rawThreatMinify(rawThreat),
             ["rawThreatNum"] = rawThreat,
-            ["marker"] = env.logic.parseMarker(ttUnit),
+            ["marker"] = aoeThreatMeter.parseMarker(ttUnit),
             ["unit"] = ttUnit,            
         };
     else
@@ -179,9 +179,9 @@ aoeThreatMeter.findThreatTarget = function(env, unit)
                 -- Return Target 
                 return {
                     ["name"] = util.ColorName(gUnit),
-                    ["rawThreat"] = env.logic.rawThreatMinify(rawThreat),
+                    ["rawThreat"] = aoeThreatMeter.rawThreatMinify(rawThreat),
                     ["rawThreatNum"] = rawThreat,
-                    ["marker"] = env.logic.parseMarker(gUnit),
+                    ["marker"] = aoeThreatMeter.parseMarker(gUnit),
                     ["unit"] = gUnit,
                 };
             end
@@ -199,7 +199,7 @@ aoeThreatMeter.findThreatTarget = function(env, unit)
 end
 
 aoeThreatMeter.hideSmallMob = function(env, mName, scaledPerc, tUnit)
-    return smallMobs[mName] and scaledPerc < env.config.minPercent and env.logic.isTank(nil, tUnit);
+    return smallMobs[mName] and scaledPerc < env.config.minPercent and aoeThreatMeter.isTank(nil, tUnit);
 end
 
 aoeThreatMeter.isTank = function(name, unit)
@@ -248,7 +248,7 @@ end
 
 aoeThreatMeter.shouldShow = function(env, scaledPerc, rawThreat, unit)
     if (env.config.alwaysDps) then
-        local isTank = env.logic.isTank(nil, unit);
+        local isTank = aoeThreatMeter.isTank(nil, unit);
         if (not isTank) then
             return true; 
         end
