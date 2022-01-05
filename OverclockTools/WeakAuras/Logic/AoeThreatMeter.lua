@@ -207,7 +207,7 @@ aoeThreatMeter.isTank = function(name, unit)
         name = UnitName(unit);
     end
     
-    return specSync.TANK[name] ~= nil;
+    return OverclockTools.State.SpecSync.TANK[name] ~= nil;
 end
 
 aoeThreatMeter.parseMarker = function(unit)
