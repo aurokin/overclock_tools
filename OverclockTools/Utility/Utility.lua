@@ -96,7 +96,21 @@ function Utility.FindUnitByName(name)
   return nil;
 end
 
-function Utility.FindEnemyById(id)
+function Utility.FindUnitByGUID(guid)
+  for unit in Utility.LoopGroup() do
+    if (guid == UnitGUID(guid)) then
+      return unit;
+    end
+  end
+
+  return nil;
+end
+
+function Utility.FindEnemyById(id, cachedUnit)
+  if (cachedUnit ~= nil and Utility.getNpcIdFromUnit(cachedUnit) == id) then
+    return cachedUnit;
+  end
+
   for unit in Utility.LoopGroup() do
     local enemyUnit = string.format("%starget", unit);
     if (id == Utility.getNpcIdFromUnit(enemyUnit)) then
@@ -107,16 +121,38 @@ function Utility.FindEnemyById(id)
   return nil;
 end
 
-function Utility.ShortenNumber(x)
-  local marker = "";
-  if (x > 999 and x < 1000000) then
-    marker = "k";
-    x = x / 1000;
-  elseif (marker > 999999) then
-    marker = "m";
-    x = x / 1000000
+function Utility.FindEnemyByGUID(guid, cachedUnit)
+  if (cachedUnit ~= nil and UnitGUID(cachedUnit) == guid) then
+    return cachedUnit;
   end
-  return string.format("%.1f%s", x, marker);
+
+  for unit in Utility.LoopGroup() do
+    local enemyUnit = string.format("%starget", unit);
+    if (guid == UnitGUID(enemyUnit)) then
+      return enemyUnit;
+    end
+  end
+
+  return nil;
+end
+
+function Utility.ShortenNumber(x)
+  if (type(x) == "number") then
+    local marker = "";
+    if (x <= 999) then
+      return string.format("%d", x);
+    elseif (x > 999 and x < 1000000) then
+      marker = "k";
+      x = x / 1000;
+    elseif (x > 999999) then
+      marker = "m";
+      x = x / 1000000
+    end
+    
+    return string.format("%.1f%s", x, marker);
+  end
+
+  return "?";
 end
 
 function Utility.LoopGroup(reversed, forceParty)
