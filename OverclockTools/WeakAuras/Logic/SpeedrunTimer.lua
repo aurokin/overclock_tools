@@ -25,6 +25,7 @@ speedrunTimer.resetState = function(env, octReset, wagoVersion)
         speedrunTimer.enhanceZones(env, speedrunTimer.zonesDb);
     end
 
+    env.timerKey = nil;
     env.runStarted = false;    
     env.runLoaded = false;
     env.currentRun = {};
@@ -39,7 +40,7 @@ speedrunTimer.resetState = function(env, octReset, wagoVersion)
 end
 
 function speedrunTimer.trigger(env, s, e, ...)
-    -- CLEU:UNIT_DIED, CLEU:SPELL_AURA_APPLIED, CLEU:RANGE_DAMAGE, CLEU:SPELL_DAMAGE, CLEU:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OC_SPLITS_FORCE_RESET_RAID, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE
+    -- CLEU:UNIT_DIED, CLEU:SPELL_AURA_APPLIED, CLEU:RANGE_DAMAGE, CLEU:SPELL_DAMAGE, CLEU:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OC_SPLITS_FORCE_RESET_RAID, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, OC_SPLITS_UPDATE_ICONS
     if (e == "COMBAT_LOG_EVENT_UNFILTERED") then
         local subEvent = select(2, ...);
         if (subEvent == "UNIT_DIED" and env.runLoaded and env.runStarted) then
@@ -153,6 +154,14 @@ function speedrunTimer.trigger(env, s, e, ...)
             }
             -- Send Data
             wa.SendData(data, "RAID");
+        end
+    elseif (e == "OC_SPLITS_UPDATE_TIMER") then
+        local timerKey = select(1, ...);
+        if (timerKey ~= nil and timerKey == env.timerKey and s["timer"] ~= nil) then
+            s["timer"]["changed"] = true;
+            s["timer"]["lastUpdate"] = GetTime();
+            C_Timer.After(env.config.timerRate, function() WeakAuras.ScanEvents("OC_SPLITS_UPDATE_TIMER", timerKey) end)
+            return true;
         end
     elseif (e == "OC_SPLITS_UPDATE") then
         local forced = select(1, ...);
@@ -269,6 +278,8 @@ function speedrunTimer.trigger(env, s, e, ...)
                 if (complete and curRun["endTime"] == nil) then
                     speedrunTimer.endRun(env);
                 end
+
+                local now = GetTime();
                 
                 if (s["timer"] == nil or s["timer"]["progressType"] == nil
                     or (s["timer"]["value"] == 0 and curRun["startTime"] ~= nil) 
@@ -279,7 +290,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                         ["changed"] = true,
                         ["index"] = 1,
                         ["name"] = env.zoneTbl["zoneName"],
-                        ["displayId"] = env.zoneTbl["zoneIcon"],
+                        ["displayId"] = nil,
                         ["icon"] = "Interface\\AddOns\\OverclockTools\\Assets\\logo.tga",
                         ["isTimer"] = true,
                         ["isBoss"] = false,
@@ -318,20 +329,26 @@ function speedrunTimer.trigger(env, s, e, ...)
                         s["timer"]["progressType"] = "timed";
                         s["timer"]["autoHide"] = false;
                         s["timer"]["startTime"] = curRun["startTime"];
-                        s["timer"]["lastUpdate"] = nil;
-                        s["timer"]["formatted"] = speedrunTimer.timeToString(GetTime() - curRun["startTime"]);
+                        s["timer"]["lastUpdate"] = now;
                         s["timer"]["expirationTime"] = curRun["startTime"] + endTime;
                         s["timer"]["duration"] = endTime;
                         -- Render End Time in Formatted if Available from Splits
                         -- additionalProgress when it goes over?
                     end
                 end
+
+                if (s["timer"]["progressType"] == "timed") then
+                    env.timerKey = now;
+                    C_Timer.After(env.config.timerRate, function() WeakAuras.ScanEvents("OC_SPLITS_UPDATE_TIMER", now) end)
+                else
+                    env.timerKey = nil;
+                end
             else
                 for k, info in pairs(s) do
-                    s[k] = { ["show"] = false, ["updated"] = true };
+                    s[k] = { ["show"] = false, ["changed"] = true };
                 end
-            end    
-            
+            end
+
             return true;
         end
     end
@@ -550,18 +567,24 @@ end
 
 speedrunTimer.customText = function(env)
     local now = GetTime();
-    if (env.state.isTimer and env.state.startTime ~= nil) then
-        if (env.state.lastUpdate == nil or env.state.lastUpdate + 0.2 < now) then
-            env.state.lastUpdate = now;
-            env.state.formatted = speedrunTimer.timeToString(now - env.state.startTime);
+    if (env.state.isTimer) then
+        if (env.state.startTime ~= nil) then
+            return speedrunTimer.timeToString(now - env.state.startTime);
         end
-        
-        if (env.state.formatted ~= nil) then
-            return env.state.formatted;
-        end
+    elseif (not env.state.isTimer) then
+        speedrunTimer.setIcon(env);
     end
     
     return "";
 end
 
-wa.RegisterLogic(speedrunTimer);
+speedrunTimer.setIcon = function(env)
+    if (env.state ~= nil) then
+        local displayId = env.state.displayId;
+        if (displayId ~= nil and env.region.icon:GetTexture() == 134400) then
+            SetPortraitTextureFromCreatureDisplayID(env.region.icon, displayId);
+        end
+    end
+end
+
+wa.RegisterLogic(speedrunTimer)

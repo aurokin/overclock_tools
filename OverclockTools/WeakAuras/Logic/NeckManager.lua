@@ -96,6 +96,8 @@ function neckManager.trigger(env, s, e, ...)
         end
         if (oldGroup == nil or oldGroup ~= env.currentGroup) then
             -- Group Has Changed or Converted To Raid
+            -- Need To Throttle This, 2s Delay Is Fine
+            -- Use Time Of Request
             neckManager.askForNeckState();
         end
 
