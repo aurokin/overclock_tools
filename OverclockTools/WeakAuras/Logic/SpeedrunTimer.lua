@@ -92,7 +92,8 @@ function speedrunTimer.trigger(env, s, e, ...)
         local isInitialLogin = select(1, ...);
         local isReloadingUi = select(2, ...);
         local genuine = isInitialLogin ~= nil;
-        local zoneId = C_Map.GetBestMapForUnit("player");
+        local instanceInfo = {GetInstanceInfo()}
+        local zoneId = instanceInfo[8];
         if (genuine) then
             local freshZone = not isInitialLogin and not isReloadingUi;
             if (freshZone and not UnitIsGhost("player")) then
@@ -130,7 +131,8 @@ function speedrunTimer.trigger(env, s, e, ...)
     elseif (e == "OC_SPLITS_NEW_AREA") then
         local run = select(1, ...);
         if (run ~= nil and not UnitIsGhost("player")) then
-            local zoneId = C_Map.GetBestMapForUnit("player");
+            local instanceInfo = {GetInstanceInfo()};
+            local zoneId = instanceInfo[8];
             util.DebugPrint(e);
             speedrunTimer.setupRunState(env, zoneId, false);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
@@ -138,7 +140,8 @@ function speedrunTimer.trigger(env, s, e, ...)
     elseif (e == "OC_SPLITS_FORCE_RESET") then
         local run = select(1, ...);
         if (run ~= nil and (run == true or (type(run) == "table" and run.logicVersion ~= nil))) then
-            local zoneId = C_Map.GetBestMapForUnit("player");
+            local instanceInfo = {GetInstanceInfo()};
+            local zoneId = instanceInfo[8];
             util.DebugPrint(e);
             speedrunTimer.setupRunState(env, zoneId, true);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", true);

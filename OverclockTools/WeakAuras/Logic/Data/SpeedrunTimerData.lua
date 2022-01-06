@@ -13,7 +13,7 @@ local bannedSpells = {
 
 local zonesDb = {
     -- SSC
-    [332] = {
+    [548] = {
         ["zoneName"] = "SSC",
         ["zoneIcon"] = 17751,
         ["special"] = {
@@ -132,7 +132,7 @@ local zonesDb = {
         ["version"] = 1,
     },
     -- TK
-    [334] = {
+    [550] = {
         ["zoneName"] = "TK",
         ["zoneIcon"] = 135739,
         ["special"] = {},
@@ -261,6 +261,116 @@ local zonesDb = {
             [20033] = true, -- Astromancer
             [20036] = true, -- Bloodwarder Squire
             [20035] = true, -- Bloodwarder Marshal
+        },
+        ["version"] = 1,
+    },
+    [564] = {
+        ["zoneName"] = "Black Temple",
+        ["zoneIcon"] = 135739,
+        ["special"] = {},
+        ["bosses"] = {
+            ["najentus"] = {
+                ["id"] = 22887,
+                ["displayId"] = 21174,
+                ["name"] = "High Warlord Naj'entus",
+                ["order"] = 1,
+            },
+            ["supremus"] = {
+                ["id"] = 22898,
+                ["displayId"] = 21145,
+                ["name"] = "Supremus",
+                ["order"] = 2,
+            },
+            ["shade"] = {
+                ["id"] = 22841,
+                ["displayId"] = 21357,
+                ["name"] = "Shade of Akama",
+                ["order"] = 3,
+            },
+            ["gorefiend"] = {
+                ["id"] = 22871,
+                ["displayId"] = 21254,
+                ["name"] = "Teron Gorefiend",
+                ["order"] = 4,
+            },
+            ["bloodboil"] = {
+                ["id"] = 22948,
+                ["displayId"] = 21443,
+                ["name"] = "Gurtogg Bloodboil",
+                ["order"] = 5,
+            },
+            ["reliquary"] = {
+                ["id"] = 23420,
+                ["displayId"] = 21484,
+                ["name"] = "Reliquary of Souls",
+                ["order"] = 6,
+            },
+            ["mother"] = {
+                ["id"] = 22947,
+                ["displayId"] = 21252,
+                ["name"] = "Mother Shahraz",
+                ["order"] = 6,
+            },
+            ["council"] = {
+                ["id"] = 22951,
+                ["displayId"] = 21419,
+                ["name"] = "Illidari Council",
+                ["order"] = 7,
+            },
+            ["illidan"] = {
+                ["id"] = 22917,
+                ["displayId"] = 21135,
+                ["name"] = "Illidan Stormrage",
+                ["order"] = 8,
+            },
+        },
+        ["trash"] = {},
+        ["starters"] = {
+            [22875] = true, -- Coilskar Sea-Caller
+            [22878] = true, -- Aqueous Lord
+            [22883] = true, -- Aqueous Spawn
+        },
+        ["version"] = 1,
+    },
+    [534] = {
+        ["zoneName"] = "Mount Hyjal",
+        ["zoneIcon"] = 135739,
+        ["special"] = {},
+        ["bosses"] = {
+            ["winterchill"] = {
+                ["id"] = 17767,
+                ["displayId"] = 17444,
+                ["name"] = "Rage Winterchill",
+                ["order"] = 1,
+            },
+            ["antheron"] = {
+                ["id"] = 17808,
+                ["displayId"] = 21069,
+                ["name"] = "Anetheron",
+                ["order"] = 2,
+            },
+            ["kazrogal"] = {
+                ["id"] = 17888,
+                ["displayId"] = 17886,
+                ["name"] = "Kaz'rogal",
+                ["order"] = 3,
+            },
+            ["azgalor"] = {
+                ["id"] = 17842,
+                ["displayId"] = 18526,
+                ["name"] = "Azgalor",
+                ["order"] = 4,
+            },
+            ["archimonde"] = {
+                ["id"] = 17968,
+                ["displayId"] = 20939,
+                ["name"] = "Archimonde",
+                ["order"] = 5,
+            },
+        },
+        ["trash"] = {},
+        ["starters"] = {
+            [17895] = true -- Ghoul
         },
         ["version"] = 1,
     }

@@ -25,3 +25,11 @@ if config["addonsFolder"] is None:
 octFolder = config["addonsFolder"] + r"\OverclockTools"
 
 updateFolder("OverclockTools", octFolder)
+
+if config["addonsFolderPtr"] is None:
+    print("Addon Folder Not In Config")
+    sys.exit()
+
+octFolder = config["addonsFolderPtr"] + r"\OverclockTools"
+
+updateFolder("OverclockTools", octFolder)
