@@ -444,7 +444,12 @@ function neckManager.managePopNeckAlert(env, itemId)
             end
 
             -- Loop
-            C_Timer.After(15, function() WeakAuras.ScanEvents("OC_NECK_READY_ALERT", itemId); end);
+            local delay = 15;
+            if (not UnitAffectingCombat("player")) then
+                delay = 60;
+            end
+
+            C_Timer.After(delay, function() WeakAuras.ScanEvents("OC_NECK_READY_ALERT", itemId); end);
         end
     end
 end
