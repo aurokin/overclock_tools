@@ -53,7 +53,7 @@ function Utility.PrintVar(o)
 end
 
 function Utility.getNpcIdFromUnit(unit, guid)
-    if (guid == nil) then
+    if (unit ~= nil and guid == nil) then
       guid = UnitGUID(unit);
     end
     if (type(guid) == "string") then
