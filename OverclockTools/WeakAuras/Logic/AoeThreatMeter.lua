@@ -20,6 +20,7 @@ local bannedMobs = {
     ["Coilfang Frenzy"] = true,
     ["Charming Patron"] = true,
     ["Temple Acolyte"] = true,
+    ["Greater Shadowfiend"] = true,
 };
 
 local smallMobs = {
