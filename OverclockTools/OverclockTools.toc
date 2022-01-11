@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00027
+## Version: 00028
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
@@ -9,6 +9,7 @@
 Embeds.xml
 
 Init.lua
+Assets/RegisterMedia.lua
 
 Data/Raids.lua
 
@@ -16,6 +17,7 @@ Utility/Constants.lua
 Utility/Utility.lua
 Utility/Json.lua
 Utility/FrameHelper.lua
+Utility/Sort.lua
 
 LootCollector/LootCollectorFrame.lua
 LootCollector/LootCollector.lua
@@ -31,6 +33,7 @@ WeakAuras/Registry.lua
 Modules/AutoAssist.lua
 Modules/AutoMarker.lua
 Modules/Data/AutoMarkerData.lua
+Modules/AutoLoot.lua
 Modules/SpecSync.lua
 
 WeakAuras/Logic/VersionDisplay.lua

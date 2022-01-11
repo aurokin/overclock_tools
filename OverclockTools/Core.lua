@@ -40,6 +40,7 @@ function oct:OnEnable()
     oct.VersionCheck();
     oct.Modules.AutoAssist.ManipulateEvents()
     oct.AutoMarker.ManipulateEvents();
+    oct.Modules.AutoLoot.ManipulateEvents()
 
 end
 
@@ -97,6 +98,10 @@ end
 function oct:LEARNED_SPELL_IN_TAB()
   -- Player Entering World
   oct.SpecSync.LEARNED_SPELL_IN_TAB();
+end
+
+function oct:START_LOOT_ROLL(e, id)
+  oct.Modules.AutoLoot.START_LOOT_ROLL(id)
 end
 
 function oct:TRADE_SKILL_SCAN()

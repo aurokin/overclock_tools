@@ -15,6 +15,10 @@ function oct.InitOptions()
       },
       AutoMarkerZones = {},
       AutoMarkerDungeons = false,
+      AutoLoot = {
+        Default = false,
+        Misc = false,
+      },
       LootCollector = {},
       LootLogging = false,
       BankItems = {},
@@ -127,6 +131,29 @@ function oct.InitOptions()
             type = "toggle",
             get = oct.Options.GetAutoMarkerDungeons,
             set = oct.Options.SetAutoMarkerDungeons,
+          },
+        },
+      },
+      al = {
+        order = 3,
+        name = "Auto Loot",
+        type = "group",
+        args = {
+          General = {
+            order = 1,
+            name = "Pass General Loot",
+            desc = "Automatically pass most items in a raid",
+            type = "toggle",
+            get = oct.Options.GetAutoLoot,
+            set = oct.Options.SetAutoLoot,
+          },
+          Misc = {
+            order = 2,
+            name = "Pass Misc Loot",
+            desc = "Automatically pass useful but common items in the raid",
+            type = "toggle",
+            get = oct.Options.GetAutoLootMisc,
+            set = oct.Options.SetAutoLootMisc,
           },
         },
       }

@@ -125,4 +125,20 @@ function oct.Options.SetAutoAssistOfficers(info, value)
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
+function oct.Options.GetAutoLoot()
+  return oct.db.profile.AutoLoot.Default;
+end
+
+function oct.Options.SetAutoLoot(info, value)
+  oct.db.profile.AutoLoot.Default = value;
+end
+
+function oct.Options.GetAutoLootMisc()
+  return oct.db.profile.AutoLoot.Misc;
+end
+
+function oct.Options.SetAutoLootMisc(info, value)
+  oct.db.profile.AutoLoot.Misc = value;
+end
+
 -- Move to OverclockTools.Options
