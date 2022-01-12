@@ -26,7 +26,7 @@ SortUtil.getValue = function(a, asc, flipStatic)
         
         return per;
     else
-        return nil;
+        return 0;
     end 
 end
 
