@@ -40,7 +40,7 @@ speedrunTimer.resetState = function(env, octReset, wagoVersion)
 end
 
 function speedrunTimer.trigger(env, s, e, ...)
-    -- CLEU:UNIT_DIED, CLEU:SPELL_AURA_APPLIED, CLEU:RANGE_DAMAGE, CLEU:SPELL_DAMAGE, CLEU:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OC_SPLITS_FORCE_RESET_RAID, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, OC_SPLITS_UPDATE_ICONS
+    -- CLEU:UNIT_DIED, CLEU:SPELL_AURA_APPLIED, CLEU:RANGE_DAMAGE, CLEU:SPELL_DAMAGE, CLEU:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, OC_SPLITS_UPDATE_TIMER
     if (e == "COMBAT_LOG_EVENT_UNFILTERED") then
         local subEvent = select(2, ...);
         if (subEvent == "UNIT_DIED" and env.runLoaded and env.runStarted) then
@@ -137,7 +137,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             speedrunTimer.setupRunState(env, zoneId, false);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
         end
-    elseif (e == "OC_SPLITS_FORCE_RESET") then
+    elseif (e == "OC_SPLITS_FORCE_RESET" or e == "OCT_RAID_RESET") then
         local run = select(1, ...);
         if (run ~= nil and (run == true or (type(run) == "table" and run.logicVersion ~= nil))) then
             local instanceInfo = {GetInstanceInfo()};
@@ -145,18 +145,6 @@ function speedrunTimer.trigger(env, s, e, ...)
             util.DebugPrint(e);
             speedrunTimer.setupRunState(env, zoneId, true);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", true);
-        end
-    elseif (e == "OC_SPLITS_FORCE_RESET_RAID") then
-        -- Send Data Event To Raid for OC_SPLITS_FORCE_RESET
-        local run = select(1, ...);
-        if (run ~= nil) then
-            local data = {
-                ["id"] = "OC_SPLITS_FORCE_RESET",
-                ["forced"] = true,
-                ["logicVersion"] = logicVersion,
-            }
-            -- Send Data
-            wa.SendData(data, "RAID");
         end
     elseif (e == "OC_SPLITS_UPDATE_TIMER") then
         local timerKey = select(1, ...);

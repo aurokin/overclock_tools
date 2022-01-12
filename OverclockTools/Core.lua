@@ -1,5 +1,6 @@
 local oct = OverclockTools;
 local utility = oct.Utility;
+local wa = oct.WeakAuras;
 local debugPrint = utility.DebugPrint;
 
 function oct:OnInitialize()
@@ -137,6 +138,8 @@ function oct:ChatCommand(input)
     oct.LootCollectorFrame.createFrame();
   elseif (string.lower(input) == "assist") then
     oct.Modules.AutoAssist.Assist();
+  elseif (string.lower(input) == "raidreset") then
+    wa.ResetRaid();
   else
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);

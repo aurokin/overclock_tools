@@ -14,7 +14,7 @@ function wa.isPresent()
     end
 end
 
-function wa.SendData(data, where, channel)
+function wa.SendData(data, where, channel, player)
     if (data ~= nil) then
         if (channel == nil) then
             channel = "OVERCLOCK_WA"
@@ -31,12 +31,16 @@ function wa.SendData(data, where, channel)
         local to = nil;
         if (UnitInRaid("player") and (where == "RAID" or where == "GROUP")) then
             to = "RAID";
-        elseif (UnitInParty("player") and (where == "PARTY" or where ==  "GROUP")) then
+        elseif (UnitInParty("player") and (where == "PARTY" or where == "GROUP")) then
             to = "PARTY";
         end
 
         if (to ~= nil) then
             Comm:SendCommMessage(channel, encoded, to);
+        end
+
+        if (where == "WHISPER" and player ~= nil) then
+            Comm:SendCommMessage(channel, encoded, where, player);
         end
     end
 end
@@ -65,6 +69,14 @@ function wa.GetData(key)
     return nil;
 end
 
-
+function wa.ResetRaid()
+    local data = {
+        ["id"] = "OCT_RAID_RESET",
+        ["forced"] = true,
+        ["logicVersion"] = 1,
+    }
+    -- Send Data
+    wa.SendData(data, "RAID");
+end
 
 oct.WeakAuras = wa;

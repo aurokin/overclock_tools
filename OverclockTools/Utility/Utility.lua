@@ -98,7 +98,7 @@ end
 
 function Utility.FindUnitByGUID(guid)
   for unit in Utility.LoopGroup() do
-    if (guid == UnitGUID(guid)) then
+    if (guid == UnitGUID(unit)) then
       return unit;
     end
   end
