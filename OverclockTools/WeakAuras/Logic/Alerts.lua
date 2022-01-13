@@ -25,7 +25,18 @@ function alerts.resetState(env, wagoVersion, soundOverrides)
 end
 
 function alerts.trigger(env, s, e, msg, icon, time, sound, options, isIcon)
-    if (e == "OCT_ALERT_SHOW" and msg ~= nil and icon ~= nil and time ~= nil) then
+    local isAlert = e == "OCT_REMOTE_ALERT_SHOW" or e == "OCT_ALERT_SHOW";
+
+    if (e == "OCT_REMOTE_ALERT_SHOW" and msg ~= nil and type(msg) == "table") then
+        local data = msg;
+        msg = data["msg"];
+        icon = data["icon"];
+        time = data["length"];
+        sound = data["sound"];
+        options = data["options"];
+    end
+
+    if (isAlert and msg ~= nil and icon ~= nil and time ~= nil) then
         local color = nil;
         if (options ~= nil and options.color ~= nil) then
             color = options.color; 
@@ -73,7 +84,14 @@ function alerts.onShow(env)
                 sound = overrideSound;
             end
 
-            local path = LibStub("LibSharedMedia-3.0"):Fetch("sound", sound);
+            local path = "";
+            local numSound = tonumber(sound);
+            if (numSound ~= nil) then
+                path = numSound;
+            else
+                path = LibStub("LibSharedMedia-3.0"):Fetch("sound", sound);
+            end
+
             PlaySoundFile(path, "Master"); 
         end
         
