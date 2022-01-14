@@ -350,7 +350,7 @@ speedrunTimer.enhanceZones = function(env, zones)
         info["zoneId"] = zoneId;
         info["interactables"] = {};
         
-        if (zoneId == 334 and env.config.tk.bossesOnly) then
+        if (zoneId == 550 and env.config.tk.bossesOnly) then
             info["trash"] = {};
         end
         
@@ -364,7 +364,7 @@ speedrunTimer.enhanceZones = function(env, zones)
             end
         end
         
-        if (zoneId == 332 and env.config.ssc.bossStart) then
+        if (zoneId == 548 and env.config.ssc.bossStart) then
             local bossIds = {};
             for key, bossInfo in pairs(info["bosses"]) do
                 bossIds[bossInfo["id"]] = true;
