@@ -131,14 +131,22 @@ end
 
 function oct.Options.SetAutoLoot(info, value)
   oct.db.profile.AutoLoot.Default = value;
+  oct.Modules.AutoLoot.ManipulateEvents();
 end
 
 function oct.Options.GetAutoLootMisc()
-  return oct.db.profile.AutoLoot.Misc;
+  local misc = oct.db.profile.AutoLoot.Misc
+
+  if (not misc) then
+    return "nothing";
+  end
+
+  return misc;
 end
 
 function oct.Options.SetAutoLootMisc(info, value)
   oct.db.profile.AutoLoot.Misc = value;
+  oct.Modules.AutoLoot.ManipulateEvents();
 end
 
 -- Move to OverclockTools.Options

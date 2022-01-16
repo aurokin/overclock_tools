@@ -17,7 +17,7 @@ function oct.InitOptions()
       AutoMarkerDungeons = false,
       AutoLoot = {
         Default = false,
-        Misc = false,
+        Misc = "Nothing",
       },
       LootCollector = {},
       LootLogging = false,
@@ -149,9 +149,20 @@ function oct.InitOptions()
           },
           Misc = {
             order = 2,
-            name = "Pass Misc Loot",
-            desc = "Automatically pass useful but common items in the raid",
-            type = "toggle",
+            name = "Misc Loot",
+            desc = "Roll On Misc Loot like Marks / Gems",
+            type = "select",
+            values = {
+              nothing = "Nothing",
+              pass = "Pass",
+              need = "Need",
+            },
+            sorting = {
+              [1] = "nothing",
+              [2] = "pass",
+              [3] = "need",
+            },
+            style = "dropdown",
             get = oct.Options.GetAutoLootMisc,
             set = oct.Options.SetAutoLootMisc,
           },

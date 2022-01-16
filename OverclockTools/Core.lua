@@ -28,6 +28,7 @@ function oct:OnEnable()
     self:RegisterEvent("PLAYER_ENTERING_WORLD");
     self:RegisterEvent("TRADE_SKILL_SHOW");
     -- self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
+    self:RegisterEvent("UPDATE_INSTANCE_INFO");
     -- self:RegisterEvent("ZONE_CHANGED_NEW_AREA");
     
     self:RegisterChatCommand("oct", "ChatCommand");
@@ -88,6 +89,7 @@ end
 
 function oct:PLAYER_ENTERING_WORLD()
   -- Player Entering World
+  oct.Modules.AutoLoot.PLAYER_ENTERING_WORLD();
   oct.AutoMarker.PLAYER_ENTERING_WORLD();
   oct.SpecSync.PLAYER_ENTERING_WORLD();
 end
@@ -111,6 +113,10 @@ end
 
 function oct:TRADE_SKILL_SHOW()
   self:ScheduleTimer("TRADE_SKILL_SCAN", 0.5)
+end
+
+function oct:UPDATE_INSTANCE_INFO()
+  oct.Modules.AutoLoot.UPDATE_INSTANCE_INFO();
 end
 
 function oct:UPDATE_MOUSEOVER_UNIT()
