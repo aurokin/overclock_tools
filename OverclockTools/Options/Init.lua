@@ -34,8 +34,6 @@ function oct.InitOptions()
           }
         },
       },
-      LootCollector = {},
-      LootLogging = false,
       BankItems = {},
       TradeSkillRecipes = {},
       WeakAurasSaved = {},
@@ -69,21 +67,6 @@ function oct.InitOptions()
             desc = "Overclock Tools Character Export",
             type = "execute",
             func = oct.CharacterExport.ShowCharacterExport,
-          },
-          LootFrame = {
-            order = 3,
-            name = "Show Loot Log",
-            desc = "Shows Loot Overclock Tools Has Recorded",
-            type = "execute",
-            func = oct.LootCollectorFrame.createFrame,
-          },
-          LootLogging = {
-            order = 4,
-            type = "toggle",
-            name = "Loot Logging",
-            desc = "Enables Logging Loot",
-            get = oct.GetLootLogging,
-            set = oct.SetLootLogging,
           },
           DebugMode = {
             order = 5,

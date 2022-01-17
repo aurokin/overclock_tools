@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00032
+## Version: 00033
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
@@ -18,9 +18,6 @@ Utility/Utility.lua
 Utility/Json.lua
 Utility/FrameHelper.lua
 Utility/Sort.lua
-
-LootCollector/LootCollectorFrame.lua
-LootCollector/LootCollector.lua
 
 LootCouncil/LootCouncil.lua
 LootCouncil/LootCouncilFrame.lua

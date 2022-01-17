@@ -13,6 +13,7 @@ function oct.VersionCheck()
   elseif (lastVersion < version) then
     oct:Print("Welcome To v" .. constants.VersionName);
     oct:Print("Check The Changelog For Information About The Update!");
+    oct.VersionProcessUpdate(lastVersion, version)
   end
   oct.SetVersion(nil, version);
 
@@ -30,11 +31,18 @@ end
 
 function oct.AddOnIsFullyLoaded() 
   -- Update this anytime a file is added
-  if (oct.AutoMarker == nil) then
+  if (oct.LootCouncil == nil) then
     oct:Print("ERROR: This update requires restarting your client, please close all WoW Clients and start them again!");
     -- Display Error Box;
     return false;
   end
 
   return true;
+end
+
+function oct.VersionProcessUpdate(lastVersion, version)
+  if (lastVersion <= 32) then
+    oct.db.profile.LootCollector = nil;
+    oct.db.profile.LootLogging = nil;
+  end
 end

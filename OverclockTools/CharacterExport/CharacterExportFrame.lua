@@ -1,6 +1,5 @@
 local oct = OverclockTools;
 local aGUI = OverclockTools.AceGUI;
-local LootCollectorFrame = {};
 
 oct.OpenCharacterExport = false;
 
