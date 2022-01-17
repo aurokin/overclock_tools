@@ -1,8 +1,6 @@
 local oct = OverclockTools;
-local aGUI = oct.AceGUI;
 local fb = oct.FrameBuilder;
 local opt = oct.Options;
-local state = oct.State.LootCouncil.PromptFrame;
 local util = oct.Utility;
 
 local lc = oct.LootCouncil;

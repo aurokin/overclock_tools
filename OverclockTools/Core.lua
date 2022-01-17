@@ -141,7 +141,7 @@ function oct:ChatCommand(input)
   elseif (string.lower(input) == "changelog") then
     oct.Changelog();
   elseif (string.lower(input) == "lc") then
-    oct.LootCollectorFrame.createFrame();
+    oct.LootCouncil.Frame.ShowFrame();
   elseif (string.lower(input) == "assist") then
     oct.Modules.AutoAssist.Assist();
   elseif (string.lower(input) == "raidreset") then

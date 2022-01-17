@@ -168,4 +168,16 @@ function opt.SetLootCouncilPromptFramePoint(info, value)
   oct.LootCouncil.PromptFrame.BuildPromptContainer();
 end
 
+function opt.GetLootCouncilSessions()
+  return oct.db.profile.LootCouncil.Logic.Sessions;
+end
+
+function opt.GetLootCouncilSessionByKey(key)
+  return oct.db.profile.LootCouncil.Logic.Sessions[key];
+end
+
+function opt.SetLootCouncilSession(session)
+  oct.db.profile.LootCouncil.Logic.Sessions[session.key] = session;
+end
+
 -- Move to OverclockTools.Options

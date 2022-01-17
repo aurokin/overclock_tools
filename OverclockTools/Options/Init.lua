@@ -20,7 +20,9 @@ function oct.InitOptions()
         Misc = "Nothing",
       },
       LootCouncil = {
-        Logic = {},
+        Logic = {
+          Sessions = {},
+        },
         Frame = {},
         PromptFrame = {
           Move = false,
