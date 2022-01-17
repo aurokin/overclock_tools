@@ -17,7 +17,7 @@ local state = oct.State.LootCouncil.Frame;
 function lcf.BuildFrame()
     lcf.ReleaseFrame();
 
-    local lcfc = aGUI:Create("Frame");
+    lcfc = aGUI:Create("Frame");
     lcfc:SetTitle("Overclock Loot Council");
     lcfc:SetWidth(800);
     lcfc:SetCallback("OnClose", function(widget) lcf.ReleaseFrame(); end);
