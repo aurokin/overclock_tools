@@ -88,7 +88,8 @@ function FrameBuilder.ReleaseFrame(f)
 	f.height = nil;
     f:SetMouseClickEnabled(false);
     f:SetMouseMotionEnabled(false);
-
+    f:EnableMouse(false);
+    f:SetMovable(false);
 
     if (f.text ~= nil) then
         f.text:SetText("");

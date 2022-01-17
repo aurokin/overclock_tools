@@ -19,6 +19,19 @@ function oct.InitOptions()
         Default = false,
         Misc = "Nothing",
       },
+      LootCouncil = {
+        Logic = {},
+        Frame = {},
+        PromptFrame = {
+          Move = false,
+          Point = {
+            point = "TOPLEFT",
+            relativePoint = "TOPLEFT",
+            x = 0,
+            y = 0,
+          }
+        },
+      },
       LootCollector = {},
       LootLogging = false,
       BankItems = {},
@@ -167,6 +180,21 @@ function oct.InitOptions()
             set = oct.Options.SetAutoLootMisc,
           },
         },
+      },
+      lc = {
+        order = 4,
+        name = "Loot Council",
+        type = "group",
+        args = {
+            MoveLootCouncilFrame = {
+              order = 1,
+              name = "Move Loot Council Frame",
+              desc = "Enables you to move the loot council frames",
+              type = "toggle",
+              get = oct.Options.GetMoveLootCouncilPromptFrame,
+              set = oct.Options.SetMoveLootCouncilPromptFrame,
+            }
+        }
       }
     },
   };

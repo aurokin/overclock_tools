@@ -8,6 +8,7 @@ local util = oct.Utility;
 local lc = oct.LootCouncil;
 local lcpf = lc.PromptFrame;
 local lcpfc = nil;
+local mover = nil;
 
 local height = 58;
 local width = 340;
@@ -32,33 +33,66 @@ function lcpf.AddPromptFrame(itemId) -- Other Key Information Needed Here
 end
 
 function lcpf.BuildPromptContainer()
-    if (lcpfc ~= nil) then
-        fb.ReleaseFrame(lcpfc);
-        lcpfc = nil;
-    end
+    lcpf.ReleaseFrame();
 
-    lcpfc = fb.CreateFrame("Frame");
-    lcpfc:SetWidth(width + 2);
-    lcpfc:SetPoint("CENTER", UIParent, "CENTER");
+    if (state.activeItems[1] ~= nil) then
+        local curPoint = opt.GetLootCouncilPromptFramePoint();
+        local movable = opt.GetMoveLootCouncilPromptFrame();
+        lcpfc = fb.CreateFrame("Frame");
+        lcpfc:SetWidth(width + 2);
+        lcpfc:SetPoint(curPoint.point, UIParent, curPoint.relativePoint, curPoint.x, curPoint.y);
+        lcpfc:IsMovable(movable);
 
-    local parent = lcpfc;
-    local first = true;
-    local total = 0;
-    for k, key in ipairs(state.activeItems) do
-        local itemId = state.keys[key];
-        if (itemId ~= nil) then
-            local f = lcpf.BuildPromptFrame(key, itemId, parent, first);
-            if (f ~= nil) then
-                parent = f;
-                total = total + 1;
-                first = false;
+        if (movable) then
+            lcpfc:EnableMouse(true);
+            lcpfc:SetMovable(true);
+            lcpfc:SetScript("OnMouseDown", function(self, button) 
+                if (button == "LeftButton" and not self.userdata.isMoving) then
+                    self.userdata.isMoving = true;
+                    self:StartMoving();
+                end
+            end)
+            lcpfc:SetScript("OnMouseUp", function(self, button) 
+                if (button == "LeftButton" and self.userdata.isMoving) then
+                    self:StopMovingOrSizing();
+                    self:ClearAllPoints();
+
+                    local x = self:GetLeft();
+                    local y = self:GetTop();
+                    local t = {
+                        point = "TOPLEFT",
+                        relativePoint = "BOTTOMLEFT",
+                        x = x,
+                        y = y,
+                    };
+
+                    opt.SetLootCouncilPromptFramePoint(nil, t);
+                end
+            end)
+
+            lcpfc.scripts["OnMouseDown"] = true;
+            lcpfc.scripts["OnMouseUp"] = true;
+        end
+
+        local parent = lcpfc;
+        local first = true;
+        local total = 0;
+        for k, key in ipairs(state.activeItems) do
+            local itemId = state.keys[key];
+            if (itemId ~= nil) then
+                local f = lcpf.BuildPromptFrame(key, itemId, parent, first);
+                if (f ~= nil) then
+                    parent = f;
+                    total = total + 1;
+                    first = false;
+                end
             end
         end
-    end
 
-    local newHeight = total * height + ((total - 1) * offset);
-    lcpfc:SetHeight(newHeight);
-    lcpfc:Show();
+        local newHeight = total * height + ((total - 1) * offset);
+        lcpfc:SetHeight(newHeight);
+        lcpfc:Show();
+    end
 end
 
 function lcpf.BuildPromptFrame(key, itemId, parent, first)
@@ -246,6 +280,13 @@ function lcpf.BuildItemNameFrame(parent, itemName, itemQuality)
     return f;
 end
 
+function lcpf.ReleaseFrame()
+    if (lcpfc ~= nil) then
+        fb.ReleaseFrame(lcpfc);
+        lcpfc = nil;
+    end
+end
+
 function lcpf.PerformAction(key, action)
     if (action == "Pass") then
         lcpf.RemovePromptFrame(key);
@@ -265,4 +306,8 @@ function lcpf.RemovePromptFrame(key)
         state.keys[key] = nil;
         lcpf.BuildPromptContainer();
     end
+end
+
+function lcpf.ShowFrame()
+    lcpf.BuildPromptContainer();
 end

@@ -1,4 +1,5 @@
 local oct = OverclockTools;
+local opt = oct.Options;
 local constants = oct.Constants;
 
 function oct.GetDebugMode(info)
@@ -64,11 +65,11 @@ function oct.SetAutoMarkerZone(zoneId, value)
   oct.AutoMarker.ManipulateEvents();
 end
 
-function oct.Options.GetAutoMarkerDungeons()
+function opt.GetAutoMarkerDungeons()
   return oct.db.profile.AutoMarkerDungeons;
 end
 
-function oct.Options.SetAutoMarkerDungeons(info, value)
+function opt.SetAutoMarkerDungeons(info, value)
   oct.db.profile.AutoMarkerDungeons = value;
   oct.AutoMarker.ManipulateEvents();
 end
@@ -88,53 +89,53 @@ function oct.CreateAutoMakerOptions(options)
   end
 end
 
-function oct.Options.GetAutoAssistAdvisors()
+function opt.GetAutoAssistAdvisors()
   return oct.db.profile.AutoAssist.Advisors;
 end
 
-function oct.Options.SetAutoAssistAdvisors(info, value)
+function opt.SetAutoAssistAdvisors(info, value)
   oct.db.profile.AutoAssist.Advisors = value;
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
 
-function oct.Options.GetAutoAssistHealers()
+function opt.GetAutoAssistHealers()
   return oct.db.profile.AutoAssist.Healers;
 end
 
-function oct.Options.SetAutoAssistHealers(info, value)
+function opt.SetAutoAssistHealers(info, value)
   oct.db.profile.AutoAssist.Healers = value;
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
-function oct.Options.GetAutoAssistTanks()
+function opt.GetAutoAssistTanks()
   return oct.db.profile.AutoAssist.Tanks;
 end
 
-function oct.Options.SetAutoAssistTanks(info, value)
+function opt.SetAutoAssistTanks(info, value)
   oct.db.profile.AutoAssist.Tanks = value;
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
-function oct.Options.GetAutoAssistOfficers()
+function opt.GetAutoAssistOfficers()
   return oct.db.profile.AutoAssist.Officers;
 end
 
-function oct.Options.SetAutoAssistOfficers(info, value)
+function opt.SetAutoAssistOfficers(info, value)
   oct.db.profile.AutoAssist.Officers = value;
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
-function oct.Options.GetAutoLoot()
+function opt.GetAutoLoot()
   return oct.db.profile.AutoLoot.Default;
 end
 
-function oct.Options.SetAutoLoot(info, value)
+function opt.SetAutoLoot(info, value)
   oct.db.profile.AutoLoot.Default = value;
   oct.Modules.AutoLoot.ManipulateEvents();
 end
 
-function oct.Options.GetAutoLootMisc()
+function opt.GetAutoLootMisc()
   local misc = oct.db.profile.AutoLoot.Misc
 
   if (not misc) then
@@ -144,9 +145,27 @@ function oct.Options.GetAutoLootMisc()
   return misc;
 end
 
-function oct.Options.SetAutoLootMisc(info, value)
+function opt.SetAutoLootMisc(info, value)
   oct.db.profile.AutoLoot.Misc = value;
   oct.Modules.AutoLoot.ManipulateEvents();
+end
+
+function opt.GetMoveLootCouncilPromptFrame()
+  return oct.db.profile.LootCouncil.PromptFrame.Move;
+end
+
+function opt.SetMoveLootCouncilPromptFrame(info, value)
+  oct.db.profile.LootCouncil.PromptFrame.Move = value;
+  oct.LootCouncil.PromptFrame.BuildPromptContainer();
+end
+
+function opt.GetLootCouncilPromptFramePoint()
+  return oct.db.profile.LootCouncil.PromptFrame.Point;
+end
+
+function opt.SetLootCouncilPromptFramePoint(info, value)
+  oct.db.profile.LootCouncil.PromptFrame.Point = value;
+  oct.LootCouncil.PromptFrame.BuildPromptContainer();
 end
 
 -- Move to OverclockTools.Options
