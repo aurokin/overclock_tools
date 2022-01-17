@@ -22,6 +22,10 @@ Utility/Sort.lua
 LootCollector/LootCollectorFrame.lua
 LootCollector/LootCollector.lua
 
+LootCouncil/LootCouncil.lua
+LootCouncil/LootCouncilFrame.lua
+LootCouncil/LootCouncilPromptFrame.lua
+
 CharacterExport/Bank.lua
 CharacterExport/TradeSkill.lua
 CharacterExport/CharacterExport.lua

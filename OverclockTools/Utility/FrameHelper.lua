@@ -1,6 +1,12 @@
 local oct = OverclockTools;
 local aGUI = OverclockTools.AceGUI;
 local FrameBuilder = {};
+local FramePool = {
+    Default = {},
+    BackdropTemplate = {},
+    UIPanelButtonTemplate = {},
+};
+local TotalFrames = 0;
 
 function FrameBuilder.BuildHeader(container, group, history)
     local h = aGUI:Create("Label");
@@ -31,6 +37,79 @@ function FrameBuilder.BuildDropdown(list, label)
     f:SetList(list);
 
     return f;
+end
+
+function FrameBuilder.CreateFrame(type, template)
+    local fp = FramePool.Default;
+
+    if (template == "BackdropTemplate") then
+        fp = FramePool.BackdropTemplate;
+    elseif (template == "UIPanelButtonTemplate") then
+        fp = FramePool.UIPanelButtonTemplate;
+    end
+
+    if (fp[1] == nil) then
+        -- Create Frame
+        TotalFrames = TotalFrames + 1;
+        local fName = string.format("OCTFrame%d", TotalFrames);
+        local f = CreateFrame(type, fName, UIParent, template);
+        f.userdata = {};
+        f.scripts = {};
+        f.template = template;
+
+        return f;
+    else
+        local f = fp[1];
+        table.remove(fp, 1);
+        return f;
+    end
+end
+
+function FrameBuilder.ReleaseFrame(f)
+    local children = { f:GetChildren() }
+
+    for i, child in ipairs(children) do
+        FrameBuilder.ReleaseFrame(child);
+    end
+
+    -- Actual Hiding Frame
+	f:Hide();
+
+    for script, enabled in pairs(f.scripts) do
+        f:SetScript(script, nil);
+    end
+
+    f.userdata = {};
+    f.scripts = {};
+	f:ClearAllPoints();
+	f:Hide();
+	f:SetParent(UIParent);
+	f.width = nil;
+	f.height = nil;
+    f:SetMouseClickEnabled(false);
+    f:SetMouseMotionEnabled(false);
+
+
+    if (f.text ~= nil) then
+        f.text:SetText("");
+    end
+
+    if (f.texture ~= nil) then
+        f.texture:SetTexture(nil);
+        -- f.texture:SetColorTexture(1, 1, 1, 1);
+        f.texture:SetAllPoints(nil);
+    end
+
+    local fp = FramePool.Default;
+    if (f.template == "BackdropTemplate") then
+        f:SetBackdrop(nil);
+        fp = FramePool.BackdropTemplate;
+    elseif (f.template == "UIPanelButtonTemplate") then
+        f:SetAttribute("OnClick", nil);
+        fp = FramePool.UIPanelButtonTemplate;
+    end
+
+    table.insert(fp, f);
 end
 
 function FrameBuilder.ScrollContainer(container)

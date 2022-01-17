@@ -1,0 +1,268 @@
+local oct = OverclockTools;
+local aGUI = oct.AceGUI;
+local fb = oct.FrameBuilder;
+local opt = oct.Options;
+local state = oct.State.LootCouncil.PromptFrame;
+local util = oct.Utility;
+
+local lc = oct.LootCouncil;
+local lcpf = lc.PromptFrame;
+local lcpfc = nil;
+
+local height = 58;
+local width = 340;
+local offset = 10;
+
+oct.State.LootCouncil.PromptFrame = {
+    activeItems = {},
+    keys = {},
+}; 
+local state = oct.State.LootCouncil.PromptFrame;
+
+function lcpf.AddPromptFrame(itemId) -- Other Key Information Needed Here
+    if (itemId ~= nil and itemId ~= 0) then
+        local now = GetTime();
+        local key = string.format("%d-%.3f", itemId, now);
+
+        table.insert(state.activeItems, key);
+        state.keys[key] = itemId;
+
+        lcpf.BuildPromptContainer();
+    end
+end
+
+function lcpf.BuildPromptContainer()
+    if (lcpfc ~= nil) then
+        fb.ReleaseFrame(lcpfc);
+        lcpfc = nil;
+    end
+
+    lcpfc = fb.CreateFrame("Frame");
+    lcpfc:SetWidth(width + 2);
+    lcpfc:SetPoint("CENTER", UIParent, "CENTER");
+
+    local parent = lcpfc;
+    local first = true;
+    local total = 0;
+    for k, key in ipairs(state.activeItems) do
+        local itemId = state.keys[key];
+        if (itemId ~= nil) then
+            local f = lcpf.BuildPromptFrame(key, itemId, parent, first);
+            if (f ~= nil) then
+                parent = f;
+                total = total + 1;
+                first = false;
+            end
+        end
+    end
+
+    local newHeight = total * height + ((total - 1) * offset);
+    lcpfc:SetHeight(newHeight);
+    lcpfc:Show();
+end
+
+function lcpf.BuildPromptFrame(key, itemId, parent, first)
+    local itemInfo = { GetItemInfo(itemId) }
+    local itemName = itemInfo[1];
+
+    if (itemName ~= nil) then
+        local itemLink = itemInfo[2];
+        local itemQuality = itemInfo[3];
+        local itemIcon = itemInfo[10];
+
+        local container = lcpf.BuildContainerFrame(parent, first);
+        local item = lcpf.BuildItemFrame(container, itemLink, itemIcon);
+        local itemName = lcpf.BuildItemNameFrame(item, itemName, itemQuality);
+        lcpf.BuildActionFrames(item, key);
+
+        return container;
+    end
+    
+    return nil;
+end
+
+function lcpf.BuildContainerFrame(parent, first)
+    local f = fb.CreateFrame("Frame", "BackdropTemplate");
+
+    f:SetParent(parent);
+    f:SetHeight(height);
+    f:SetWidth(width);
+    local x = 0;
+    local y = -1 * offset;
+    local relativeAnchor = "BOTTOMLEFT"
+
+    if (first) then
+        y = 0;
+        relativeAnchor = "TOPLEFT"
+    end
+
+    f:SetPoint("TOPLEFT", parent, relativeAnchor, x, y);
+
+    local edgeSize = 1;
+    local tileSize = 1;
+
+    local backdropInfo = {
+        bgFile = "Interface\\AddOns\\OverclockTools\\Assets\\Textures\\Flat.tga",
+        edgeFile = "Interface\\AddOns\\OverclockTools\\Assets\\Textures\\Flat.tga",
+        tile = true,
+        tileEdge = true,
+        edgeSize = edgeSize,
+        tileSize = tileSize,
+    }
+
+    f:SetBackdrop(backdropInfo);
+    f:SetBackdropColor(0, 0, 0, 0.4);
+    f:SetBackdropBorderColor(0, 0, 0, 1);
+
+    f:Show();
+
+    return f;
+end
+
+function lcpf.BuildItemFrame(parent, link, iconId, key)
+    local f = fb.CreateFrame("Frame", "BackdropTemplate");
+    local size = 50;
+    f:SetParent(parent);
+    f:SetHeight(size);
+    f:SetWidth(size);
+    f:SetPoint("LEFT", parent, "LEFT", 4, 0);
+
+    f.texture = f:CreateTexture();
+    f.texture:SetAllPoints(f);
+    f.texture:SetTexture(iconId);
+    f.texture:SetTexCoord(0.1, 0.9, 0.1, 0.9);
+
+    f:SetMouseMotionEnabled(true);
+    f.userdata.showTooltip = function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_PRESERVE");
+        GameTooltip:SetHyperlink(link);
+        GameTooltip:Show();
+        self:SetScript("OnUpdate", f.userdata.onUpdate);
+        -- https://wowwiki-archive.fandom.com/wiki/API_GameTooltip_SetHyperlink
+    end
+    f.userdata.hideTooltip = function(self)
+        GameTooltip:Hide();
+        self:SetScript("OnUpdate", nil);
+        -- https://wowwiki-archive.fandom.com/wiki/API_GameTooltip_SetHyperlink
+    end
+    f.userdata.onUpdate = function(self, elapsed)
+        local lastUpdate = self.userdata.lastUpdate;
+        local now = GetTime();
+        if (lastUpdate == nil or lastUpdate + 0.2 < now) then
+            f.userdata.showTooltip(self);
+            f.userdata.lastUpdate = now;
+        end
+    end
+
+    f:SetScript("OnEnter", f.userdata.showTooltip);
+    f:SetScript("OnLeave", f.userdata.hideTooltip);
+    f.scripts["OnEnter"] = true;
+    f.scripts["OnLeave"] = true;
+    f.scripts["OnUpdate"] = true;
+
+    
+    local edgeSize = size + 1;
+    local backdropInfo = {
+        edgeFile = "Interface\\AddOns\\OverclockTools\\Assets\\Textures\\Flat.tga",
+        tileEdge = true,
+        edgeSize = edgeSize,
+    }
+    f:SetBackdrop(backdropInfo);
+    f:SetBackdropColor(0, 0, 0, 0);
+    f:SetBackdropBorderColor(0, 0, 0, 1);
+
+    f:Show();
+
+    return f;
+end
+
+function lcpf.BuildActionFrames(parent, key)
+    local actions = {
+        [1] = "Main Spec",
+        [2] = "Minor Upgrade",
+        [3] = "Off Spec",
+        [4] = "Pass",
+    }
+
+    for k, action in ipairs(actions) do
+        parent = lcpf.BuildActionFrame(parent, action, key);
+    end
+end
+
+function lcpf.BuildActionFrame(parent, action, key)
+    local f = fb.CreateFrame("Button", "UIPanelButtonTemplate");
+    local size = 24;
+
+    f:SetParent(parent);
+    f:SetHeight(size);
+    f:SetPoint("BOTTOMLEFT", parent, "BOTTOMRIGHT", 3, 0);
+
+    f.texture = f:CreateTexture();
+    f.texture:SetAllPoints(f);
+    f.texture:SetTexture("Interface\\AddOns\\OverclockTools\\Assets\\Textures\\Flat.tga");
+
+    if (action == "Pass") then
+        local r = 153 / 255;
+        local g = 50 / 255;
+        local b = 50 / 255;
+        f.texture:SetColorTexture(r, g, b, 1);
+    else
+        f.texture:SetColorTexture(0, 0, 0, 1);
+    end
+
+    f:SetText(action);
+    f:SetWidth(f.Text:GetWidth() + 4);
+
+    f:SetMouseClickEnabled(true);
+    f:SetMouseMotionEnabled(true);
+    f:SetScript("OnClick", function()
+        lcpf.PerformAction(key, action);
+    end);
+    f.scripts["OnClick"] = true;
+
+    f:Show();
+
+    return f;
+end
+
+function lcpf.BuildItemNameFrame(parent, itemName, itemQuality)
+    local f = fb.CreateFrame("Frame", "BackdropTemplate");
+    local size = 26;
+    f:SetParent(parent);
+    f:SetHeight(size);
+    f:SetWidth(340);
+    f:SetPoint("TOPLEFT", parent, "TOPRIGHT");
+
+    f.text = f:CreateFontString();
+    f.text:SetFont("Fonts\\FRIZQT__.TTF", size, "OUTLINE"); -- Add Variable
+    f.text:SetPoint("LEFT", 3, -1);
+    
+    local hex = ITEM_QUALITY_COLORS[itemQuality].hex;
+    local colorName = string.format("%s%s", hex, itemName);
+    f.text:SetText(colorName);
+
+    f:Show();
+
+    return f;
+end
+
+function lcpf.PerformAction(key, action)
+    if (action == "Pass") then
+        lcpf.RemovePromptFrame(key);
+    end
+end
+
+function lcpf.RemovePromptFrame(key)
+    local i = nil;
+    for k, v in ipairs(state.activeItems) do
+        if (key == v) then
+            i = k;
+        end
+    end
+
+    if (i ~= nil) then
+        table.remove(state.activeItems, i);
+        state.keys[key] = nil;
+        lcpf.BuildPromptContainer();
+    end
+end
