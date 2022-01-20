@@ -8,6 +8,7 @@ state.LootCouncil = {
     PromptFrame = {},
     Logic = {
         CurrentSession = nil,
+        StoredItems = {},
     },
 }
 
@@ -80,8 +81,41 @@ function lcl.CreateItem(session)
     end
 end
 
+function lcl.Dispatch(data, sender)
+    if (data["id"] == "LC_END_SESSION") then
+        lcl.EndSession(data);
+    elseif (data["id"] == "LC_NEW_SESSION") then
+        lcl.SetSession(data.session);
+    elseif (data["id"] == "LC_NEW_ITEM") then
+        lcl.SetAdditionalItem(data, sender);
+    elseif (data["id"] == "LC_ITEM_RESPONSE") then
+        lcl.SetResponse(data, sender);
+    elseif (data["id"] == "LC_SYNC_REQUEST") then
+        lcl.ResponseToSyncRequest(data, sender);
+    elseif (data["id"] == "LC_SYNC_RESPONSE") then
+        lcl.ProcessSyncRequest(data);
+    end
+end
+
+function lcl.EndSession(data)
+    if (type(data) == "table" and state.LootCouncil.Logic.CurrentSession == data.sessionKey) then
+        state.LootCouncil.Logic.CurrentSession = nil;
+    end
+end
+
+function lcl.SendEndSession()
+    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    if (type(session) == "table") then
+        local data = {
+            id = "LC_END_SESSION",
+            module = "LC",
+            sessionKey = session.key,
+        }
+    end
+end
+
 function lcl.SendItemResponse(key, action)
-    local session = opt.GetLootCouncilSession();
+    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
     if (type(session) == "table") then
         local index = nil;
         local item = nil;
@@ -105,25 +139,111 @@ function lcl.SendItemResponse(key, action)
                     sessionKey = session.key,
                     itemKey = item.key,
                     action = action,
-                    oct.Modules.Comms.SendData(data, "GROUP"),
                 }
+
+                oct.Modules.Comms.SendData(data, "GROUP"),
             end
         end
     end
 end
 
-function lcl.SetAdditionalItem(data)
+function lcl.ProcessSyncRequest(data)
+    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    if (type(data) == "table" and type(data.session) == "table") then
+        local session = data.session; 
+        lcl.SetSession(session);
+
+        for k, item in ipairs(state.LootCouncil.Logic.StoredItems) do
+            lcl.SetAdditionalItem({ sessionKey = session.key, item = item})
+        end
+
+        state.LootCouncil.Logic.StoredItems = {};
+    end
+end
+
+function lcl.ResponseToSyncRequest(data, sender)
+    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    if (type(data) == "table" and type(session) == "table") then
+        local key = data.sessionKey;
+        if (key ~= nil) then
+            if (session.key == data.sessionKey) then
+                local data = {
+                    id = "LC_SYNC_RESPONSE",
+                    module = "LC",
+                    sessionKey = session.key,
+                    session = session,
+                }
+
+                oct.Modules.Comms.SendData(data, "WHISPER", nil, sender);
+            end
+        end
+    end
+end
+
+function lcl.SendSyncRequest(sessionKey, sender)
+    local data = {
+        id = "LC_SYNC_REQUEST",
+        module = "LC",
+        sessionKey = session.key
+    }
+
+    oct.Modules.Comms.SendData(data, "WHISPER", nil, sender);
+end
+
+function lcl.SetAdditionalItem(data, sender)
     if (type(data) == "table" and type(data.item) == "table") then
-        local session = opt.GetLootCouncilSession();
+        local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
         if (data.sessionKey == session.key) then
             -- Set Item
             table.insert(session.items, data.item);
             LootCouncil.PromptFrame.AddPromptFrame(data.item);
-        else
+        elseif (sender ~= nil) then
+            lcl.ProcessSyncRequest(data.sessionKey, sender);
             oct:Print("Received new loot council item but your session is not synced");
         end
     else
         oct:Print("Attempt to decode new loot council item but data appears invalid");
+    end
+end
+
+function lcl.SetResponse(data, sender)
+        if (type(data) == "table") then
+            local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+            if (data.sessionKey == session.key) then
+                -- Set Item
+                local index = nil;
+                local item = nil;
+
+                for i, loopItem in ipairs(session.items) do 
+                    if (data.itemKey == loopItem.key) then
+                        index = i;
+                        item = loopItem;
+                        break;
+                    end
+                end
+
+                if (index ~= nil and item ~= nil) then
+                    local category = "mainSpec";
+                    if (data.action == "Minor Upgrade") then
+                        category = "minorUpgrade";
+                    elseif (data.action == "Off Spec") then
+                        category = "offSpec";
+                    elseif (data.action == "Pass") then
+                        category = "pass";
+                    end
+
+                    item.responses[category] = {
+                        name = sender,
+                    }
+
+                    session.items[index] = item;
+                end
+            else
+                oct:Print("Received new loot council item but your session is not synced");
+            end
+        else
+            oct:Print("Attempt to decode new loot council item but data appears invalid");
+        end
     end
 end
 
@@ -132,15 +252,10 @@ function lcl.SetSession(session)
     state.LootCouncil.Logic.CurrentSession = session.key;
 end
 
+-- Start Button
+-- End Button
 -- Sync Button
--- Process New Session
--- Process Sync Session
--- Process End Session
--- Report Back What Session You're On
--- If Sessions Don't Sync, Ask Sender For Their Session, WHISPER For Their Session -> That Player Whispers Back, Compare the two sessions, and take the newer session! This will require an unresolved item cache
 -- Show Items You Didn't Respond To On Reload / Login
--- Store Item Responses As Objects To Eventually Add Comments
 -- Test Mode
--- End Session
 
 oct.LootCouncil = LootCouncil;

@@ -169,6 +169,8 @@ function oct:ChatComm(prefix, input, distribution, sender)
               oct.SpecSync.sendRole(true);
           elseif (data["id"] == "SPEC_SYNC_ROLE") then
             oct.SpecSync.receiveRole(data)
+          elseif (data["module"] == "LC") then
+            lcl.Dispatch(data, sender);
           end
       end
     elseif (prefix == "OVERCLOCK_WA") then

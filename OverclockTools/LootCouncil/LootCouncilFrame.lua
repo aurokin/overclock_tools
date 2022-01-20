@@ -161,6 +161,8 @@ function lcf.AddItemResponse(str, responses, key)
             category = "Minor Upgrade";
         elseif (key == "offSpec") then
             category = "Off Spec";
+        elseif (key == "pass") then
+            -- Do Nothing
         end
 
         local namesFound = false;
