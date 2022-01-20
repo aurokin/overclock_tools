@@ -381,8 +381,11 @@ function neckManager.addNeckToState(env, s, info, neckKey, order)
 
     if (not newNeckState["hasItem"] or (newNeckState["isReady"] and not newNeckState["isActive"])) then
         -- Should be static, but WAs has a bug
-        newNeckState["duration"] = 1;
-        newNeckState["expirationTime"] = GetTime();
+        -- newNeckState["duration"] = 1;
+        -- newNeckState["expirationTime"] = GetTime();
+        newNeckState["progressType"] = "static";
+        newNeckState["value"] = 1;
+        newNeckState["total"] = 1;
     else
         local now = GetTime();
         if (newNeckState["isActive"]) then

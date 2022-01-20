@@ -166,9 +166,9 @@ function lcf.AddItemResponse(str, responses, key)
         local namesFound = false;
         local names = {};
 
-        for name in pairs(r) do
+        for obj in pairs(r) do
             namesFound = true;
-            table.insert(names, name);
+            table.insert(names, obj.name);
         end
 
         if (namesFound) then

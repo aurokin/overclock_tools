@@ -18,13 +18,13 @@ oct.State.LootCouncil.PromptFrame = {
 }; 
 local state = oct.State.LootCouncil.PromptFrame;
 
-function lcpf.AddPromptFrame(itemId) -- Other Key Information Needed Here
-    if (itemId ~= nil and itemId ~= 0) then
+function lcpf.AddPromptFrame(item)
+    if (type(item) == "table" and item.key ~= nil) then
         local now = GetTime();
-        local key = string.format("%d-%.3f", itemId, now);
+        local key = item.key;
 
         table.insert(state.activeItems, key);
-        state.keys[key] = itemId;
+        state.keys[key] = item;
 
         lcpf.BuildPromptContainer();
     end
@@ -76,7 +76,8 @@ function lcpf.BuildPromptContainer()
         local first = true;
         local total = 0;
         for k, key in ipairs(state.activeItems) do
-            local itemId = state.keys[key];
+            local item = state.keys[key];
+            local itemId = item.itemId;
             if (itemId ~= nil) then
                 local f = lcpf.BuildPromptFrame(key, itemId, parent, first);
                 if (f ~= nil) then
@@ -286,9 +287,8 @@ function lcpf.ReleaseFrame()
 end
 
 function lcpf.PerformAction(key, action)
-    if (action == "Pass") then
-        lcpf.RemovePromptFrame(key);
-    end
+    lc.Logic.SendItemResponse(key, action);
+    lcpf.RemovePromptFrame(key);
 end
 
 function lcpf.RemovePromptFrame(key)
