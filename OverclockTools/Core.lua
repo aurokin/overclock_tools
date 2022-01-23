@@ -119,27 +119,34 @@ end
 
 function oct:ZONE_CHANGED_NEW_AREA()
   oct.AutoMarker.ZONE_CHANGED_NEW_AREA();
-  oct.AutoLoot.ZONE_CHANGED_NEW_AREA();
+  oct.Modules.AutoLoot.ZONE_CHANGED_NEW_AREA();
 end
 
 function oct:ChatCommand(input)
-  if (string.lower(input) == "cam") then
+  local inputSplit = { strsplit(" ", input, 2) };
+  local firstParam = string.lower(inputSplit[1]);
+  if (firstParam == "cam") then
     oct.AutoMarker.resetMarkersInUse();
-  elseif (string.lower(input) == "am") then
+  elseif (firstParam == "am") then
     oct.AutoMarker.markNameplates(false);
   elseif (string.lower(input) == "am reset") then
     oct.AutoMarker.markNameplates(true);
-  elseif (string.lower(input) == "debugmode") then
+  elseif (firstParam == "debugmode") then
     oct.SetDebugMode(nil, (not oct.GetDebugMode(nil)));
-  elseif (string.lower(input) == "ce") then
+  elseif (firstParam == "ce") then
     oct.CharacterExport.ShowCharacterExport();
-  elseif (string.lower(input) == "changelog") then
+  elseif (firstParam == "changelog") then
     oct.Changelog();
-  elseif (string.lower(input) == "lc") then
-    oct.LootCouncil.Frame.ShowFrame();
-  elseif (string.lower(input) == "assist") then
+  elseif (firstParam == "lc") then
+    if (inputSplit[2] ~= nil and string.find(inputSplit[2], "item")) then
+      oct.LootCouncil.Logic.AddItem(inputSplit[2]);
+    else
+      oct.LootCouncil.Frame.ShowFrame();
+    end
+    
+  elseif (firstParam == "assist") then
     oct.Modules.AutoAssist.Assist();
-  elseif (string.lower(input) == "raidreset") then
+  elseif (firstParam == "raidreset") then
     wa.ResetRaid();
   else
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
@@ -171,7 +178,7 @@ function oct:ChatComm(prefix, input, distribution, sender)
           elseif (data["id"] == "SPEC_SYNC_ROLE") then
             oct.SpecSync.receiveRole(data)
           elseif (data["module"] == "LC") then
-            lcl.Dispatch(data, sender);
+            OverclockTools.LootCouncil.Logic.Dispatch(data, sender);
           end
       end
     elseif (prefix == "OVERCLOCK_WA") then

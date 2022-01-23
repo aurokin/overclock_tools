@@ -5,6 +5,7 @@ local opt = OverclockTools.Options;
 local lcState = oct.State.LootCouncil.Logic;
 local util = oct.Utility;
 
+local lcl = oct.LootCouncil.Logic;
 local lcf = oct.LootCouncil.Frame;
 local lcfc = nil;
 
@@ -46,12 +47,26 @@ function lcf.BuildActiveHeader(parent)
     local curSession = lcState.CurrentSession;
     local label = fb.BuildLabel(curSession, 0.5);
     local btn = aGUI:Create("Button");
+    btn:SetRelativeWidth(0.25);
     btn:SetText("End Session");
     btn:SetDisabled(false);
     -- Need to add OnHook for Click
+    btn:SetCallback("OnClick", function() 
+        lcl.SendEndSession();
+    end)
+
+    local syncBtn = aGUI:Create("Button");
+    syncBtn:SetRelativeWidth(0.25);
+    syncBtn:SetText("Sync Session");
+    syncBtn:SetDisabled(false);
+    -- Need to add OnHook for Click
+    syncBtn:SetCallback("OnClick", function() 
+        -- Not Working
+    end)
 
     parent:AddChild(label);
     parent:AddChild(btn);
+    parent:AddChild(syncBtn);
 end
 
 function lcf.BuildInactiveHeader(parent)
@@ -67,6 +82,10 @@ function lcf.BuildInactiveHeader(parent)
     btn:SetText("Start Session");
     btn:SetDisabled(false);
     -- Need to add OnHook for Click
+    -- lcl.CreateSession()
+    btn:SetCallback("OnClick", function() 
+        lcl.CreateSession();
+    end)
 
     parent:AddChild(input);
     parent:AddChild(btn);
@@ -82,24 +101,29 @@ function lcf.BuildExportFilter(parent)
     for key, s in pairs(sessions) do 
         table.insert(sorted, s);
     end
-    table.sort(sorted, function(a, b) return a.serverTime <= b.serverTime; end);
+    table.sort(sorted, function(a, b) return a.serverTime >= b.serverTime; end);
 
     local sortedDisplay = {};
+    local simpleSessions = {};
     for k, s in ipairs(sorted) do
-        table.insert(sortedDisplay, sorted.key);
+        table.insert(sortedDisplay, s.key);
+        simpleSessions[s.key] = s.key;
     end
-
-    local export = fb.BuildDropdown(sortedDisplay, "Session");
-    export:SetValue(state.ExportSessionKey);
-    export:SetCallback("OnValueChanged", function(key)
-        state.ExportSessionKey = key;
-        exportButton:SetDisabled(state.ExportSessionKey == nil);
-     end);
-    export:SetRelativeWidth(0.5)
 
     local exportButton = aGUI:Create("Button")
     exportButton:SetText("Export");
     exportButton:SetDisabled(state.ExportSessionKey == nil);
+    exportButton:SetCallback("OnClick", function() 
+        lcf.BuildFrame();
+    end)
+
+    local export = fb.BuildDropdown(simpleSessions, "Session", sortedDisplay);
+    export:SetValue(state.ExportSessionKey);
+    export:SetCallback("OnValueChanged", function(self, e, key)
+        state.ExportSessionKey = key;
+        exportButton:SetDisabled(state.ExportSessionKey == nil);
+     end);
+    export:SetRelativeWidth(0.5)
 
     g:AddChild(export);
     g:AddChild(exportButton);
@@ -124,7 +148,7 @@ function lcf.GenerateExportString()
     local session = opt.GetLootCouncilSessionByKey(state.ExportSessionKey);
     if (session ~= nil) then
         local items = session.items;
-        table.sort(items, function(a, b) return a.serverTime >= b.serverTime; end);
+        table.sort(items, function(a, b) return a.serverTime <= b.serverTime; end);
 
         for k, item in ipairs(items) do
             local itemName = GetItemInfo(item.itemId);
@@ -132,9 +156,9 @@ function lcf.GenerateExportString()
             if (itemName ~= nil) then
                 local original = string.format("%s%s\n", str, itemName);
                 str = string.format("%s%s\n", str, itemName);
-                str = lcf.AddItemResponse(str, session.responses, "mainSpec");
-                str = lcf.AddItemResponse(str, session.responses, "minorUpgrade");
-                str = lcf.AddItemResponse(str, session.responses, "offSpec");
+                str = lcf.AddItemResponse(str, item.responses, "mainSpec");
+                str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
+                str = lcf.AddItemResponse(str, item.responses, "offSpec");
 
                 if (str == original) then
                     str = string.format("%s--- Everyone Passed ---", str);
@@ -155,20 +179,18 @@ function lcf.AddItemResponse(str, responses, key)
 
     local r = responses[key];
 
-    if (r ~= nil) then
+    if (type(r) == "table") then
         local category = "Main Spec";
         if (key == "minorUpgrade") then
             category = "Minor Upgrade";
         elseif (key == "offSpec") then
             category = "Off Spec";
-        elseif (key == "pass") then
-            -- Do Nothing
         end
 
         local namesFound = false;
         local names = {};
 
-        for obj in pairs(r) do
+        for k, obj in ipairs(r) do
             namesFound = true;
             table.insert(names, obj.name);
         end
@@ -179,19 +201,25 @@ function lcf.AddItemResponse(str, responses, key)
             local s = "";
 
             for k, name in ipairs(names) do
-                if (s == "") then
-                    s = name;
+                if (k == 1) then
+                    s = string.format("%s: %s", category, name);
                 else
-                    s = string.format("%s, %s", str, name);
+                    s = string.format("%s, %s", s, name);
                 end
             end
 
-            str = string.format("%\n%s", str, s);
+            str = string.format("%s\n%s", str, s);
             return str;
         end
     end
 
     return str;
+end
+
+function lcf.RefreshFrame()
+    if (lcfc ~= nil) then
+        lcf.ShowFrame();
+    end
 end
 
 function lcf.ReleaseFrame()

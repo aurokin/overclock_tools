@@ -31,10 +31,16 @@ function FrameBuilder.BuildDropdownGroup(list)
     return f;
 end
 
-function FrameBuilder.BuildDropdown(list, label)
+function FrameBuilder.BuildDropdown(list, label, order)
     local f = aGUI:Create("Dropdown");
     f:SetLabel(label);
-    f:SetList(list);
+    
+
+    if (order ~= nil) then
+        f:SetList(list, order);
+    else
+        f:SetList(list);
+    end
 
     return f;
 end
