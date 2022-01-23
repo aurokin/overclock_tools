@@ -170,7 +170,7 @@ function lcf.GenerateExportString()
 
             if (itemName ~= nil) then
                 local original = string.format("%s%s\n", str, itemName);
-                str = string.format("%s%s\n", str, itemName);
+                str = string.format("%s**%s**", str, itemName);
                 str = lcf.AddItemResponse(str, item.responses, "mainSpec");
                 str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
                 str = lcf.AddItemResponse(str, item.responses, "offSpec");

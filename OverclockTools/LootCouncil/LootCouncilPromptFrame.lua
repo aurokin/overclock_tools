@@ -44,7 +44,7 @@ end
 function lcpf.BuildPromptContainer()
     lcpf.ReleaseFrame();
 
-    if (state.activeItems[1] ~= nil) then
+    if (state.activeItems[1] ~= nil and not UnitAffectingCombat("player")) then
         local curPoint = opt.GetLootCouncilPromptFramePoint();
         local movable = opt.GetMoveLootCouncilPromptFrame();
         lcpfc = fb.CreateFrame("Frame");
