@@ -61,7 +61,7 @@ function lcf.BuildActiveHeader(parent)
     syncBtn:SetDisabled(false);
     -- Need to add OnHook for Click
     syncBtn:SetCallback("OnClick", function() 
-        -- Not Working
+        lcl.SendSync();
     end)
 
     parent:AddChild(label);
@@ -81,8 +81,6 @@ function lcf.BuildInactiveHeader(parent)
     local btn = aGUI:Create("Button");
     btn:SetText("Start Session");
     btn:SetDisabled(false);
-    -- Need to add OnHook for Click
-    -- lcl.CreateSession()
     btn:SetCallback("OnClick", function() 
         lcl.CreateSession();
     end)
