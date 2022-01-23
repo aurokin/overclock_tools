@@ -20,10 +20,21 @@ local state = oct.State.LootCouncil.PromptFrame;
 
 function lcpf.AddPromptFrame(item)
     if (type(item) == "table" and item.key ~= nil) then
-        local now = GetTime();
         local key = item.key;
 
-        table.insert(state.activeItems, key);
+        local alreadyExists = false;
+
+        for k, aItem in ipairs(state.activeItems) do
+            if (aItem.key == key) then
+                alreadyExists = true;
+                break;
+            end
+        end
+
+        if (not alreadyExists) then
+            table.insert(state.activeItems, key);
+        end
+        
         state.keys[key] = item;
 
         lcpf.BuildPromptContainer();

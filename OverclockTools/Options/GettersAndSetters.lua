@@ -159,6 +159,15 @@ function opt.SetMoveLootCouncilPromptFrame(info, value)
   oct.LootCouncil.PromptFrame.BuildPromptContainer();
 end
 
+
+function opt.GetLootCouncilCurrentSessionKey()
+  return oct.db.profile.LootCouncil.Logic.CurrentSession;
+end
+
+function opt.SetLootCouncilCurrentSessionKey(key)
+  oct.db.profile.LootCouncil.Logic.CurrentSession = key;
+end
+
 function opt.GetLootCouncilPromptFramePoint()
   return oct.db.profile.LootCouncil.PromptFrame.Point;
 end

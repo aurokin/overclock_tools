@@ -21,6 +21,7 @@ function oct.InitOptions()
       },
       LootCouncil = {
         Logic = {
+          CurrentSession = nil,
           Sessions = {},
         },
         Frame = {},

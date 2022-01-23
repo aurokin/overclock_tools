@@ -97,6 +97,7 @@ function oct:PLAYER_ENTERING_WORLD()
   oct.Modules.AutoLoot.PLAYER_ENTERING_WORLD();
   oct.AutoMarker.PLAYER_ENTERING_WORLD();
   oct.SpecSync.PLAYER_ENTERING_WORLD();
+  oct.LootCouncil.Logic.LoadLastSession();
 end
 
 

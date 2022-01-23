@@ -7,7 +7,6 @@ state.LootCouncil = {
     Frame = {},
     PromptFrame = {},
     Logic = {
-        CurrentSession = nil,
         IsAdvisor = nil,
     },
 }
@@ -20,7 +19,7 @@ local LootCouncil = {
 local lcl = LootCouncil.Logic;
 
 function lcl.AddItem(itemLink)
-    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
     if (type(itemLink) == "string" and type(session) == "table") then
         local linkSplit = { strsplit(":", itemLink) } ;
 
@@ -54,6 +53,7 @@ function lcl.CreateSession()
         key = key,
         name = sessionName,
         serverTime = serverTime,
+        hasReloaded = false,
         items = {},
         itemNum = 0,
     }
@@ -84,7 +84,7 @@ function lcl.CreateItem(session, itemId)
         serverTime = serverTime;
         itemId = itemId,
         itemNum = itemNum,
-        hasResponsed = false,
+        hasResponded = false,
         responses = {
             mainSpec = {},
             minorUpgrade = {},
@@ -110,7 +110,7 @@ end
 
 function lcl.DeleteSession()
     local key = state.LootCouncil.Frame.ExportSessionKey;
-    if (key ~= nil and key ~= state.LootCouncil.Logic.CurrentSession) then
+    if (key ~= nil and key ~= opt.GetLootCouncilCurrentSessionKey()) then
         opt.DeleteLootCouncilSession(key);
     end
 end
@@ -144,11 +144,14 @@ function lcl.DispatchChat(inputSplit)
 end
 
 function lcl.EndSession(data)
-    if (type(data) == "table" and state.LootCouncil.Logic.CurrentSession == data.sessionKey) then
+    if (type(data) == "table" and opt.GetLootCouncilCurrentSessionKey() == data.sessionKey) then
         -- Ending Here
         -- Re Render LC Window Here If Open
-        state.LootCouncil.Logic.CurrentSession = nil;
+        opt.SetLootCouncilCurrentSessionKey(nil);
         LootCouncil.Frame.RefreshFrame();
+        LootCouncil.PromptFrame.ReleaseFrame();
+        state.LootCouncil.PromptFrame.activeItems = {};
+        state.LootCouncil.PromptFrame.keys = {};
     end
 end
 
@@ -166,8 +169,29 @@ function lcl.IsAdvisor()
     return isAdvisor;
 end
 
+function lcl.LoadLastSession()
+    local key = opt.GetLootCouncilCurrentSessionKey();
+
+    if (type(key) == "string") then
+        local session = opt.GetLootCouncilSessionByKey(key);
+
+        if (type(session) == "table") then
+            lcl.SetSession(session);
+
+            for k, item in ipairs(session.items) do
+                print(item);
+                if (not item.hasResponded) then
+                    lcl.ShowItem(item);
+                end
+            end
+
+            session.hasReloaded = true;
+        end
+    end
+end
+
 function lcl.SendEndSession()
-    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
     if (type(session) == "table") then
         local data = {
             id = "LC_END_SESSION",
@@ -180,7 +204,7 @@ function lcl.SendEndSession()
 end
 
 function lcl.SendItemResponse(key, action)
-    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
     if (type(session) == "table") then
         local index = nil;
         local item = nil;
@@ -194,7 +218,7 @@ function lcl.SendItemResponse(key, action)
         end
 
         if (item ~= nil and index ~= nil) then
-            session.items[index].hasResponsed = true;
+            session.items[index].hasResponded = true;
 
             -- Emit Response, If Not In Group Set Locally [With Session Key]
             if (UnitInParty("player")) then -- In Group
@@ -217,6 +241,7 @@ function lcl.ProcessSyncRequest(data)
         local pName = UnitName("player");
         local session = data.session;
         local oldSession = opt.GetLootCouncilSessionByKey(session.key);
+        session.hasReloaded = false;
         lcl.SetSession(session);
 
         if (type(oldSession) == "table") then
@@ -224,8 +249,8 @@ function lcl.ProcessSyncRequest(data)
                 local hasResponded = item.responses.all[pName] ~= nil;
 
                 if (not hasResponded) then
-                    item.hasResponsed = false;
-                    lcl.SetAdditionalItem({ sessionKey = session.key, item = item}, nil, true);
+                    item.hasResponded = false;
+                    lcl.ShowItem(item);
                 end
             end
         end
@@ -233,7 +258,7 @@ function lcl.ProcessSyncRequest(data)
 end
 
 function lcl.ResponseToSyncRequest(data, sender)
-    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
     if (type(data) == "table" and type(session) == "table") then
         local key = data.sessionKey;
         if (key ~= nil) then
@@ -262,7 +287,7 @@ function lcl.SendSyncRequest(sessionKey, sender)
 end
 
 function lcl.SendSync()
-    local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
     if (type(session) == "table") then
         local data = {
             id = "LC_SYNC_RESPONSE",
@@ -277,20 +302,16 @@ function lcl.SendSync()
     end
 end
 
-function lcl.SetAdditionalItem(data, sender, showOnly)
+function lcl.SetAdditionalItem(data, sender)
     if (type(data) == "table" and type(data.item) == "table") then
-        local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
-        if (type(session) == "table" and data.sessionKey == session.key) then
+        local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
+        if (type(session) == "table" and data.sessionKey == session.key and not session.hasReloaded) then
             -- Set Item
-            if (not showOnly) then
-                table.insert(session.items, data.item);
-                session.itemNum = data.item.itemNum;
-                opt.SetLootCouncilSession(session);
-            end
-            local itemShell = Item:CreateFromItemID(data.item.itemId);
-            itemShell:ContinueOnItemLoad(function()
-                LootCouncil.PromptFrame.AddPromptFrame(data.item);
-            end)
+            table.insert(session.items, data.item);
+            session.itemNum = data.item.itemNum;
+            opt.SetLootCouncilSession(session);
+
+            lcl.ShowItem(data.item);
             
         elseif (sender ~= nil) then
             lcl.SendSyncRequest(data.sessionKey, sender);
@@ -303,7 +324,7 @@ end
 
 function lcl.SetResponse(data, sender)
     if (type(data) == "table") then
-        local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+        local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
         if (type(session) == "table" and data.sessionKey == session.key) then
             -- Set Item
             local index = nil;
@@ -358,13 +379,21 @@ end
 function lcl.SetSession(session)
     -- Re Render LC Window If Open
     opt.SetLootCouncilSession(session);
-    state.LootCouncil.Logic.CurrentSession = session.key;
+    opt.SetLootCouncilCurrentSessionKey(session.key);
+    state.LootCouncil.PromptFrame.activeItems = {};
+    state.LootCouncil.PromptFrame.keys = {};
     LootCouncil.Frame.RefreshFrame();
 end
 
--- Sync Button
--- Sync On Item Send Working
--- Load Last Session On Reload -> Show Items You Didn't Respond To On Reload / Login
+function lcl.ShowItem(lcItem)
+    local itemShell = Item:CreateFromItemID(lcItem.itemId);
+    itemShell:ContinueOnItemLoad(function()
+        LootCouncil.PromptFrame.AddPromptFrame(lcItem);
+    end)
+end
+
+
 -- Test Mode
+-- Fix Scroll Window
 
 oct.LootCouncil = LootCouncil;

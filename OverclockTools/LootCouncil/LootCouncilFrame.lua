@@ -34,7 +34,7 @@ function lcf.BuildHeader(parent)
     g:SetLayout("Flow");
     g:SetRelativeWidth(1.0)
     
-    if (lcState.CurrentSession ~= nil) then
+    if (opt.GetLootCouncilCurrentSessionKey() ~= nil) then
         lcf.BuildActiveHeader(g);
     else
         lcf.BuildInactiveHeader(g);
@@ -44,7 +44,7 @@ function lcf.BuildHeader(parent)
 end
 
 function lcf.BuildActiveHeader(parent)
-    local curSession = lcState.CurrentSession;
+    local curSession = opt.GetLootCouncilCurrentSessionKey();
     local label = fb.BuildLabel(curSession, 0.5);
     local btn = aGUI:Create("Button");
     btn:SetRelativeWidth(0.25);
