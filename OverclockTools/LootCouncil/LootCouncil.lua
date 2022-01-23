@@ -215,29 +215,44 @@ end
 
 function lcl.ProcessSyncRequest(data)
     if (type(data) == "table" and type(data.session) == "table") then
-        local session = data.session; 
+        local pName = UnitName("player");
+        local session = data.session;
+        local oldSession = opt.GetLootCouncilSessionByKey(session.key);
         lcl.SetSession(session);
 
-        for k, item in ipairs(state.LootCouncil.Logic.StoredItems) do
-            local index = nil;
-            local responses = nil;
-            for i, obj in ipairs(session.items) do
-                if (obj.key == item.key) then
-                    index = i;
-                    responses = obj.responses;
-                    break;
+        -- if (type(oldSession) == "table") then
+        --     for i, item in ipairs(session.items) do
+        --         local hasResponded = item.responses.all[pName] ~= nil;
+
+        --         if (not hasResponded) then
+        --             item.hasResponsed = false;
+        --             lcl.SetAdditionalItem({ sessionKey = session.key, item = item});
+        --         end
+        --     end
+
+        --     state.LootCouncil.Logic.StoredItems = {};
+        -- else
+            for k, item in ipairs(state.LootCouncil.Logic.StoredItems) do
+                local index = nil;
+                local responses = nil;
+                for i, obj in ipairs(session.items) do
+                    if (obj.key == item.key) then
+                        index = i;
+                        responses = obj.responses;
+                        break;
+                    end
                 end
+                
+                if (index ~= nil) then
+                    table.remove(session.items, index);
+                    item.responses = responses;
+                end
+    
+                lcl.SetAdditionalItem({ sessionKey = session.key, item = item})
             end
-            
-            if (index ~= nil) then
-                table.remove(session.items, index);
-                item.responses = responses;
-            end
-
-            lcl.SetAdditionalItem({ sessionKey = session.key, item = item})
-        end
-
-        state.LootCouncil.Logic.StoredItems = {};
+    
+            state.LootCouncil.Logic.StoredItems = {};
+        -- end
     end
 end
 
