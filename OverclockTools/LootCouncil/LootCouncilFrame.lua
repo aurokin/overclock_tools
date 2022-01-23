@@ -94,7 +94,7 @@ end
 function lcf.BuildExportFilter(parent)
     local g = aGUI:Create("InlineGroup");
     g:SetLayout("Flow");
-    g:SetRelativeWidth(1.0)
+    g:SetRelativeWidth(1);
 
     local sessions = opt.GetLootCouncilSessions();
     local sorted = {};
@@ -110,10 +110,19 @@ function lcf.BuildExportFilter(parent)
         simpleSessions[s.key] = s.key;
     end
 
-    local exportButton = aGUI:Create("Button")
+    local exportButton = aGUI:Create("Button");
     exportButton:SetText("Export");
     exportButton:SetDisabled(state.ExportSessionKey == nil);
     exportButton:SetCallback("OnClick", function() 
+        lcf.BuildFrame();
+    end)
+    
+    
+    local deleteButton = aGUI:Create("Button");
+    deleteButton:SetText("Delete");
+    deleteButton:SetDisabled(state.ExportSessionKey == nil);
+    deleteButton:SetCallback("OnClick", function() 
+        lcl.DeleteSession();
         lcf.BuildFrame();
     end)
 
@@ -122,11 +131,13 @@ function lcf.BuildExportFilter(parent)
     export:SetCallback("OnValueChanged", function(self, e, key)
         state.ExportSessionKey = key;
         exportButton:SetDisabled(state.ExportSessionKey == nil);
+        deleteButton:SetDisabled(state.ExportSessionKey == nil);
      end);
-    export:SetRelativeWidth(0.5)
+    export:SetRelativeWidth(0.4)
 
     g:AddChild(export);
     g:AddChild(exportButton);
+    g:AddChild(deleteButton);
 
     parent:AddChild(g);
 end

@@ -109,6 +109,13 @@ function lcl.CreateItem(session, itemId)
     end
 end
 
+function lcl.DeleteSession()
+    local key = state.LootCouncil.Frame.ExportSessionKey;
+    if (key ~= nil and key ~= state.LootCouncil.Logic.CurrentSession) then
+        opt.DeleteLootCouncilSession(key);
+    end
+end
+
 function lcl.Dispatch(data, sender)
     if (data["id"] == "LC_END_SESSION") then
         lcl.EndSession(data);
@@ -337,6 +344,5 @@ end
 -- Load Last Session On Reload -> Show Items You Didn't Respond To On Reload / Login
 -- Test Mode
 -- Update Response Instead Of Add If Found
--- Delete Button Sessions
 
 oct.LootCouncil = LootCouncil;
