@@ -131,7 +131,7 @@ end
 
 function oct:ZONE_CHANGED_NEW_AREA()
   oct.AutoMarker.ZONE_CHANGED_NEW_AREA();
-  oct.AutoLoot.ZONE_CHANGED_NEW_AREA();
+  oct.Modules.AutoLoot.ZONE_CHANGED_NEW_AREA();
 end
 
 function oct:ChatCommand(input)

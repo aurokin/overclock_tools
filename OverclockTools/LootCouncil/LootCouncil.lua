@@ -63,6 +63,7 @@ function lcl.CreateSession()
     local data = {
         id = "LC_NEW_SESSION",
         module = "LC",
+
         session = s,
         sessionKey = key,
     };
@@ -90,6 +91,7 @@ function lcl.CreateItem(session, itemId)
             minorUpgrade = {},
             offSpec = {},
             pass = {},
+            all = {},
         }
     }
 
@@ -295,7 +297,23 @@ function lcl.SetResponse(data, sender)
                     category = "pass";
                 end
 
+                local oldResponse;
+                if (oldResponse ~= nil) then
+                    local index = nil;
+                    for k, obj in ipairs(item.responses[category]) do
+                        if (obj.name == sender) then
+                            index = k;
+                            break;
+                        end
+                    end
+                    
+                    if (index ~= nil) then
+                        table.remove(item.responses[category], index);
+                    end
+                end
+
                 table.insert(item.responses[category], { name = sender });
+                item.responses["all"][sender] = category;
 
                 session.items[index] = item;
             end
@@ -317,7 +335,6 @@ end
 -- Sync Button
 -- Sync On Item Send Working
 -- Load Last Session On Reload -> Show Items You Didn't Respond To On Reload / Login
--- Show / Hide In Combat
 -- Test Mode
 -- Update Response Instead Of Add If Found
 -- Delete Button Sessions
