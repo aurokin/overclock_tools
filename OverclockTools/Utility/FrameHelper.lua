@@ -128,7 +128,7 @@ function FrameBuilder.ScrollContainer(container)
     container:AddChild(scrollContainer)
 
     scroll = aGUI:Create("ScrollFrame")
-    scroll:SetLayout("List")
+    scroll:SetLayout("Flow")
     scroll:SetFullWidth(true)
     scroll:SetFullHeight(true)
     scrollContainer:AddChild(scroll)

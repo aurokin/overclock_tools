@@ -132,15 +132,21 @@ function lcf.BuildExportFilter(parent)
 end
 
 function lcf.BuildExportOutput(parent)
+    local c = aGUI:Create("InlineGroup");
+    c:SetLayout("Fill");
+    c:SetFullWidth(true);
+    c:SetFullHeight(true);
+
     local e = aGUI:Create("MultiLineEditBox");
     local lootExport = lcf.GenerateExportString();
     e:SetText(lootExport);
-    e:SetFullHeight(true);
     e:SetFullWidth(true);
+    e:SetFullHeight(true);
     e:SetLabel("Export");
     e:DisableButton(true);
-
-    parent:AddChild(e);
+    
+    c:AddChild(e);
+    parent:AddChild(c);
 end
 
 function lcf.GenerateExportString()

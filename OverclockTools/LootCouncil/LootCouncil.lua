@@ -285,5 +285,7 @@ end
 -- Only Advisors Can Access /lc Panel
 -- Show / Hide In Combat
 -- Test Mode
+-- Update Response Instead Of Add If Found
+-- Delete Button Sessions
 
 oct.LootCouncil = LootCouncil;
