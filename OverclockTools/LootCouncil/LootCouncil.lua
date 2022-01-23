@@ -369,6 +369,8 @@ function lcl.SetResponse(data, sender)
                 item.responses["all"][sender] = category;
 
                 session.items[index] = item;
+
+                LootCouncil.Frame.RefreshFrame();
             end
         else
             oct:Print("Received new loot council item but your session is not synced");
