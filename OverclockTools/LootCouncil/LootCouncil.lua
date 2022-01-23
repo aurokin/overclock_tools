@@ -396,6 +396,6 @@ function lcl.ShowItem(lcItem)
     end)
 end
 
--- Test Mode
+-- Check Box In LCFrame for automatically submitting loot when its put to roll
 
 oct.LootCouncil = LootCouncil;
