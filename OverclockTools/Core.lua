@@ -119,11 +119,11 @@ end
 
 function oct:ZONE_CHANGED_NEW_AREA()
   oct.AutoMarker.ZONE_CHANGED_NEW_AREA();
-  oct.Modules.AutoLoot.ZONE_CHANGED_NEW_AREA();
+  oct.AutoLoot.ZONE_CHANGED_NEW_AREA();
 end
 
 function oct:ChatCommand(input)
-  local inputSplit = { strsplit(" ", input, 2) };
+  local inputSplit = {strsplit(":", input )};
   local firstParam = string.lower(inputSplit[1]);
   if (firstParam == "cam") then
     oct.AutoMarker.resetMarkersInUse();
@@ -138,12 +138,7 @@ function oct:ChatCommand(input)
   elseif (firstParam == "changelog") then
     oct.Changelog();
   elseif (firstParam == "lc") then
-    if (inputSplit[2] ~= nil and string.find(inputSplit[2], "item")) then
-      oct.LootCouncil.Logic.AddItem(inputSplit[2]);
-    else
-      oct.LootCouncil.Frame.ShowFrame();
-    end
-    
+    oct.LootCouncil.Logic.DispatchChat(inputSplit);
   elseif (firstParam == "assist") then
     oct.Modules.AutoAssist.Assist();
   elseif (firstParam == "raidreset") then

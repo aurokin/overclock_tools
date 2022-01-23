@@ -8,6 +8,7 @@ state.LootCouncil = {
     PromptFrame = {},
     Logic = {
         CurrentSession = nil,
+        IsAdvisor = nil,
         StoredItems = {},
     },
 }
@@ -114,6 +115,18 @@ function lcl.Dispatch(data, sender)
     end
 end
 
+function lcl.DispatchChat(inputSplit)
+    if (lcl.IsAdvisor()) then
+        if (inputSplit[2] ~= nil and string.find(inputSplit[2], "item")) then
+            lcl.AddItem(inputSplit[2]);
+        else
+            oct.LootCouncil.Frame.ShowFrame();
+        end
+    else
+        oct:Print("Loot Council -> Insufficient Permissions");
+    end
+end
+
 function lcl.EndSession(data)
     if (type(data) == "table" and state.LootCouncil.Logic.CurrentSession == data.sessionKey) then
         -- Ending Here
@@ -121,6 +134,20 @@ function lcl.EndSession(data)
         state.LootCouncil.Logic.CurrentSession = nil;
         LootCouncil.Frame.RefreshFrame();
     end
+end
+
+function lcl.IsAdvisor()
+    local isAdvisor = state.LootCouncil.Logic.IsAdvisor;
+    if (isAdvisor ~= nil) then
+        return isAdvisor;
+    end
+
+    local guildName, guildRankName, guildRank = GetGuildInfo("player");
+
+    isAdvisor = guildName == "Overclock" and guildRank <= 2;
+    state.LootCouncil.Logic.IsAdvisor = isAdvisor;
+
+    return isAdvisor;
 end
 
 function lcl.SendEndSession()
@@ -282,7 +309,6 @@ end
 -- Sync Button
 -- Sync On Item Send Working
 -- Load Last Session On Reload -> Show Items You Didn't Respond To On Reload / Login
--- Only Advisors Can Access /lc Panel
 -- Show / Hide In Combat
 -- Test Mode
 -- Update Response Instead Of Add If Found
