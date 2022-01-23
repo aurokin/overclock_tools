@@ -44,31 +44,37 @@ function lcl.Combat(active)
 end
 
 function lcl.CreateSession()
-    local sessionName = state.LootCouncil.Frame.NewSessionName;
-    local serverTime = GetServerTime();
+    local rawSessionName = state.LootCouncil.Frame.NewSessionName;
+    if (type(rawSessionName) == "string") then
+        local sessionName = util.TrimStr(rawSessionName);
 
-    local key = string.format("%s (%d)", sessionName, serverTime);
+        if (sessionName ~= "") then
+            local serverTime = GetServerTime();
 
-    local s = {
-        key = key,
-        name = sessionName,
-        serverTime = serverTime,
-        hasReloaded = false,
-        items = {},
-        itemNum = 0,
-    }
+            local key = string.format("%s (%d)", sessionName, serverTime);
 
-    -- Emit Session, If Not In Group Set Locally
-    local data = {
-        id = "LC_NEW_SESSION",
-        module = "LC",
+            local s = {
+                key = key,
+                name = sessionName,
+                serverTime = serverTime,
+                hasReloaded = false,
+                items = {},
+                itemNum = 0,
+            }
 
-        session = s,
-        sessionKey = key,
-    };
+            -- Emit Session, If Not In Group Set Locally
+            local data = {
+                id = "LC_NEW_SESSION",
+                module = "LC",
 
-    if (UnitInParty("player")) then -- In Group
-        oct.Modules.Comms.SendData(data, "GROUP");
+                session = s,
+                sessionKey = key,
+            };
+
+            if (UnitInParty("player")) then -- In Group
+                oct.Modules.Comms.SendData(data, "GROUP");
+            end
+        end
     end
 end
 
