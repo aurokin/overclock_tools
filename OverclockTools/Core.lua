@@ -25,6 +25,9 @@ function oct:OnEnable()
     self:RegisterEvent("GROUP_JOINED");
     self:RegisterEvent("LEARNED_SPELL_IN_TAB");
     self:RegisterEvent("PLAYER_ENTERING_WORLD");
+    self:RegisterEvent("PLAYER_REGEN_DISABLED");
+    self:RegisterEvent("PLAYER_REGEN_ENABLED");
+    
     self:RegisterEvent("TRADE_SKILL_SHOW");
     -- self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
     self:RegisterEvent("UPDATE_INSTANCE_INFO");
@@ -81,12 +84,21 @@ function oct:GROUP_JOINED()
   oct.SpecSync.GROUP_JOINED();
 end
 
+function oct:PLAYER_REGEN_DISABLED()
+  oct.LootCouncil.Logic.Combat(true);
+end
+
+function oct:PLAYER_REGEN_ENABLED()
+  oct.LootCouncil.Logic.Combat(false);
+end
+
 function oct:PLAYER_ENTERING_WORLD()
   -- Player Entering World
   oct.Modules.AutoLoot.PLAYER_ENTERING_WORLD();
   oct.AutoMarker.PLAYER_ENTERING_WORLD();
   oct.SpecSync.PLAYER_ENTERING_WORLD();
 end
+
 
 function oct:PARTY_LEADER_CHANGED()
   oct.Modules.AutoAssist.PARTY_LEADER_CHANGED();
@@ -123,7 +135,7 @@ function oct:ZONE_CHANGED_NEW_AREA()
 end
 
 function oct:ChatCommand(input)
-  local inputSplit = {strsplit(":", input )};
+  local inputSplit = { strsplit(" ", input, 2) };
   local firstParam = string.lower(inputSplit[1]);
   if (firstParam == "cam") then
     oct.AutoMarker.resetMarkersInUse();

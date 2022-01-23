@@ -37,6 +37,14 @@ function lcl.AddItem(itemLink)
     end
 end
 
+function lcl.Combat(active)
+    if (active) then
+        LootCouncil.PromptFrame.ReleaseFrame();
+    else
+        LootCouncil.PromptFrame.ShowFrame();
+    end
+end
+
 function lcl.CreateSession()
     local sessionName = state.LootCouncil.Frame.NewSessionName;
     local serverTime = GetServerTime();
