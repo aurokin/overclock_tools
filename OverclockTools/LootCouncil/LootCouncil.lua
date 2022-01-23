@@ -297,7 +297,7 @@ function lcl.SetResponse(data, sender)
                     category = "pass";
                 end
 
-                local oldResponse;
+                local oldResponse = item.responses["all"][sender];
                 if (oldResponse ~= nil) then
                     local index = nil;
                     for k, obj in ipairs(item.responses[category]) do
