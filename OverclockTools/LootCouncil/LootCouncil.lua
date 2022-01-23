@@ -220,7 +220,7 @@ function lcl.SendItemResponse(key, action)
             session.items[index].hasResponded = true;
 
             -- Emit Response, If Not In Group Set Locally [With Session Key]
-            if (UnitInParty("player")) then -- In Group
+            if (UnitInParty("player") and item.itemId ~= 6220) then -- In Group
                 local data = {
                     id = "LC_ITEM_RESPONSE",
                     module = "LC",
@@ -388,8 +388,6 @@ function lcl.ShowItem(lcItem)
     end)
 end
 
-
 -- Test Mode
--- Fix Scroll Window
 
 oct.LootCouncil = LootCouncil;

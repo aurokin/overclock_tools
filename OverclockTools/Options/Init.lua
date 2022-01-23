@@ -172,14 +172,21 @@ function oct.InitOptions()
         name = "Loot Council",
         type = "group",
         args = {
-            MoveLootCouncilFrame = {
-              order = 1,
-              name = "Move Loot Council Frame",
-              desc = "Enables you to move the loot council frames",
-              type = "toggle",
-              get = oct.Options.GetMoveLootCouncilPromptFrame,
-              set = oct.Options.SetMoveLootCouncilPromptFrame,
-            }
+          MoveLootCouncilFrame = {
+            order = 1,
+            name = "Move Loot Council Frame",
+            desc = "Enables you to move the loot council frames",
+            type = "toggle",
+            get = oct.Options.GetMoveLootCouncilPromptFrame,
+            set = oct.Options.SetMoveLootCouncilPromptFrame,
+          },
+          Test = {
+            order = 2,
+            name = "Open Test Frame",
+            desc = "Shows One Test Frame",
+            type = "execute",
+            func = oct.LootCouncil.PromptFrame.TestFrame,
+          }
         }
       }
     },

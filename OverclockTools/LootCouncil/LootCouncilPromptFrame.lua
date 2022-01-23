@@ -34,7 +34,7 @@ function lcpf.AddPromptFrame(item)
         if (not alreadyExists) then
             table.insert(state.activeItems, key);
         end
-        
+
         state.keys[key] = item;
 
         lcpf.BuildPromptContainer();
@@ -103,6 +103,31 @@ function lcpf.BuildPromptContainer()
         lcpfc:SetHeight(newHeight);
         lcpfc:Show();
     end
+end
+
+function lcpf.TestFrame()
+    local serverTime = GetServerTime();
+
+    local itemId = 6220;
+    local itemNum = 9000;
+    local key = string.format("%d (%d - %d)", itemId, serverTime, itemNum);
+    local testItem = {
+        key = key,
+        serverTime = serverTime;
+        itemId = itemId,
+        itemNum = itemNum,
+        hasResponded = false,
+        responses = {
+            mainSpec = {},
+            minorUpgrade = {},
+            offSpec = {},
+            pass = {},
+            all = {},
+        }
+    }
+    table.insert(state.activeItems, testItem.key);
+    state.keys[testItem.key] = testItem;
+    lcpf.BuildPromptContainer()
 end
 
 function lcpf.BuildPromptFrame(key, itemId, parent, first)
