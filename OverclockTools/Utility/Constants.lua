@@ -1,7 +1,7 @@
 local Constants = {};
 
-Constants.Version = 33;
-Constants.VersionName = "0.0.33";
+Constants.Version = 34;
+Constants.VersionName = "0.0.34";
 Constants.Colors = {};
 Constants.Colors.Gold = "ffffdf00";
 Constants.Colors.White = "ffffffff";
