@@ -28,7 +28,7 @@ function oct:OnEnable()
     self:RegisterEvent("TRADE_SKILL_SHOW");
     -- self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
     self:RegisterEvent("UPDATE_INSTANCE_INFO");
-    -- self:RegisterEvent("ZONE_CHANGED_NEW_AREA");
+    self:RegisterEvent("ZONE_CHANGED_NEW_AREA");
     
     self:RegisterChatCommand("oct", "ChatCommand");
     self:RegisterChatCommand("OverclockTools", "ChatCommand");
@@ -119,6 +119,7 @@ end
 
 function oct:ZONE_CHANGED_NEW_AREA()
   oct.AutoMarker.ZONE_CHANGED_NEW_AREA();
+  oct.AutoLoot.ZONE_CHANGED_NEW_AREA();
 end
 
 function oct:ChatCommand(input)

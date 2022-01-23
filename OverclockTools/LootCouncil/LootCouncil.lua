@@ -139,9 +139,9 @@ function lcl.SendItemResponse(key, action)
                     sessionKey = session.key,
                     itemKey = item.key,
                     action = action,
-                }
+                };
 
-                oct.Modules.Comms.SendData(data, "GROUP"),
+                oct.Modules.Comms.SendData(data, "GROUP");
             end
         end
     end
@@ -207,43 +207,42 @@ function lcl.SetAdditionalItem(data, sender)
 end
 
 function lcl.SetResponse(data, sender)
-        if (type(data) == "table") then
-            local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
-            if (data.sessionKey == session.key) then
-                -- Set Item
-                local index = nil;
-                local item = nil;
+    if (type(data) == "table") then
+        local session = opt.GetLootCouncilSessionByKey(state.LootCouncil.Logic.CurrentSession);
+        if (data.sessionKey == session.key) then
+            -- Set Item
+            local index = nil;
+            local item = nil;
 
-                for i, loopItem in ipairs(session.items) do 
-                    if (data.itemKey == loopItem.key) then
-                        index = i;
-                        item = loopItem;
-                        break;
-                    end
+            for i, loopItem in ipairs(session.items) do 
+                if (data.itemKey == loopItem.key) then
+                    index = i;
+                    item = loopItem;
+                    break;
+                end
+            end
+
+            if (index ~= nil and item ~= nil) then
+                local category = "mainSpec";
+                if (data.action == "Minor Upgrade") then
+                    category = "minorUpgrade";
+                elseif (data.action == "Off Spec") then
+                    category = "offSpec";
+                elseif (data.action == "Pass") then
+                    category = "pass";
                 end
 
-                if (index ~= nil and item ~= nil) then
-                    local category = "mainSpec";
-                    if (data.action == "Minor Upgrade") then
-                        category = "minorUpgrade";
-                    elseif (data.action == "Off Spec") then
-                        category = "offSpec";
-                    elseif (data.action == "Pass") then
-                        category = "pass";
-                    end
+                item.responses[category] = {
+                    name = sender,
+                }
 
-                    item.responses[category] = {
-                        name = sender,
-                    }
-
-                    session.items[index] = item;
-                end
-            else
-                oct:Print("Received new loot council item but your session is not synced");
+                session.items[index] = item;
             end
         else
-            oct:Print("Attempt to decode new loot council item but data appears invalid");
+            oct:Print("Received new loot council item but your session is not synced");
         end
+    else
+        oct:Print("Attempt to decode new loot council item but data appears invalid");
     end
 end
 
@@ -255,6 +254,7 @@ end
 -- Start Button
 -- End Button
 -- Sync Button
+-- Add Item To Session Chat Cmd
 -- Show Items You Didn't Respond To On Reload / Login
 -- Test Mode
 

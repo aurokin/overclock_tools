@@ -99,11 +99,9 @@ function AutoMarker.ManipulateEvents()
     if (loadEvents) then
         oct:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
         oct:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
-        oct:RegisterEvent("ZONE_CHANGED_NEW_AREA");
     else
         oct:UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
         oct:UnregisterEvent("UPDATE_MOUSEOVER_UNIT");
-        oct:UnregisterEvent("ZONE_CHANGED_NEW_AREA");
     end
 
     AutoMarker.loadMarkers()

@@ -54,8 +54,9 @@ function AutoLoot.ManipulateEvents()
     -- Difficulty 148 (20 Man), Difficulty 173 (Normal Dungeon), Difficutly 174 (Heroic Dungeon)
     -- or difficulty == 148 or difficulty == 173 or difficulty 174 
     local isProperZone = difficulty == 3 or difficulty == 4 or difficulty == 9;
+    local isEnabled = passOnLoot or miscLootEnabled;
 
-    local loadEvents = (passOnLoot or miscLootEnabled) and isProperZone;
+    local loadEvents = isEnabled and isProperZone;
 
     -- Will need to be re-modeled laterw
     if (loadEvents) then
@@ -102,6 +103,10 @@ function AutoLoot.PLAYER_ENTERING_WORLD()
 end
 
 function AutoLoot.UPDATE_INSTANCE_INFO()
+    AutoLoot.ManipulateEvents();
+end
+
+function AutoLoot.ZONE_CHANGED_NEW_AREA()
     AutoLoot.ManipulateEvents();
 end
 
