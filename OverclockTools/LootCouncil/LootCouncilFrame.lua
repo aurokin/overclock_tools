@@ -20,13 +20,13 @@ function lcf.BuildFrame()
 
     lcfc = aGUI:Create("Frame");
     lcfc:SetTitle("Overclock Loot Council");
+    lcfc:SetHeight(900);
     lcfc:SetWidth(800);
     lcfc:SetCallback("OnClose", function(widget) lcf.ReleaseFrame(); end);
-    lcfc:SetLayout("Fill");
-    local scroll = fb.ScrollContainer(lcfc);
-    lcf.BuildHeader(scroll);
-    lcf.BuildExportFilter(scroll);
-    lcf.BuildExportOutput(scroll);
+    lcfc:SetLayout("Flow");
+    lcf.BuildHeader(lcfc);
+    lcf.BuildExportFilter(lcfc);
+    lcf.BuildExportOutput(lcfc);
 end
 
 function lcf.BuildHeader(parent)

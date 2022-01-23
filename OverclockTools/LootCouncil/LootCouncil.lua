@@ -179,7 +179,6 @@ function lcl.LoadLastSession()
             lcl.SetSession(session);
 
             for k, item in ipairs(session.items) do
-                print(item);
                 if (not item.hasResponded) then
                     lcl.ShowItem(item);
                 end
@@ -240,18 +239,15 @@ function lcl.ProcessSyncRequest(data)
     if (type(data) == "table" and type(data.session) == "table") then
         local pName = UnitName("player");
         local session = data.session;
-        local oldSession = opt.GetLootCouncilSessionByKey(session.key);
         session.hasReloaded = false;
         lcl.SetSession(session);
 
-        if (type(oldSession) == "table") then
-            for i, item in ipairs(session.items) do
-                local hasResponded = item.responses.all[pName] ~= nil;
+        for i, item in ipairs(session.items) do
+            local hasResponded = item.responses.all[pName] ~= nil;
 
-                if (not hasResponded) then
-                    item.hasResponded = false;
-                    lcl.ShowItem(item);
-                end
+            if (not hasResponded) then
+                item.hasResponded = false;
+                lcl.ShowItem(item);
             end
         end
     end
@@ -304,15 +300,15 @@ end
 
 function lcl.SetAdditionalItem(data, sender)
     if (type(data) == "table" and type(data.item) == "table") then
+        local pName = UnitName("player");
         local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
-        if (type(session) == "table" and data.sessionKey == session.key and not session.hasReloaded) then
+        if (type(session) == "table" and data.sessionKey == session.key and (not session.hasReloaded or sender == pName)) then
             -- Set Item
             table.insert(session.items, data.item);
             session.itemNum = data.item.itemNum;
             opt.SetLootCouncilSession(session);
 
             lcl.ShowItem(data.item);
-            
         elseif (sender ~= nil) then
             lcl.SendSyncRequest(data.sessionKey, sender);
             oct:Print("Received new loot council item but your session is not synced");
