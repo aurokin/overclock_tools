@@ -376,7 +376,7 @@ function lcl.SetResponse(data, sender)
 
                 session.items[index] = item;
 
-                LootCouncil.Frame.RefreshFrame();
+                LootCouncil.Frame.RefreshExportFrame();
             end
         else
             util.DebugPrint("Received response for a different LC Session");

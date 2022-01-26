@@ -26,7 +26,8 @@ function lcf.BuildFrame()
     lcfc:SetLayout("Flow");
     lcf.BuildHeader(lcfc);
     lcf.BuildExportFilter(lcfc);
-    lcf.BuildExportOutput(lcfc);
+    local exportOutput = lcf.BuildExportOutput(lcfc);
+    lcfc.userdata.exportOutput = exportOutput;
 end
 
 function lcf.BuildHeader(parent)
@@ -112,7 +113,7 @@ function lcf.BuildExportFilter(parent)
     exportButton:SetText("Export");
     exportButton:SetDisabled(state.ExportSessionKey == nil);
     exportButton:SetCallback("OnClick", function() 
-        lcf.BuildFrame();
+        lcf.RefreshExportFrame();
     end)
     
     
@@ -156,6 +157,8 @@ function lcf.BuildExportOutput(parent)
     
     c:AddChild(e);
     parent:AddChild(c);
+
+    return e;
 end
 
 function lcf.GenerateExportString()
@@ -163,20 +166,30 @@ function lcf.GenerateExportString()
     local session = opt.GetLootCouncilSessionByKey(state.ExportSessionKey);
     if (session ~= nil) then
         local items = session.items;
-        table.sort(items, function(a, b) return a.serverTime <= b.serverTime; end);
+        table.sort(items, function(a, b) 
+            if (a == nil or b == nil) then
+                return true;
+            end
+
+            if (a.serverTime == b.serverTime) then
+                return a.itemNum <= b.itemNum;
+            end
+
+            return a.serverTime <= b.serverTime; 
+        end);
 
         for k, item in ipairs(items) do
             local itemName = GetItemInfo(item.itemId);
 
             if (itemName ~= nil) then
-                local original = string.format("%s%s\n", str, itemName);
-                str = string.format("%s**%s**", str, itemName);
+                local original = string.format("%s**%s**", str, itemName);
+                str = original;
                 str = lcf.AddItemResponse(str, item.responses, "mainSpec");
                 str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
                 str = lcf.AddItemResponse(str, item.responses, "offSpec");
 
                 if (str == original) then
-                    str = string.format("%s--- Everyone Passed ---", str);
+                    str = string.format("%s\n--- Everyone Passed ---", str);
                 end
 
                 str = string.format("%s\n\n", str);
@@ -224,6 +237,7 @@ function lcf.AddItemResponse(str, responses, key)
             end
 
             str = string.format("%s\n%s", str, s);
+
             return str;
         end
     end
@@ -236,6 +250,15 @@ function lcf.RefreshFrame()
         lcf.ShowFrame();
     end
 end
+
+function lcf.RefreshExportFrame()
+    if (lcfc ~= nil and lcfc.userdata.exportOutput ~= nil) then
+        lcfc.userdata.exportOutput:SetText(lcf.GenerateExportString());
+    else
+        lcf.RefreshFrame()
+    end
+end
+
 
 function lcf.ReleaseFrame()
     if (lcfc ~= nil) then
