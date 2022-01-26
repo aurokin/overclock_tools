@@ -1,4 +1,11 @@
 local oct = OverclockTools;
+
+local state = oct.State;
+local utilState = {
+  playerName = nil,
+};
+state.utilState = utilState;
+
 local Utility = {};
 
 function Utility.ExplodeStr(div,str)
@@ -237,6 +244,14 @@ function Utility.IsGroupPromoted(unit)
   end
 
   return Utility.IsGroupLead(unit) or Utility.IsGroupAssist(unit);
+end
+
+function Utility.GetPlayerName()
+  if (utilState.playerName == nil) then
+    utilState.playerName = UnitName("player");
+  end
+
+  return utilState.playerName;
 end
 
 oct.Utility = Utility;

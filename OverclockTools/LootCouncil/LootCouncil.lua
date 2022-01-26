@@ -66,7 +66,6 @@ function lcl.CreateSession()
             local data = {
                 id = "LC_NEW_SESSION",
                 module = "LC",
-
                 session = s,
                 sessionKey = key,
             };
@@ -204,7 +203,11 @@ function lcl.SendEndSession()
             sessionKey = session.key,
         }
 
-        oct.Modules.Comms.SendData(data, "GROUP");
+        if (UnitInParty("player")) then
+            oct.Modules.Comms.SendData(data, "GROUP");
+        else
+            lcl.EndSession(data);
+        end
     end
 end
 
@@ -226,7 +229,7 @@ function lcl.SendItemResponse(key, action)
             session.items[index].hasResponded = true;
 
             -- Emit Response, If Not In Group Set Locally [With Session Key]
-            if (UnitInParty("player") and item.itemId ~= 6220) then -- In Group
+            if (item.itemId ~= 6220) then -- In Group
                 local data = {
                     id = "LC_ITEM_RESPONSE",
                     module = "LC",
@@ -234,8 +237,11 @@ function lcl.SendItemResponse(key, action)
                     itemKey = item.key,
                     action = action,
                 };
-
-                oct.Modules.Comms.SendData(data, "GROUP");
+                if (UnitInParty("player")) then
+                    oct.Modules.Comms.SendData(data, "GROUP");
+                else
+                    lcl.SetResponse(data, util.GetPlayerName());
+                end
             end
         end
     end
@@ -326,8 +332,8 @@ end
 
 function lcl.SetResponse(data, sender)
     if (type(data) == "table") then
-        local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
-        if (type(session) == "table" and data.sessionKey == session.key) then
+        local session = opt.GetLootCouncilSessionByKey(data.sessionKey);
+        if (type(session) == "table") then
             -- Set Item
             local index = nil;
             local item = nil;
@@ -373,7 +379,7 @@ function lcl.SetResponse(data, sender)
                 LootCouncil.Frame.RefreshFrame();
             end
         else
-            oct:Print("Received new loot council item but your session is not synced");
+            util.DebugPrint("Received response for a different LC Session");
         end
     else
         oct:Print("Attempt to decode new loot council item but data appears invalid");

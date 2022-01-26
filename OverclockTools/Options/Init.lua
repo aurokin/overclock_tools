@@ -21,7 +21,7 @@ function oct.InitOptions()
       },
       LootCouncil = {
         Logic = {
-          CurrentSession = nil,
+          CurrentSession = {},
           Sessions = {},
         },
         Frame = {},
@@ -32,7 +32,8 @@ function oct.InitOptions()
             relativePoint = "TOPLEFT",
             x = 0,
             y = 0,
-          }
+          },
+          Scale = 1,
         },
       },
       BankItems = {},
@@ -186,7 +187,18 @@ function oct.InitOptions()
             desc = "Shows One Test Frame",
             type = "execute",
             func = oct.LootCouncil.PromptFrame.TestFrame,
-          }
+          },
+          Scale = {
+            order = 3,
+            name = "Loot Council Frame Scale",
+            desc = "Scale the loot council frame up and down",
+            type = "range",
+            min = 0.1,
+            max = 2.0,
+            step = 0.1,
+            get = oct.Options.GetLootCouncilPromptFrameScale,
+            set = oct.Options.SetLootCouncilPromptFrameScale,
+          },
         }
       }
     },

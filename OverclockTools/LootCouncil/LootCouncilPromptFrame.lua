@@ -15,6 +15,7 @@ local offset = 10;
 oct.State.LootCouncil.PromptFrame = {
     activeItems = {},
     keys = {},
+    testItems = 9000,
 }; 
 local state = oct.State.LootCouncil.PromptFrame;
 
@@ -86,15 +87,20 @@ function lcpf.BuildPromptContainer()
         local parent = lcpfc;
         local first = true;
         local total = 0;
+
+        local frames = {};
         for k, key in ipairs(state.activeItems) do
             local item = state.keys[key];
-            local itemId = item.itemId;
-            if (itemId ~= nil) then
-                local f = lcpf.BuildPromptFrame(key, itemId, parent, first);
-                if (f ~= nil) then
-                    parent = f;
-                    total = total + 1;
-                    first = false;
+            if (item ~= nil) then
+                local itemId = item.itemId;
+                if (itemId ~= nil) then
+                    local f = lcpf.BuildPromptFrame(key, itemId, parent, first);
+                    if (f ~= nil) then
+                        parent = f;
+                        total = total + 1;
+                        first = false;
+                        table.insert(frames, f);
+                    end
                 end
             end
         end
@@ -102,14 +108,25 @@ function lcpf.BuildPromptContainer()
         local newHeight = total * height + ((total - 1) * offset);
         lcpfc:SetHeight(newHeight);
         lcpfc:Show();
+
+        for k, frame in ipairs(frames) do
+            local left = frame:GetLeft();
+            local right = frame.userdata.passFrame:GetRight();
+
+            if (left ~= nil and right ~= nil) then
+                local width = floor(right - left);
+                frame:SetWidth(width + 2);
+            end
+        end
     end
 end
 
 function lcpf.TestFrame()
     local serverTime = GetServerTime();
-
     local itemId = 6220;
-    local itemNum = 9000;
+    local itemNum = oct.State.LootCouncil.PromptFrame.testItems + 1;
+    oct.State.LootCouncil.PromptFrame.testItems = itemNum;
+
     local key = string.format("%d (%d - %d)", itemId, serverTime, itemNum);
     local testItem = {
         key = key,
@@ -142,7 +159,9 @@ function lcpf.BuildPromptFrame(key, itemId, parent, first)
         local container = lcpf.BuildContainerFrame(parent, first);
         local item = lcpf.BuildItemFrame(container, itemLink, itemIcon);
         local itemName = lcpf.BuildItemNameFrame(item, itemName, itemQuality);
-        lcpf.BuildActionFrames(item, key);
+        local passFrame = lcpf.BuildActionFrames(item, key);
+
+        container.userdata.passFrame = passFrame;
 
         return container;
     end
@@ -153,9 +172,12 @@ end
 function lcpf.BuildContainerFrame(parent, first)
     local f = fb.CreateFrame("Frame", "BackdropTemplate");
 
+    local scaledHeight = floor(opt.GetLootCouncilPromptFrameScale() * height);
+    local scaledWidth = floor(opt.GetLootCouncilPromptFrameScale() * width);
+
     f:SetParent(parent);
-    f:SetHeight(height);
-    f:SetWidth(width);
+    f:SetHeight(scaledHeight);
+    f:SetWidth(scaledWidth);
     local x = 0;
     local y = -1 * offset;
     local relativeAnchor = "BOTTOMLEFT"
@@ -191,9 +213,11 @@ end
 function lcpf.BuildItemFrame(parent, link, iconId, key)
     local f = fb.CreateFrame("Frame", "BackdropTemplate");
     local size = 50;
+    local scaledSize = floor(opt.GetLootCouncilPromptFrameScale() * size);
+
     f:SetParent(parent);
-    f:SetHeight(size);
-    f:SetWidth(size);
+    f:SetHeight(scaledSize);
+    f:SetWidth(scaledSize);
     f:SetPoint("LEFT", parent, "LEFT", 4, 0);
 
     f.texture = f:CreateTexture();
@@ -230,7 +254,7 @@ function lcpf.BuildItemFrame(parent, link, iconId, key)
     f.scripts["OnUpdate"] = true;
 
     
-    local edgeSize = size + 1;
+    local edgeSize = scaledSize + 1;
     local backdropInfo = {
         edgeFile = "Interface\\AddOns\\OverclockTools\\Assets\\Textures\\Flat.tga",
         tileEdge = true,
@@ -256,14 +280,17 @@ function lcpf.BuildActionFrames(parent, key)
     for k, action in ipairs(actions) do
         parent = lcpf.BuildActionFrame(parent, action, key);
     end
+
+    return parent;
 end
 
 function lcpf.BuildActionFrame(parent, action, key)
     local f = fb.CreateFrame("Button", "UIPanelButtonTemplate");
     local size = 24;
+    local scaledSize = floor(opt.GetLootCouncilPromptFrameScale() * size);
 
     f:SetParent(parent);
-    f:SetHeight(size);
+    f:SetHeight(scaledSize);
     f:SetPoint("BOTTOMLEFT", parent, "BOTTOMRIGHT", 3, 0);
 
     f.texture = f:CreateTexture();
@@ -279,6 +306,7 @@ function lcpf.BuildActionFrame(parent, action, key)
         f.texture:SetColorTexture(0, 0, 0, 1);
     end
 
+    -- Scale Font String
     f:SetText(action);
     f:SetWidth(f.Text:GetWidth() + 4);
 
@@ -297,13 +325,15 @@ end
 function lcpf.BuildItemNameFrame(parent, itemName, itemQuality)
     local f = fb.CreateFrame("Frame", "BackdropTemplate");
     local size = 26;
+    local scaledSize = floor(opt.GetLootCouncilPromptFrameScale() * size);
+
     f:SetParent(parent);
-    f:SetHeight(size);
+    f:SetHeight(scaledSize);
     f:SetWidth(340);
     f:SetPoint("TOPLEFT", parent, "TOPRIGHT");
 
     f.text = f:CreateFontString();
-    f.text:SetFont("Fonts\\FRIZQT__.TTF", size, "OUTLINE"); -- Add Variable
+    f.text:SetFont("Fonts\\FRIZQT__.TTF", scaledSize, "OUTLINE"); -- Add Variable
     f.text:SetPoint("LEFT", 3, -1);
     
     local hex = ITEM_QUALITY_COLORS[itemQuality].hex;

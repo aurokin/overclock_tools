@@ -1,6 +1,7 @@
 local oct = OverclockTools;
 local opt = oct.Options;
 local constants = oct.Constants;
+local util = oct.Utility;
 
 function oct.GetDebugMode(info)
   return oct.db.profile.DebugMode;
@@ -161,11 +162,11 @@ end
 
 
 function opt.GetLootCouncilCurrentSessionKey()
-  return oct.db.profile.LootCouncil.Logic.CurrentSession;
+  return oct.db.profile.LootCouncil.Logic.CurrentSession[util.GetPlayerName()];
 end
 
 function opt.SetLootCouncilCurrentSessionKey(key)
-  oct.db.profile.LootCouncil.Logic.CurrentSession = key;
+  oct.db.profile.LootCouncil.Logic.CurrentSession[util.GetPlayerName()] = key;
 end
 
 function opt.GetLootCouncilPromptFramePoint()
@@ -174,6 +175,15 @@ end
 
 function opt.SetLootCouncilPromptFramePoint(info, value)
   oct.db.profile.LootCouncil.PromptFrame.Point = value;
+  oct.LootCouncil.PromptFrame.BuildPromptContainer();
+end
+
+function opt.GetLootCouncilPromptFrameScale()
+  return oct.db.profile.LootCouncil.PromptFrame.Scale;
+end
+
+function opt.SetLootCouncilPromptFrameScale(info, value)
+  oct.db.profile.LootCouncil.PromptFrame.Scale = value;
   oct.LootCouncil.PromptFrame.BuildPromptContainer();
 end
 
