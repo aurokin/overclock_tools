@@ -21,7 +21,7 @@ local lcl = LootCouncil.Logic;
 function lcl.AddItem(itemLink)
     local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
     if (type(itemLink) == "string" and type(session) == "table") then
-        local linkSplit = { strsplit(":", itemLink) } ;
+        local linkSplit = { strsplit(":", itemLink) };
 
         local strId = linkSplit[2];
         local id = nil;
@@ -138,11 +138,16 @@ end
 
 function lcl.DispatchChat(inputSplit)
     if (lcl.IsAdvisor()) then
-        if (inputSplit[2] ~= nil and string.find(inputSplit[2], "item")) then
-            lcl.AddItem(inputSplit[2]);
-        else
-            oct.LootCouncil.Frame.ShowFrame();
+        if (inputSplit[2] ~= nil) then
+            local itemsStr = inputSplit[2];
+            for s in string.gmatch(itemsStr, "item[%-?%d:]+") do 
+                lcl.AddItem(s);
+            end
+
+            return;
         end
+
+        oct.LootCouncil.Frame.ShowFrame();
     else
         oct:Print("Loot Council -> Insufficient Permissions");
     end
