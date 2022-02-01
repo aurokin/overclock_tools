@@ -21,6 +21,7 @@ function oct.InitOptions()
       },
       LootCouncil = {
         Logic = {
+          AutoAddLoot = false,
           CurrentSession = {},
           Sessions = {},
         },

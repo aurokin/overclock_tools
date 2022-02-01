@@ -254,4 +254,19 @@ function Utility.GetPlayerName()
   return utilState.playerName;
 end
 
+function Utility.ParseItemString(itemLink)
+  return string.match(itemLink, "item[%-?%d:]+");
+end
+
+function Utility.ParseItemId(itemLink)
+  local strId = select(2, strsplit(":", itemLink, 3));
+  if (strId ~= nil) then
+    local id = tonumber(strId);
+    if (id ~= nil) then
+      return id;
+    end
+  end
+  return nil;
+end
+
 oct.Utility = Utility;

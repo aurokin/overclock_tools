@@ -203,4 +203,8 @@ function opt.SetLootCouncilSession(session)
     oct.db.profile.LootCouncil.Logic.Sessions[session.key] = session;
 end
 
+function opt.AddAdvisorLootCouncilOptions()
+
+end
+
 -- Move to OverclockTools.Options

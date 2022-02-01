@@ -7,7 +7,9 @@ state.LootCouncil = {
     Frame = {},
     PromptFrame = {},
     Logic = {
+        AskingForSync = false,
         IsAdvisor = nil,
+        LastSessionRequest = nil,
     },
 }
 
@@ -57,7 +59,6 @@ function lcl.CreateSession()
                 key = key,
                 name = sessionName,
                 serverTime = serverTime,
-                hasReloaded = false,
                 items = {},
                 itemNum = 0,
             }
@@ -130,7 +131,7 @@ function lcl.Dispatch(data, sender)
     elseif (data["id"] == "LC_ITEM_RESPONSE") then
         lcl.SetResponse(data, sender);
     elseif (data["id"] == "LC_SYNC_REQUEST") then
-        lcl.ResponseToSyncRequest(data, sender);
+        lcl.DelaySyncRequest(data);
     elseif (data["id"] == "LC_SYNC_RESPONSE") then
         lcl.ProcessSyncRequest(data);
     end
@@ -193,8 +194,6 @@ function lcl.LoadLastSession()
                     lcl.ShowItem(item);
                 end
             end
-
-            session.hasReloaded = true;
         end
     end
 end
@@ -252,11 +251,27 @@ function lcl.SendItemResponse(key, action)
     end
 end
 
+function lcl.DelaySyncRequest(data)
+    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
+    if (type(data) == "table" and type(session) == "table") then
+        local key = data.sessionKey;
+        if (key ~= nil) then
+            if (session.key == data.sessionKey) then
+                local now = GetTime();
+                state.LootCouncil.Logic.LastSessionRequest = now;
+                C_Timer.After(1.5, function()
+                    OverclockTools.LootCouncil.Logic.ResponseToSyncRequest(now);
+                end)
+            end
+        end
+    end
+end
+
 function lcl.ProcessSyncRequest(data)
-    if (type(data) == "table" and type(data.session) == "table") then
+    if (type(data) == "table" and type(data.session) == "table" and (state.LootCouncil.Logic.AskingForSync or data.force)) then
+        state.LootCouncil.Logic.AskingForSync = false;
         local pName = UnitName("player");
         local session = data.session;
-        session.hasReloaded = false;
         lcl.SetSession(session);
 
         for i, item in ipairs(session.items) do
@@ -270,26 +285,27 @@ function lcl.ProcessSyncRequest(data)
     end
 end
 
-function lcl.ResponseToSyncRequest(data, sender)
-    local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
-    if (type(data) == "table" and type(session) == "table") then
-        local key = data.sessionKey;
-        if (key ~= nil) then
-            if (session.key == data.sessionKey) then
-                local data = {
-                    id = "LC_SYNC_RESPONSE",
-                    module = "LC",
-                    sessionKey = session.key,
-                    session = session,
-                }
+function lcl.ResponseToSyncRequest(syncTime)
+    if (state.LootCouncil.Logic.LastSessionRequest ~= nil and state.LootCouncil.Logic.LastSessionRequest == syncTime) then
+        local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
+        if (type(session) == "table") then
+            local data = {
+                id = "LC_SYNC_RESPONSE",
+                module = "LC",
+                sessionKey = session.key,
+                session = session,
+                force = false,
+            }
+            state.LootCouncil.Logic.LastSessionRequest = nil;
 
-                oct.Modules.Comms.SendData(data, "WHISPER", nil, sender);
-            end
+            oct.Modules.Comms.SendData(data, "GROUP");
         end
     end
+    
 end
 
 function lcl.SendSyncRequest(sessionKey, sender)
+    state.LootCouncil.Logic.AskingForSync = true;
     local data = {
         id = "LC_SYNC_REQUEST",
         module = "LC",
@@ -307,6 +323,7 @@ function lcl.SendSync()
             module = "LC",
             sessionKey = session.key,
             session = session,
+            force = true,
         }
 
         if (UnitInParty("player")) then -- In Group
@@ -319,14 +336,15 @@ function lcl.SetAdditionalItem(data, sender)
     if (type(data) == "table" and type(data.item) == "table") then
         local pName = UnitName("player");
         local session = opt.GetLootCouncilSessionByKey(opt.GetLootCouncilCurrentSessionKey());
-        if (type(session) == "table" and data.sessionKey == session.key and (not session.hasReloaded or sender == pName)) then
+
+        if (type(session) == "table" and data.sessionKey == session.key) then
             -- Set Item
             table.insert(session.items, data.item);
             session.itemNum = data.item.itemNum;
             opt.SetLootCouncilSession(session);
 
             lcl.ShowItem(data.item);
-        elseif (sender ~= nil) then
+        elseif (sender ~= nil and sender ~= pName) then
             lcl.SendSyncRequest(data.sessionKey, sender);
             oct:Print("Received new loot council item but your session is not synced");
         end

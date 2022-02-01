@@ -100,7 +100,6 @@ function oct:PLAYER_ENTERING_WORLD()
   oct.LootCouncil.Logic.LoadLastSession();
 end
 
-
 function oct:PARTY_LEADER_CHANGED()
   oct.Modules.AutoAssist.PARTY_LEADER_CHANGED();
 end
