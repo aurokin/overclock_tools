@@ -95,6 +95,7 @@ function lcl.CreateItem(session, itemId)
             mainSpec = {},
             minorUpgrade = {},
             offSpec = {},
+            pvp = {},
             pass = {},
             all = {},
         }
@@ -375,6 +376,8 @@ function lcl.SetResponse(data, sender)
                     category = "minorUpgrade";
                 elseif (data.action == "Off Spec") then
                     category = "offSpec";
+                elseif (data.action == "PvP") then
+                    category = "pvp";
                 elseif (data.action == "Pass") then
                     category = "pass";
                 end

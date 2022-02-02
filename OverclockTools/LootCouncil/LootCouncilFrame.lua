@@ -187,6 +187,7 @@ function lcf.GenerateExportString()
                 str = lcf.AddItemResponse(str, item.responses, "mainSpec");
                 str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
                 str = lcf.AddItemResponse(str, item.responses, "offSpec");
+                str = lcf.AddItemResponse(str, item.responses, "pvp");
 
                 if (str == original) then
                     str = string.format("%s\n--- Everyone Passed ---", str);
@@ -213,6 +214,8 @@ function lcf.AddItemResponse(str, responses, key)
             category = "Minor Upgrade";
         elseif (key == "offSpec") then
             category = "Off Spec";
+        elseif (key == "pvp") then
+            category = "PvP";
         end
 
         local namesFound = false;

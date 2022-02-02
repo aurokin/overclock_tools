@@ -138,6 +138,7 @@ function lcpf.TestFrame()
             mainSpec = {},
             minorUpgrade = {},
             offSpec = {},
+            pvp = {},
             pass = {},
             all = {},
         }
@@ -274,7 +275,8 @@ function lcpf.BuildActionFrames(parent, key)
         [1] = "Main Spec",
         [2] = "Minor Upgrade",
         [3] = "Off Spec",
-        [4] = "Pass",
+        [4] = "PvP",
+        [5] = "Pass",
     }
 
     for k, action in ipairs(actions) do
