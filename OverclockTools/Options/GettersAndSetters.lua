@@ -3,6 +3,8 @@ local opt = oct.Options;
 local constants = oct.Constants;
 local util = oct.Utility;
 
+local format, ipairs, tostring = format, ipairs, tostring;
+
 function oct.GetDebugMode(info)
   return oct.db.profile.DebugMode;
 end
@@ -78,7 +80,7 @@ end
 function oct.CreateAutoMakerOptions(options)
   for k, zoneId in ipairs(oct.Data.Raids.Order) do
     local name = oct.Data.Raids.Zone[zoneId];
-    local desc = string.format("Enables %s Auto Marking", name);
+    local desc = format("Enables %s Auto Marking", name);
     options.args.am.args[tostring(zoneId)] = {
       order = k + 1,
       type = "toggle",

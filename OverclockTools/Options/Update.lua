@@ -4,6 +4,9 @@ local utility = oct.Utility;
 local version = constants.VersionName;
 local aGUI = oct.AceGUI;
 
+local InterfaceOptionsFrameCancel = InterfaceOptionsFrameCancel;
+local pairs, tinsert = pairs, tinsert;
+
 function oct.Changelog()
   if (InterfaceOptionsFrameCancel ~= nil and InterfaceOptionsFrameCancel:IsVisible()) then
     InterfaceOptionsFrameCancel:Click();
@@ -30,8 +33,8 @@ function oct.Changelog()
 end
 
 local changes = {};
-table.insert(changes, "# v0.0.1");
-table.insert(changes, "- First Release");
+tinsert(changes, "# v0.0.1");
+tinsert(changes, "- First Release");
 
 function oct.GetChangeText()
   local text = "";

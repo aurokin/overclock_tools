@@ -1,5 +1,8 @@
 local oct = OverclockTools;
 
+local ipairs = ipairs;
+local LibStub = LibStub;
+
 function oct.InitOptions()
   -- oct.LSM = LibStub:GetLibrary("LibSharedMedia-3.0");
   -- oct.LSM:Register("font", "Myriad Condensed Web", "Interface\\Addons\\OverclockTools\\MyriadCondensedWeb.ttf")

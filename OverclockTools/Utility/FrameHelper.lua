@@ -1,7 +1,7 @@
 local oct = OverclockTools;
 local aGUI = OverclockTools.AceGUI;
 
-local format, tinsert, tremove = format, tinsert, tremove;
+local format, ipairs, pairs, tinsert, tremove = format, ipairs, pairs, tinsert, tremove;
 local CreateFrame = CreateFrame;
 
 local FrameBuilder = {};

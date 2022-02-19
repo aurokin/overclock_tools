@@ -3,6 +3,8 @@ local constants = oct.Constants;
 local utility = oct.Utility;
 local version = constants.Version;
 
+local format = format;
+
 function oct.VersionCheck()
   local lastVersion = oct.GetVersion(nil);
   utility.DebugPrint("Last Version: " .. lastVersion);
@@ -22,7 +24,7 @@ function oct.VersionCheck()
   if (loaded) then 
     loadedStr = "Yes"; 
   end
-  oct.WeakAuras.RegisterWA("OCT_ADDON", "OverclockTools", constants.Version, string.format("%s - %s", constants.VersionName, loadedStr));
+  oct.WeakAuras.RegisterWA("OCT_ADDON", "OverclockTools", constants.Version, format("%s - %s", constants.VersionName, loadedStr));
 end
 
 function oct.VersionFirstRun()
