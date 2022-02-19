@@ -228,7 +228,8 @@ function lcpf.BuildItemFrame(parent, link, iconId, key)
 
     f:SetMouseMotionEnabled(true);
     f.userdata.showTooltip = function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_PRESERVE");
+        GameTooltip:SetOwner(self, "ANCHOR_NONE");
+        GameTooltip:SetPoint("TOPLEFT", self, "TOPRIGHT");
         GameTooltip:SetHyperlink(link);
         GameTooltip:Show();
         self:SetScript("OnUpdate", f.userdata.onUpdate);

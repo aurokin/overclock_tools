@@ -2,6 +2,10 @@ local oct = OverclockTools;
 local wa = oct.WeakAuras;
 local util = oct.Utility;
 
+local floor, format, pairs, select, strsplit, tonumber, type = floor, format, pairs, select, strsplit, tonumber, type;
+local GetInstanceInfo, GetTime, SecondsToClock, SetPortraitTextureFromCreatureDisplayID, UnitIsGhost = GetInstanceInfo, GetTime, SecondsToClock, SetPortraitTextureFromCreatureDisplayID, UnitIsGhost;
+local TimerAfter = C_Timer.After;
+
 local logicId = "OCT_SpeedrunTimer";
 local logicName = "OCT Speedrun Timer";
 local logicVersion = 4;
@@ -13,10 +17,12 @@ local speedrunTimer = {
 }
 
 local baseKey = "ocSplits";
-local currentRunStartedKey = string.format("%s-curRunStart", baseKey);
-local currentRunKey = string.format("%s-curRun", baseKey);
-local currentZoneKey = string.format("%s-curZone", baseKey);
-local splitsKey = string.format("%s-splits", baseKey);
+local currentRunStartedKey = format("%s-curRunStart", baseKey);
+local currentRunKey = format("%s-curRun", baseKey);
+local currentZoneKey = format("%s-curZone", baseKey);
+local splitsKey = format("%s-splits", baseKey);
+
+-- Consider caching images for portraits, as well as moving this out of WAs
 
 speedrunTimer.resetState = function(env, octReset, wagoVersion)
     if (not env.loaded) then
@@ -39,27 +45,35 @@ speedrunTimer.resetState = function(env, octReset, wagoVersion)
     end
 end
 
+function speedrunTimer.startTimer(env, s, e, ...)
+    -- OCT_TIMER_START, OCT_TIMER_STOP, OCT_TIMER_HIDE
+    -- Continue Later, Move Timer Out Of Core WA, Fed By Core WA
+end
+
 function speedrunTimer.trigger(env, s, e, ...)
-    -- CLEU:UNIT_DIED, CLEU:SPELL_AURA_APPLIED, CLEU:RANGE_DAMAGE, CLEU:SPELL_DAMAGE, CLEU:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, OC_SPLITS_UPDATE_TIMER
+    -- CLEU:UNIT_DIED:SPELL_AURA_APPLIED:RANGE_DAMAGE:SPELL_DAMAGE:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, OC_SPLITS_UPDATE_TIMER
     if (e == "COMBAT_LOG_EVENT_UNFILTERED") then
-        local subEvent = select(2, ...);
-        if (subEvent == "UNIT_DIED" and env.runLoaded and env.runStarted) then
-            -- Update State
-            local destGUID = select(8, ...);
-            local destId = speedrunTimer.getNpcIdFromGUID(destGUID)
-            local key = env.zoneTbl["interactables"][destId]
-            
-            if (key ~= nil) then
-                if (env.currentRun["bossIds"][destId]) then
-                    env.currentRun["bosses"][key]["current"] = 1;
-                    env.currentRun["bosses"][key]["completeTime"] = GetTime();
-                elseif (env.currentRun["trashIds"][destId]) then
-                    env.currentRun["trash"][key]["current"] = env.currentRun["trash"][key]["current"] + 1;
+        if (env.runLoaded and env.runStarted) then
+            local subEvent = select(2, ...);
+            if (subEvent == "UNIT_DIED") then
+                -- Update State
+                local destGUID = select(8, ...);
+                local destId = speedrunTimer.getNpcIdFromGUID(destGUID)
+                local key = env.zoneTbl["interactables"][destId]
+                
+                if (key ~= nil) then
+                    if (env.currentRun["bossIds"][destId]) then
+                        env.currentRun["bosses"][key]["current"] = 1;
+                        env.currentRun["bosses"][key]["completeTime"] = GetTime();
+                    elseif (env.currentRun["trashIds"][destId]) then
+                        env.currentRun["trash"][key]["current"] = env.currentRun["trash"][key]["current"] + 1;
+                    end
+                    speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
+                    WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
                 end
-                speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
-                WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
         elseif (env.runLoaded and not env.runStarted) then
+            local subEvent = select(2, ...);
             -- Get SourceGUID and DestGUID, Check if it Qualifies, If it is -> Start Timer
             local sourceGUID = select(4, ...);
             local sourceId = speedrunTimer.getNpcIdFromGUID(sourceGUID)
@@ -74,11 +88,11 @@ function speedrunTimer.trigger(env, s, e, ...)
                     if (speedrunTimer.bannedSpells[spellId] ~= nil) then
                         validStart = false;
                     else
-                        util.DebugPrint(string.format("%d - Valid SpellId For Starting Run", spellId));
+                        util.DebugPrint(format("%d - Valid SpellId For Starting Run", spellId));
                     end
                 end
                 if (validStart) then
-                    util.DebugPrint(string.format("%s - Valid Start", subEvent));
+                    util.DebugPrint(format("%s - Valid Start", subEvent));
                     util.DebugPrint(sourceId);
                     util.DebugPrint(destId);
                     env.runStarted = true;
@@ -99,7 +113,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             if (freshZone and not UnitIsGhost("player")) then
                 -- Setup Fresh State
                 -- Ask For Current Run From Others
-                util.DebugPrint(string.format("%s - Fresh Zone and Not Ghost", e));
+                util.DebugPrint(format("%s - Fresh Zone and Not Ghost", e));
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             else
@@ -107,7 +121,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                 -- Check Saved Cache for CurrentRun If Valid Zone
                 -- Wipe Saved Cache for CurrentRun If Invalid Zone
                 -- Ask For Current Run From Others
-                util.DebugPrint(string.format("%s - Login or Reload", e));
+                util.DebugPrint(format("%s - Login or Reload", e));
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
@@ -115,7 +129,7 @@ function speedrunTimer.trigger(env, s, e, ...)
             -- Closing WA's
             -- Load from Saved Cache
             if (speedrunTimer.loadZone(zoneId) ~= nil) then
-                util.DebugPrint(string.format("%s - Closing WAs", e));
+                util.DebugPrint(format("%s - Closing WAs", e));
                 speedrunTimer.setupRunState(env, zoneId, false);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
@@ -151,7 +165,7 @@ function speedrunTimer.trigger(env, s, e, ...)
         if (timerKey ~= nil and timerKey == env.timerKey and s["timer"] ~= nil) then
             s["timer"]["changed"] = true;
             s["timer"]["lastUpdate"] = GetTime();
-            C_Timer.After(env.config.timerRate, function() WeakAuras.ScanEvents("OC_SPLITS_UPDATE_TIMER", timerKey) end)
+            TimerAfter(env.config.timerRate, function() WeakAuras.ScanEvents("OC_SPLITS_UPDATE_TIMER", timerKey) end)
             return true;
         end
     elseif (e == "OC_SPLITS_UPDATE") then
@@ -211,7 +225,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                         
                         if (info["current"] == 1) then
                             local duration = info["completeTime"] - curRun["startTime"];
-                            bTime = string.format("%s", speedrunTimer.timeToString(duration));
+                            bTime = format("%s", SecondsToClock(duration));
                             s[key]["isPositive"] = true;
                             
                             if (env.splits["bosses"] ~= nil) then
@@ -219,9 +233,9 @@ function speedrunTimer.trigger(env, s, e, ...)
                                 if (duration > completeTime) then
                                     s[key]["isPositive"] = false;
                                     s[key]["isNegative"] = true;
-                                    bTime = string.format("%s (-%s)", bTime, speedrunTimer.timeToString(duration - completeTime));
+                                    bTime = format("%s (-%s)", bTime, SecondsToClock(duration - completeTime));
                                 else
-                                    bTime = string.format("%s (+%s)", bTime, speedrunTimer.timeToString(completeTime - duration));
+                                    bTime = format("%s (+%s)", bTime, SecondsToClock(completeTime - duration));
                                 end
                             end
                             
@@ -299,12 +313,12 @@ function speedrunTimer.trigger(env, s, e, ...)
                             -- Calculate From End Time
                             local endFormatted = "60:00"
                             if (env.splits["runTime"] ~= nil) then
-                                endFormatted = speedrunTimer.timeToString(env.splits["runTime"]);
+                                endFormatted = SecondsToClock(env.splits["runTime"]);
                             end
                             s["timer"]["endFormatted"] = endFormatted;
                         else
                             local runTime = curRun["endTime"] - curRun["startTime"];
-                            local runTimeFormatted = speedrunTimer.timeToString(runTime);
+                            local runTimeFormatted = SecondsToClock(runTime);
                             -- If Splits are available, total and endFormatted should be based on splits
                             s["timer"]["value"] = runTime;
                             s["timer"]["total"] = runTime;
@@ -330,7 +344,7 @@ function speedrunTimer.trigger(env, s, e, ...)
 
                 if (s["timer"]["progressType"] == "timed") then
                     env.timerKey = now;
-                    C_Timer.After(env.config.timerRate, function() WeakAuras.ScanEvents("OC_SPLITS_UPDATE_TIMER", now) end)
+                    TimerAfter(env.config.timerRate, function() WeakAuras.ScanEvents("OC_SPLITS_UPDATE_TIMER", now) end)
                 else
                     env.timerKey = nil;
                 end
@@ -372,21 +386,6 @@ speedrunTimer.enhanceZones = function(env, zones)
             info["starters"] = bossIds;
         end
     end
-end
-
-speedrunTimer.timeToString = function(t)
-    local tFloor = math.floor(t/60);
-    local mins = string.format("%d", tFloor);
-    if (tFloor < 10) then
-        mins = string.format("0%d", tFloor);
-    end
-    local seconds = t - (tFloor * 60);
-    if (seconds < 10) then
-        seconds = string.format("0%d", seconds);
-    else
-        seconds = string.format("%d", seconds);
-    end
-    return string.format("%s:%s", mins, seconds); 
 end
 
 speedrunTimer.loadZone = function(zoneId)
@@ -500,7 +499,7 @@ end
 
 speedrunTimer.endRun = function(env)
     if (env.runLoaded) then
-        local curRun = env.currentRun
+        local curRun = env.currentRun;
         curRun["endTime"] = GetTime();
         
         local complete = true;
@@ -560,7 +559,7 @@ speedrunTimer.customText = function(env)
     local now = GetTime();
     if (env.state.isTimer) then
         if (env.state.startTime ~= nil) then
-            return speedrunTimer.timeToString(now - env.state.startTime);
+            return SecondsToClock(now - env.state.startTime);
         end
     elseif (not env.state.isTimer) then
         speedrunTimer.setIcon(env);
