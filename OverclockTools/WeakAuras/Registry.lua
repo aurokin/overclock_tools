@@ -1,10 +1,14 @@
 local oct = OverclockTools;
 local constants = oct.Constants;
-local wa = oct.WeakAuras
+local wa = oct.WeakAuras;
+
+local UnitName = UnitName;
+
 oct.Cache.WeakAurasRegistry = {};
 oct.Cache.LogicRegistry = {};
 local registry = oct.Cache.WeakAurasRegistry;
 local logicRegistry = oct.Cache.LogicRegistry;
+
 
 function wa.RegisterWA(id, name, version, wagoVersion)
     if (id ~= nil and name ~= nil and version ~= nil) then
@@ -45,6 +49,8 @@ function wa.SendInfoForWA(id)
             ["wagoVersion"] = nil,
         }
     end
+
+    -- Should Be Cached
     info["player"] = UnitName("player");
 
     local data = {

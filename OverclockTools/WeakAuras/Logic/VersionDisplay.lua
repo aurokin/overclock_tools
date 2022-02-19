@@ -2,6 +2,9 @@ local oct = OverclockTools;
 local wa = oct.WeakAuras;
 local util = oct.Utility;
 
+local format, ipairs, sort, tinsert, type = format, ipairs, sort, tinsert, type;
+local UnitName = UnitName;
+
 local logicId = "OCT_VersionDisplay";
 local logicName = "OCT Version Checker";
 local logicVersion = 1;
@@ -44,8 +47,8 @@ function versionDisplay.addName(env, unit)
         ["wagoVersion"] = nil,
     };
 
-    table.insert(env.sortedPlayers, uName);
-    table.sort(env.sortedPlayers);
+    tinsert(env.sortedPlayers, uName);
+    sort(env.sortedPlayers);
 end
 
 function versionDisplay.addIfUnitExists(env, name)
@@ -64,7 +67,7 @@ function versionDisplay.addIfUnitExists(env, name)
 end
 
 function versionDisplay.renderText(env)
-    local text = string.format("%s\n", env.currentName);
+    local text = format("%s\n", env.currentName);
     for k, name in ipairs(env.sortedPlayers) do
         local info = env.players[name];
         if (info ~= nil) then
@@ -72,13 +75,13 @@ function versionDisplay.renderText(env)
             local wagoVersion = info["wagoVersion"];
 
             if (version == nil or version == 0) then
-                text = string.format("%s%s (?)\n", text, info["coloredName"]);
+                text = format("%s%s (?)\n", text, info["coloredName"]);
             else
                 if (wagoVersion == nil) then
                     wagoVersion = "?";
                 end
 
-                text = string.format("%s%s (%d - %s)\n", text, info["coloredName"], version, wagoVersion);
+                text = format("%s%s (%d - %s)\n", text, info["coloredName"], version, wagoVersion);
             end
         end
     end

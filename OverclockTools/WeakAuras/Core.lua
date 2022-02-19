@@ -1,11 +1,17 @@
 local oct = OverclockTools;
 local Utility = oct.Utility;
+
+local format = format;
+local LibDeflate, LibSerialize, LibStub = LibDeflate, LibSerialize, LibStub;
+local UnitInParty, UnitInRaid = UnitInParty, UnitInRaid;
+
 local wa = {
     ["Logic"] = {}
 };
 
 function wa.isPresent()
     -- Stub swap would be more efficient, have table of empty fns, swap it in when WAs is present
+    -- Maybe metatable?
     if (oct.Cache.WeakAurasIsPresent ~= nil) then
         return oct.Cache.WeakAurasIsPresent
     else
@@ -51,7 +57,7 @@ function wa.SaveData(key, data, sDate)
         allData[key] = data;
 
         if (sDate ~= nil) then
-            local dateKey = string.format("%s_date", key);
+            local dateKey = format("%s_date", key);
             allData[dateKey] = sDate;
         end
 
