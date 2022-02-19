@@ -2,6 +2,10 @@ local oct = OverclockTools;
 local wa = oct.WeakAuras;
 local util = oct.Utility;
 
+local LibStub = LibStub;
+local tonumber, type = tonumber, type;
+local GetTime, PlaySoundFile = GetTime, PlaySoundFile;
+
 local logicId = "OCT_Alerts";
 local logicName = "OCT Alerts";
 local logicVersion = 1;

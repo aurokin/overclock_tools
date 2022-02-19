@@ -3,6 +3,10 @@ local wa = oct.WeakAuras;
 local util = oct.Utility;
 local specSync = oct.SpecSync;
 
+local format, pairs, select = format, pairs, select;
+local GetRaidTargetIndex, GetTime = GetRaidTargetIndex, GetTime;
+local UnitDetailedThreatSituation, UnitGUID, UnitName = UnitDetailedThreatSituation, UnitGUID, UnitName;
+
 local logicId = "OCT_AoeThreatMeter";
 local logicName = "OCT AOE Threat Meter";
 local logicVersion = 1;
@@ -162,7 +166,7 @@ aoeThreatMeter.checkThreshold = function(env, s)
 end
 
 aoeThreatMeter.findThreatTarget = function(unit)
-    local ttUnit = string.format("%starget", unit);
+    local ttUnit = format("%starget", unit);
     local isTanking, threatStatus, scaledPerc, rawPerc, rawThreat = UnitDetailedThreatSituation(ttUnit, unit); 
     if (isTanking) then
         -- Return Target
@@ -214,16 +218,16 @@ end
 aoeThreatMeter.parseMarker = function(unit)
     local marker = GetRaidTargetIndex(unit);
     if (marker ~= nil) then
-        return string.format("{rt%d}", marker);
+        return format("{rt%d}", marker);
     end 
     return "None";
 end
 
 aoeThreatMeter.rawThreatMinify = function(rawThreat)
     if (rawThreat < 99999) then
-        return string.format("%d", rawThreat / 100);
+        return format("%d", rawThreat / 100);
     end
-    return string.format("%.1fk", rawThreat / 100000);
+    return format("%.1fk", rawThreat / 100000);
 end
 
 aoeThreatMeter.sendAlert = function(env)
