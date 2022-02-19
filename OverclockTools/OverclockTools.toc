@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00037
+## Version: 00038
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
