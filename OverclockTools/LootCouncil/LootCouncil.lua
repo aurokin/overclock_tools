@@ -3,6 +3,11 @@ local opt = OverclockTools.Options;
 local state = oct.State;
 local util = oct.Utility;
 
+local format, gmatch, ipairs, strsplit, tonumber, tinsert, tremove, type = format, gmatch, ipairs, strsplit, tonumber, tinsert, tremove, type;
+local GetGuildInfo, GetServerTime = GetGuildInfo, GetServerTime;
+local UnitInParty, UnitName = UnitInParty, UnitName;
+local TimerAfter = C_Timer.After;
+
 state.LootCouncil = {
     Frame = {},
     PromptFrame = {},
@@ -53,7 +58,7 @@ function lcl.CreateSession()
         if (sessionName ~= "") then
             local serverTime = GetServerTime();
 
-            local key = string.format("%s (%d)", sessionName, serverTime);
+            local key = format("%s (%d)", sessionName, serverTime);
 
             local s = {
                 key = key,
@@ -83,7 +88,7 @@ function lcl.CreateItem(session, itemId)
     session.itemNum = itemNum;
     local serverTime = GetServerTime();
 
-    local key = string.format("%d (%d - %d)", itemId, serverTime, itemNum);
+    local key = format("%d (%d - %d)", itemId, serverTime, itemNum);
 
     local i = {
         key = key,
@@ -142,7 +147,7 @@ function lcl.DispatchChat(inputSplit)
     if (lcl.IsAdvisor()) then
         if (inputSplit[2] ~= nil) then
             local itemsStr = inputSplit[2];
-            for s in string.gmatch(itemsStr, "item[%-?%d:]+") do 
+            for s in gmatch(itemsStr, "item[%-?%d:]+") do 
                 lcl.AddItem(s);
             end
 
@@ -260,7 +265,7 @@ function lcl.DelaySyncRequest(data)
             if (session.key == data.sessionKey) then
                 local now = GetTime();
                 state.LootCouncil.Logic.LastSessionRequest = now;
-                C_Timer.After(1.5, function()
+                TimerAfter(1.5, function()
                     OverclockTools.LootCouncil.Logic.ResponseToSyncRequest(now);
                 end)
             end
@@ -340,7 +345,7 @@ function lcl.SetAdditionalItem(data, sender)
 
         if (type(session) == "table" and data.sessionKey == session.key) then
             -- Set Item
-            table.insert(session.items, data.item);
+            tinsert(session.items, data.item);
             session.itemNum = data.item.itemNum;
             opt.SetLootCouncilSession(session);
 
@@ -393,11 +398,11 @@ function lcl.SetResponse(data, sender)
                     end
                     
                     if (index ~= nil) then
-                        table.remove(item.responses[category], index);
+                        tremove(item.responses[category], index);
                     end
                 end
 
-                table.insert(item.responses[category], { name = sender });
+                tinsert(item.responses[category], { name = sender });
                 item.responses["all"][sender] = category;
 
                 session.items[index] = item;

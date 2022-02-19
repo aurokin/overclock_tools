@@ -3,6 +3,10 @@ local fb = oct.FrameBuilder;
 local opt = oct.Options;
 local util = oct.Utility;
 
+local CreateFrame, GetItemInfo, GetServerTime, GetTime = CreateFrame, GetItemInfo, GetServerTime, GetTime;
+local floor, format, ipairs, tinsert, tremove, type = floor, format, ipairs, tinsert, tremove, type;
+local UnitAffectingCombat = UnitAffectingCombat;
+
 local lc = oct.LootCouncil;
 local lcpf = lc.PromptFrame;
 local lcpfc = nil;
@@ -33,7 +37,7 @@ function lcpf.AddPromptFrame(item)
         end
 
         if (not alreadyExists) then
-            table.insert(state.activeItems, key);
+            tinsert(state.activeItems, key);
         end
 
         state.keys[key] = item;
@@ -99,7 +103,7 @@ function lcpf.BuildPromptContainer()
                         parent = f;
                         total = total + 1;
                         first = false;
-                        table.insert(frames, f);
+                        tinsert(frames, f);
                     end
                 end
             end
@@ -127,7 +131,7 @@ function lcpf.TestFrame()
     local itemNum = oct.State.LootCouncil.PromptFrame.testItems + 1;
     oct.State.LootCouncil.PromptFrame.testItems = itemNum;
 
-    local key = string.format("%d (%d - %d)", itemId, serverTime, itemNum);
+    local key = format("%d (%d - %d)", itemId, serverTime, itemNum);
     local testItem = {
         key = key,
         serverTime = serverTime;
@@ -143,7 +147,7 @@ function lcpf.TestFrame()
             all = {},
         }
     }
-    table.insert(state.activeItems, testItem.key);
+    tinsert(state.activeItems, testItem.key);
     state.keys[testItem.key] = testItem;
     lcpf.BuildPromptContainer()
 end
@@ -340,7 +344,7 @@ function lcpf.BuildItemNameFrame(parent, itemName, itemQuality)
     f.text:SetPoint("LEFT", 3, -1);
     
     local hex = ITEM_QUALITY_COLORS[itemQuality].hex;
-    local colorName = string.format("%s%s", hex, itemName);
+    local colorName = format("%s%s", hex, itemName);
     f.text:SetText(colorName);
 
     f:Show();
@@ -369,7 +373,7 @@ function lcpf.RemovePromptFrame(key)
     end
 
     if (i ~= nil) then
-        table.remove(state.activeItems, i);
+        tremove(state.activeItems, i);
         state.keys[key] = nil;
         lcpf.BuildPromptContainer();
     end

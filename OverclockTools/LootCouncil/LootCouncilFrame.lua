@@ -5,6 +5,9 @@ local opt = OverclockTools.Options;
 local lcState = oct.State.LootCouncil.Logic;
 local util = oct.Utility;
 
+local format, ipairs, pairs, sort, tinsert, type = format, ipairs, pairs, sort, tinsert, type;
+local GetItemInfo = GetItemInfo;
+
 local lcl = oct.LootCouncil.Logic;
 local lcf = oct.LootCouncil.Frame;
 local lcfc = nil;
@@ -98,14 +101,14 @@ function lcf.BuildExportFilter(parent)
     local sessions = opt.GetLootCouncilSessions();
     local sorted = {};
     for key, s in pairs(sessions) do 
-        table.insert(sorted, s);
+        tinsert(sorted, s);
     end
-    table.sort(sorted, function(a, b) return a.serverTime >= b.serverTime; end);
+    sort(sorted, function(a, b) return a.serverTime >= b.serverTime; end);
 
     local sortedDisplay = {};
     local simpleSessions = {};
     for k, s in ipairs(sorted) do
-        table.insert(sortedDisplay, s.key);
+        tinsert(sortedDisplay, s.key);
         simpleSessions[s.key] = s.key;
     end
 
@@ -166,7 +169,7 @@ function lcf.GenerateExportString()
     local session = opt.GetLootCouncilSessionByKey(state.ExportSessionKey);
     if (session ~= nil) then
         local items = session.items;
-        table.sort(items, function(a, b) 
+        sort(items, function(a, b) 
             if (a == nil or b == nil) then
                 return true;
             end
@@ -182,7 +185,7 @@ function lcf.GenerateExportString()
             local itemName = GetItemInfo(item.itemId);
 
             if (itemName ~= nil) then
-                local original = string.format("%s**%s**", str, itemName);
+                local original = format("%s**%s**", str, itemName);
                 str = original;
                 str = lcf.AddItemResponse(str, item.responses, "mainSpec");
                 str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
@@ -190,10 +193,10 @@ function lcf.GenerateExportString()
                 str = lcf.AddItemResponse(str, item.responses, "pvp");
 
                 if (str == original) then
-                    str = string.format("%s\n--- Everyone Passed ---", str);
+                    str = format("%s\n--- Everyone Passed ---", str);
                 end
 
-                str = string.format("%s\n\n", str);
+                str = format("%s\n\n", str);
             end
         end
     end
@@ -223,23 +226,23 @@ function lcf.AddItemResponse(str, responses, key)
 
         for k, obj in ipairs(r) do
             namesFound = true;
-            table.insert(names, obj.name);
+            tinsert(names, obj.name);
         end
 
         if (namesFound) then
-            table.sort(names, function(a, b) return a <= b; end);
+            sort(names, function(a, b) return a <= b; end);
 
             local s = "";
 
             for k, name in ipairs(names) do
                 if (k == 1) then
-                    s = string.format("%s: %s", category, name);
+                    s = format("%s: %s", category, name);
                 else
-                    s = string.format("%s, %s", s, name);
+                    s = format("%s, %s", s, name);
                 end
             end
 
-            str = string.format("%s\n%s", str, s);
+            str = format("%s\n%s", str, s);
 
             return str;
         end
