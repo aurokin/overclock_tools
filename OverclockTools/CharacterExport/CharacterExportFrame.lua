@@ -27,6 +27,8 @@ function oct.CharacterExport.ShowCharacterExport()
       t:DisableButton(true);
       t:SetLabel("");
       t:SetText(finalExport);
+      t:HighlightText();
+      t:SetFocus();
       f:AddChild(t);
     end
   end

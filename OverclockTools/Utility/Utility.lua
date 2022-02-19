@@ -1,6 +1,11 @@
 local oct = OverclockTools;
-
 local state = oct.State;
+
+local date, pairs, tinsert, tonumber, type = date, pairs, tinsert, tonumber, type;
+local format, tostring, strfind, strlen, strmatch, strsplit, strsub = format, tostring, strfind, strlen, strmatch, strsplit, strsub;
+local GetNumGroupMembers, GetNumSubgroupMembers, IsInRaid = GetNumGroupMembers, GetNumSubgroupMembers, IsInRaid;
+local UnitAura, UnitClass, UnitExists, UnitGUID, UnitIsGroupAssistant, UnitIsGroupLeader, UnitName = UnitAura, UnitClass, UnitExists, UnitGUID, UnitIsGroupAssistant, UnitIsGroupLeader, UnitName;
+
 local utilState = {
   playerName = nil,
 };
@@ -12,12 +17,12 @@ function Utility.ExplodeStr(div,str)
     if (div=='') then return {} end
     local pos,arr = 0,{}
     local count = 0;
-    for st,sp in function() return string.find(str,div,pos,true) end do
-        table.insert(arr,string.sub(str,pos,st-1))
+    for st,sp in function() return strfind(str,div,pos,true) end do
+        tinsert(arr,strsub(str,pos,st-1))
         pos = sp + 1
         count = count + 1;
     end
-    table.insert(arr,string.sub(str,pos))
+    tinsert(arr,strsub(str,pos))
     return arr, count + 1;
 end
 
@@ -25,7 +30,7 @@ function Utility.TrimStr(str)
   if (str == nil) then
     return "";
   end
-  return str:match("^%s*(.-)%s*$");
+  return strmatch(str, "^%s*(.-)%s*$");
 end
 
 function Utility.DebugPrint(str)
@@ -36,7 +41,7 @@ end
 
 function Utility.ShortenStr(str, by)
   if (str and by) then
-    return string.sub(str, 1, string.len(str) - by);
+    return strsub(str, 1, strlen(str) - by);
   else
     return str
   end
@@ -119,7 +124,7 @@ function Utility.FindEnemyById(id, cachedUnit)
   end
 
   for unit in Utility.LoopGroup() do
-    local enemyUnit = string.format("%starget", unit);
+    local enemyUnit = format("%starget", unit);
     if (id == Utility.getNpcIdFromUnit(enemyUnit)) then
       return enemyUnit;
     end
@@ -134,7 +139,7 @@ function Utility.FindEnemyByGUID(guid, cachedUnit)
   end
 
   for unit in Utility.LoopGroup() do
-    local enemyUnit = string.format("%starget", unit);
+    local enemyUnit = format("%starget", unit);
     if (guid == UnitGUID(enemyUnit)) then
       return enemyUnit;
     end
@@ -147,7 +152,7 @@ function Utility.ShortenNumber(x)
   if (type(x) == "number") then
     local marker = "";
     if (x <= 999) then
-      return string.format("%d", x);
+      return format("%d", x);
     elseif (x > 999 and x < 1000000) then
       marker = "k";
       x = x / 1000;
@@ -156,7 +161,7 @@ function Utility.ShortenNumber(x)
       x = x / 1000000
     end
     
-    return string.format("%.1f%s", x, marker);
+    return format("%.1f%s", x, marker);
   end
 
   return "?";
@@ -188,8 +193,8 @@ function Utility.ColorName(unit)
       return name
     else
       local classData = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
-      local coloredName = ("|c%s%s|r"):format(classData.colorStr, name)
-      return coloredName
+      local coloredName = format("|c%s%s|r", classData.colorStr, name)
+      return coloredName;
     end
   else
     return "" -- ¯\_(ツ)_/¯
@@ -255,7 +260,7 @@ function Utility.GetPlayerName()
 end
 
 function Utility.ParseItemString(itemLink)
-  return string.match(itemLink, "item[%-?%d:]+");
+  return strmatch(itemLink, "item[%-?%d:]+");
 end
 
 function Utility.ParseItemId(itemLink)
