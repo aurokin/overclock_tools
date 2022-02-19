@@ -2,6 +2,11 @@ local oct = OverclockTools;
 local wa = oct.WeakAuras;
 local util = oct.Utility;
 
+local format, ipairs, pairs, select, sort, tinsert = format, ipairs, pairs, select, sort, tinsert;
+local GetItemCooldown, GetItemCount, GetRaidRosterInfo, GetTime, IsEquippedItem = GetItemCooldown, GetItemCount, GetRaidRosterInfo, GetTime, IsEquippedItem;
+local UnitAffectingCombat, UnitGUID, UnitInParty, UnitInRaid, UnitIsDeadOrGhost, UnitName = UnitAffectingCombat, UnitGUID, UnitInParty, UnitInRaid, UnitIsDeadOrGhost, UnitName;
+local TimerAfter = C_Timer.After;
+
 local logicId = "OCT_NeckManager";
 local logicName = "OCT Neck Manager";
 local logicVersion = 4;
@@ -118,8 +123,8 @@ function neckManager.trigger(env, s, e, ...)
                 local spellId = select(12, ...);
                 if (guid == sourceGUID and buffIds[spellId] ~= nil) then
                     -- Need to verify spell_cast_success is the same as the buff id
-                    util.DebugPrint(string.format("Neck Casted By You - %d", spellId));
-                    C_Timer.After(0.5, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
+                    util.DebugPrint(format("Neck Casted By You - %d", spellId));
+                    TimerAfter(0.5, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
                 end
             elseif (subEvent == "SPELL_AURA_REMOVED") then
                 local destGUID = select(8, ...);
@@ -158,9 +163,9 @@ function neckManager.trigger(env, s, e, ...)
         env.currentKeys = {};
         local sortedNames = {};
         for name, info in pairs(env.groupNeckState) do
-            table.insert(sortedNames, name);
+            tinsert(sortedNames, name);
         end
-        table.sort(sortedNames);
+        sort(sortedNames);
 
         local updated = false;
 
@@ -236,7 +241,7 @@ function neckManager.getStateForNeck(env, neckKey)
     if (not isReady) then
         whenReady = cooldown + cdDuration - GetTime();
         if (env.cdTimers[neckId] == nil) then
-            C_Timer.After(whenReady + 0.2, function()
+            TimerAfter(whenReady + 0.2, function()
                 WeakAuras.ScanEvents("OC_NECK_READY", neckId);
             end)
             env.cdTimers[neckId] = true;
@@ -346,7 +351,7 @@ function neckManager.removePlayersWhoLeft(env)
 end
 
 function neckManager.buildStateKey(key, name)
-    return string.format("%s-%s", key, name);
+    return format("%s-%s", key, name);
 end
 
 function neckManager.addNeckToState(env, s, info, neckKey, order)
@@ -421,7 +426,7 @@ function neckManager.manageDeadNeckAlert(env)
     if (env.config.deadNeck ~= nil and env.config.deadNeck.enabled and env.playerNeckState ~= nil) then
         for key, neck in pairs(env.playerNeckState) do
             if (neck ~= nil and neck.isEquipped and not neck.isActive and not neck.isReady and neck.cdDuration > 30) then
-                local msg = string.format("Replace %s!", neckInfo[key].name);
+                local msg = format("Replace %s!", neckInfo[key].name);
                 local icon = neckInfo[key].icon;
                 local length = 5;
                 local sound = env.config.deadNeck.sound;
@@ -438,7 +443,7 @@ function neckManager.managePopNeckAlert(env, itemId)
         local neck = env.playerNeckState[key];
         if (neck ~= nil and neck.isEquipped and not neck.isActive and neck.isReady) then
             if (not UnitIsDeadOrGhost("player")) then
-                local msg = string.format("Pop %s!", neckInfo[key].name);
+                local msg = format("Pop %s!", neckInfo[key].name);
                 local icon = neckInfo[key].icon;
                 local length = 5;
                 local sound = env.config.popNeck.sound;
@@ -452,7 +457,7 @@ function neckManager.managePopNeckAlert(env, itemId)
                 delay = 60;
             end
 
-            C_Timer.After(delay, function() WeakAuras.ScanEvents("OC_NECK_READY_ALERT", itemId); end);
+            TimerAfter(delay, function() WeakAuras.ScanEvents("OC_NECK_READY_ALERT", itemId); end);
         end
     end
 end
@@ -465,7 +470,7 @@ function neckManager.manageDeadNeckInGroup(env, old, new)
 
         for key, info in pairs(old) do
             if (not neckIsDead(info) and neckIsDead(new[key])) then
-                local msg = string.format("%s Dead (Group)!", neckInfo[key].name);
+                local msg = format("%s Dead (Group)!", neckInfo[key].name);
                 local icon = neckInfo[key].icon;
                 local length = 5;
                 local sound = env.config.deadNeckInGroup.sound;
