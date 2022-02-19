@@ -4,6 +4,10 @@ local opt = oct.Options;
 local state = oct.State;
 local util = oct.Utility;
 local wa = oct.WeakAuras;
+
+local GetGuildInfo, PromoteToAssistant = GetGuildInfo, PromoteToAssistant;
+local UnitName = UnitName;
+
 local AutoAssist = {};
 
 function AutoAssist.Assist()

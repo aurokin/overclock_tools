@@ -3,6 +3,9 @@ local opt = OverclockTools.Options;
 local state = oct.State;
 local util = oct.Utility;
 
+local LibStub, LibSerialize, LibDeflate = LibStub, LibSerialize, LibDeflate;
+local UnitInParty, UnitInRaid = UnitInParty, UnitInRaid;
+
 local Comms = {};
 
 function Comms.SendData(data, where, channel, player)

@@ -2,6 +2,11 @@ local oct = OverclockTools;
 local data = oct.Data;
 local raids = data.Raids;
 local opt = oct.Options;
+
+local pairs = pairs;
+local strfind = strfind;
+local GetInstanceInfo, GetLootRollItemLink, RollOnLoot = GetInstanceInfo, GetLootRollItemLink, RollOnLoot;
+
 data.AutoLoot = {};
 data.AutoLoot.MiscItems = {
     -- BWL

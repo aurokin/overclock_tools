@@ -5,6 +5,11 @@ local util = oct.Utility;
 local wa = oct.WeakAuras;
 local AutoMarker = {};
 
+local ipairs, pairs = ipairs, pairs;
+local CombatLogGetCurrentEventInfo, GetInstanceInfo, GetRaidTargetIndex, SetRaidTarget = CombatLogGetCurrentEventInfo, GetInstanceInfo, GetRaidTargetIndex, SetRaidTarget;
+local UnitGUID, UnitIsDead = UnitGUID, UnitIsDead;
+local NameplateGetNamePlates = C_NamePlate.GetNamePlates;
+
 function AutoMarker.getMarkerSetForId(id, priority)
     if (state.AutoMarker.dungeonMode) then
         if (priority) then
@@ -137,7 +142,7 @@ function AutoMarker.markNameplates(withReset)
             AutoMarker.resetMarkersInUse();
         end
 
-        for k, v in pairs(C_NamePlate.GetNamePlates()) do
+        for k, v in pairs(NameplateGetNamePlates()) do
             local unit = v["namePlateUnitToken"];
             AutoMarker.markMob(unit);
         end
