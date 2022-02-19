@@ -3,6 +3,12 @@ local utility = oct.Utility;
 local wa = oct.WeakAuras;
 local debugPrint = utility.DebugPrint;
 
+local strlower, strsplit = strlower, strsplit;
+local LibStub = LibStub;
+local CreateFrame = CreateFrame;
+local RegisterAddonMessagePrefix = C_ChatInfo.RegisterAddonMessagePrefix;
+local InterfaceOptionsFrame_OpenToCategory = InterfaceOptionsFrame_OpenToCategory;
+
 function oct:OnInitialize()
     -- Called when the addon is loaded
     -- Register Frames
@@ -14,8 +20,8 @@ end
 function oct:OnEnable()
     -- Called when the addon is enabled
     -- Register Events
-    C_ChatInfo.RegisterAddonMessagePrefix("OverclockTools");
-    C_ChatInfo.RegisterAddonMessagePrefix("OVERCLOCK_WA");
+    RegisterAddonMessagePrefix("OverclockTools");
+    RegisterAddonMessagePrefix("OVERCLOCK_WA");
 
     self:RegisterEvent("BAG_UPDATE");
     self:RegisterEvent("BANKFRAME_OPENED");
@@ -136,12 +142,12 @@ end
 
 function oct:ChatCommand(input)
   local inputSplit = { strsplit(" ", input, 2) };
-  local firstParam = string.lower(inputSplit[1]);
+  local firstParam = strlower(inputSplit[1]);
   if (firstParam == "cam") then
     oct.AutoMarker.resetMarkersInUse();
   elseif (firstParam == "am") then
     oct.AutoMarker.markNameplates(false);
-  elseif (string.lower(input) == "am reset") then
+  elseif (strlower(input) == "am reset") then
     oct.AutoMarker.markNameplates(true);
   elseif (firstParam == "debugmode") then
     oct.SetDebugMode(nil, (not oct.GetDebugMode(nil)));
@@ -185,7 +191,7 @@ function oct:ChatComm(prefix, input, distribution, sender)
           elseif (data["id"] == "SPEC_SYNC_ROLE") then
             oct.SpecSync.receiveRole(data)
           elseif (data["module"] == "LC") then
-            OverclockTools.LootCouncil.Logic.Dispatch(data, sender);
+            oct.LootCouncil.Logic.Dispatch(data, sender);
           end
       end
     elseif (prefix == "OVERCLOCK_WA") then

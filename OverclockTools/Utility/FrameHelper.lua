@@ -1,5 +1,9 @@
 local oct = OverclockTools;
 local aGUI = OverclockTools.AceGUI;
+
+local format, tinsert, tremove = format, tinsert, tremove;
+local CreateFrame = CreateFrame;
+
 local FrameBuilder = {};
 local FramePool = {
     Default = {},
@@ -57,7 +61,7 @@ function FrameBuilder.CreateFrame(type, template)
     if (fp[1] == nil) then
         -- Create Frame
         TotalFrames = TotalFrames + 1;
-        local fName = string.format("OCTFrame%d", TotalFrames);
+        local fName = format("OCTFrame%d", TotalFrames);
         local f = CreateFrame(type, fName, UIParent, template);
         f.userdata = {};
         f.scripts = {};
@@ -66,7 +70,7 @@ function FrameBuilder.CreateFrame(type, template)
         return f;
     else
         local f = fp[1];
-        table.remove(fp, 1);
+        tremove(fp, 1);
         return f;
     end
 end
@@ -116,7 +120,7 @@ function FrameBuilder.ReleaseFrame(f)
         fp = FramePool.UIPanelButtonTemplate;
     end
 
-    table.insert(fp, f);
+    tinsert(fp, f);
 end
 
 function FrameBuilder.ScrollContainer(container)
