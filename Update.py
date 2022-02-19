@@ -12,7 +12,7 @@ def updateFolder(src, dest):
 
 try:
     with open('Config.yml', 'r') as ymlfile:
-        config = yaml.load(ymlfile)
+        config = yaml.load(ymlfile, Loader=yaml.FullLoader)
 except OSError:
     print("Config.yml is not found, please set addonsFolder as a property")
     sys.exit()
