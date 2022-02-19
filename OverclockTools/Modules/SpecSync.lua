@@ -16,6 +16,10 @@ local util = oct.Utility;
 local wa = oct.WeakAuras;
 local SpecSync = {};
 
+local pairs, type = pairs, type;
+local IsSpellKnown = IsSpellKnown;
+local UnitClass, UnitName = UnitClass, UnitName;
+
 local DPS = "DPS";
 local TANK = "TANK";
 local HEALER = "HEALER";
@@ -112,6 +116,7 @@ function SpecSync.sendRole(forced)
         local _, class = UnitClass("player");
         local data = {
             ["id"] = "SPEC_SYNC_ROLE",
+            -- Should cache this
             ["name"] = UnitName("player"),
             ["class"] = class,
             ["role"] = role,
