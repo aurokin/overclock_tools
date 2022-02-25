@@ -2,21 +2,11 @@ local oct = OverclockTools;
 local Utility = oct.Utility;
 local CharacterExport = {};
 
--- https://wowpedia.fandom.com/wiki/World_of_Warcraft_API
-
--- Items
--- https://wowpedia.fandom.com/wiki/API_GetContainerItemID
--- https://wowpedia.fandom.com/wiki/API_GetItemInfo
--- https://wowpedia.fandom.com/wiki/API_GetInventoryItemID
--- https://wowpedia.fandom.com/wiki/InventorySlotId
-
--- Bank
--- https://wowpedia.fandom.com/wiki/BAG_UPDATE
--- https://wowpedia.fandom.com/wiki/BANKFRAME_OPENED
--- https://wowpedia.fandom.com/wiki/BANKFRAME_CLOSED
-
--- Reputation
--- https://wowpedia.fandom.com/wiki/API_GetFactionInfo
+local getglobal = getglobal;
+local ipairs, tinsert = ipairs, tinsert;
+local GetContainerItemID, GetNumFactions, GetFactionInfo, GetInventoryItemID, GetItemInfo, GetRealmName, GetSkillLineInfo = GetContainerItemID, GetNumFactions, GetFactionInfo, GetInventoryItemID, GetItemInfo, GetRealmName, GetSkillLineInfo;
+local UnitClass, UnitLevel, UnitName, UnitRace, UnitSex = UnitClass, UnitLevel, UnitName, UnitRace, UnitSex;
+local IsQuestFlaggedCompleted = C_QuestLog.IsQuestFlaggedCompleted;
 
 function CharacterExport.exportCharacter()
     local data = {};
@@ -51,7 +41,7 @@ function CharacterExport.buildAttunments()
     end
 
     local bumpStep = function(t, id)
-        if (C_QuestLog.IsQuestFlaggedCompleted(id)) then
+        if (IsQuestFlaggedCompleted(id)) then
             t["currentStep"] = t["currentStep"] + 1;
         end
 
@@ -60,11 +50,11 @@ function CharacterExport.buildAttunments()
 
     local karazhan = createAttune("Karazhan", 1);
     bumpStep(karazhan, 9837);
-    table.insert(attunements, karazhan);
+    tinsert(attunements, karazhan);
 
     local ssc = createAttune("Serpentshrine Cavern", 1);
     bumpStep(ssc, 10901);
-    table.insert(attunements, ssc);
+    tinsert(attunements, ssc);
 
     local tk = createAttune("Tempest Keep", 5)
     bumpStep(tk, 10883)
@@ -72,11 +62,11 @@ function CharacterExport.buildAttunments()
     bumpStep(tk, 10885)
     bumpStep(tk, 10886)
     bumpStep(tk, 10888)
-    table.insert(attunements, tk);
+    tinsert(attunements, tk);
 
     local hyjal = createAttune("Mount Hyjal", 1);
     bumpStep(hyjal, 10445);
-    table.insert(attunements, hyjal);
+    tinsert(attunements, hyjal);
 
     local bt = createAttune("Black Temple", 5);
     bumpStep(bt, 10705); -- Arcatraz
@@ -84,7 +74,7 @@ function CharacterExport.buildAttunments()
     bumpStep(bt, 10946); -- Alar
     bumpStep(bt, 10947); -- Rage Winterchill
     bumpStep(bt, 10985); -- Medallion / Attuned
-    table.insert(attunements, bt);
+    tinsert(attunements, bt);
 
     return attunements;
 end
@@ -120,7 +110,7 @@ function CharacterExport.buildReputation()
             rep["currentRep"] = currentRep;
             rep["maxRep"] = maxRep;
 
-            table.insert(reputation, rep);
+            tinsert(reputation, rep);
         end
     end
 
@@ -153,7 +143,7 @@ function CharacterExport.buildProfessions()
                 profession["recipes"] = TradeSkillRecipes[unitName][profession["name"]];
             end
 
-            table.insert(professions, profession);
+            tinsert(professions, profession);
         end
     end
 
@@ -181,7 +171,7 @@ function CharacterExport.buildSecondarySkills()
                 secondarySkill["maxLevel"] = 375;
             end
 
-            table.insert(secondarySkills, secondarySkill);
+            tinsert(secondarySkills, secondarySkill);
         end
     end
 
@@ -203,7 +193,7 @@ function CharacterExport.buildWeaponSkills()
                 ["maxLevel"] = info[7]
             }
 
-            table.insert(weaponSkills, weaponSkill);
+            tinsert(weaponSkills, weaponSkill);
         end
     end
 
@@ -234,7 +224,7 @@ function CharacterExport.buildBags(items)
                 end
 
                 if (not itemFound) then
-                    table.insert(items, item);
+                    tinsert(items, item);
                 end
             end
         end
@@ -257,7 +247,7 @@ function CharacterExport.buildBank(items)
 
             if (not itemFound) then
                 item.copies = 1;
-                table.insert(items, item);
+                tinsert(items, item);
             end
         end
     end
@@ -278,7 +268,7 @@ function CharacterExport.buildGear(items)
                 end
 
                 if (not itemFound) then
-                    table.insert(items, item);
+                    tinsert(items, item);
                 end
             end
     end

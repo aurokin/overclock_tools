@@ -1,6 +1,9 @@
 local oct = OverclockTools;
 local aGUI = OverclockTools.AceGUI;
 
+local InterfaceOptionsFrameCancel = InterfaceOptionsFrameCancel;
+local UnitName = UnitName;
+
 oct.OpenCharacterExport = false;
 
 function oct.CharacterExport.ShowCharacterExport()

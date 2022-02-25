@@ -2,6 +2,11 @@ local oct = OverclockTools;
 local Utility = oct.Utility;
 local TradeSkill = {};
 
+local strsplit = strsplit;
+local tinsert, tonumber = tinsert, tonumber;
+local GetTradeSkillInfo, GetTradeSkillItemLink, GetTradeSkillLine = GetTradeSkillInfo, GetTradeSkillItemLink, GetTradeSkillLine;
+local UnitName = UnitName;
+
 function TradeSkill.ScanCrafts()
     local currentCraftSkill = GetCraftDisplaySkillLine();
     local activeCraftSkill = currentCraftSkill ~= nil;
@@ -25,7 +30,7 @@ function TradeSkill.ScanCrafts()
                                     ["id"] = id,
                                     ["name"] = name,
                                 }
-                                table.insert(recipes, recipe);
+                                tinsert(recipes, recipe);
                             end
                         end
                     end
@@ -63,7 +68,7 @@ function TradeSkill.ScanSkills()
                                 ["id"] = id,
                                 ["name"] = name,
                             }
-                            table.insert(recipes, recipe);
+                            tinsert(recipes, recipe);
                         end
                     end
                 end

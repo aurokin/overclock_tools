@@ -2,6 +2,10 @@ local oct = OverclockTools;
 local Utility = oct.Utility;
 local Bank = {};
 
+local tinsert = tinsert;
+local GetContainerItemID, GetTime = GetContainerItemID, GetTime;
+local UnitName = UnitName;
+
 function Bank.ScanBank()
     local now = GetTime();
     if oct.State.LastBankScan == nil or oct.State.LastBankScan + 0.2 < now then
@@ -12,7 +16,7 @@ function Bank.ScanBank()
                 local item = oct.CharacterExport.parseItemIfGear(itemId)
     
                 if (item ~= nil) then
-                    table.insert(items, item);
+                    tinsert(items, item);
                 end
             end
         end

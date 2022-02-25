@@ -77,7 +77,7 @@ function AutoMarker.loadMarkers()
     if (oct.GetAutoMarkerZone(zoneId)) then
         state.AutoMarker.zone = oct.AutoMarker.MarkersByZone.markers[zoneId];
         state.AutoMarker.zoneNoPrio = oct.AutoMarker.MarkersByZone.markersNoPrio[zoneId];
-    elseif (isDungeon and oct.Options.GetAutoMarkerDungeons) then
+    elseif (isDungeon and oct.Options.GetAutoMarkerDungeons()) then
         state.AutoMarker.zone = {};
         state.AutoMarker.zoneNoPrio = {};
         state.AutoMarker.dungeonMode = true;
