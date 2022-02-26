@@ -37,6 +37,7 @@ Modules/Data/AutoMarkerData.lua
 Modules/AutoLoot.lua
 Modules/Comms.lua
 Modules/SpecSync.lua
+Modules/LocationHelper.lua
 
 WeakAuras/Logic/VersionDisplay.lua
 WeakAuras/Logic/Alerts.lua

@@ -161,6 +161,8 @@ function oct:ChatCommand(input)
     oct.Modules.AutoAssist.Assist();
   elseif (firstParam == "raidreset") then
     wa.ResetRaid();
+  elseif (firstParam == "locate") then
+    oct.Modules.LocationHelper.askForLocation();
   else
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
     InterfaceOptionsFrame_OpenToCategory(oct.optionsFrame);
@@ -190,6 +192,8 @@ function oct:ChatComm(prefix, input, distribution, sender)
               oct.SpecSync.sendRole(true);
           elseif (data["id"] == "SPEC_SYNC_ROLE") then
             oct.SpecSync.receiveRole(data)
+          elseif (data["id"] == "LOCATION_HELPER") then
+            oct.Modules.LocationHelper.emitLocation();
           elseif (data["module"] == "LC") then
             oct.LootCouncil.Logic.Dispatch(data, sender);
           end
