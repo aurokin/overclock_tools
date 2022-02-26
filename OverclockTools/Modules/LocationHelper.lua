@@ -9,13 +9,15 @@ local locationHelperData = {
     ["id"] = "LOCATION_HELPER"
 };
 function LocationHelper.askForLocation()
-    comms.SendData(locationHelperData, "PARTY");
+    if (util.IsGroupPromoted("player")) then
+        comms.SendData(locationHelperData, "PARTY");
+    end
 end
 
 function LocationHelper.emitLocation()
     local now = GetTime();
     if (state.LocationHelper.lastEmit == nil or state.LocationHelper.lastEmit + 3 < now) then
-        SendChatMessage("!" ,"PARTY");
+        SendChatMessage("{Star}{Star}{Star}" ,"PARTY");
         state.LocationHelper.lastEmit = now;
     end
 end
