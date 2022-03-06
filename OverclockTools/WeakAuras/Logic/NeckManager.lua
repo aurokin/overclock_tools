@@ -57,6 +57,7 @@ function neckManager.resetState(env, wagoVersion)
         env.logic = neckManager;
     end
 
+    env.activeNeckBuff = nil;
     env.currentGroup = nil;
     env.currentKeys = {};
     env.playerNeckState = {};
@@ -65,7 +66,7 @@ function neckManager.resetState(env, wagoVersion)
 end
 
 function neckManager.trigger(env, s, e, ...)
-    -- OC_NECK_INFO, PLAYER_ENTERING_WORLD, OC_UPDATE_NECK_INFO, GROUP_ROSTER_UPDATE, PLAYER_EQUIPMENT_CHANGED, CLEU:SPELL_CAST_SUCCESS:SPELL_AURA_REMOVED:UNIT_DIED, OC_NECK_STATE_UPDATE, OC_NECK_READY, OC_NECK_READY_ALERT, PLAYER_REGEN_ENABLED
+    -- OC_NECK_INFO, PLAYER_ENTERING_WORLD, OC_UPDATE_NECK_INFO, GROUP_ROSTER_UPDATE, PLAYER_EQUIPMENT_CHANGED, UNIT_SPELLCAST_SUCCEEDED:player, UNIT_AURA:player, PLAYER_DEAD, OC_NECK_STATE_UPDATE, OC_NECK_READY, OC_NECK_READY_ALERT, PLAYER_REGEN_ENABLED
     if (e == "OC_NECK_INFO") then
         -- Receieved Update
         local data = select(1, ...);
@@ -114,31 +115,20 @@ function neckManager.trigger(env, s, e, ...)
         if (slot == 2) then -- Neck
             WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false });
         end
-    elseif (e == "COMBAT_LOG_EVENT_UNFILTERED") then
-        local subEvent = select(2, ...);
-        if (subEvent ~= nil) then
-            local guid = UnitGUID("player");
-            if (subEvent == "SPELL_CAST_SUCCESS") then
-                local sourceGUID = select(4, ...);
-                local spellId = select(12, ...);
-                if (guid == sourceGUID and buffIds[spellId] ~= nil) then
-                    -- Need to verify spell_cast_success is the same as the buff id
-                    util.DebugPrint(format("Neck Casted By You - %d", spellId));
-                    TimerAfter(0.5, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
-                end
-            elseif (subEvent == "SPELL_AURA_REMOVED") then
-                local destGUID = select(8, ...);
-                local spellId = select(12, ...);
-                if (guid == destGUID and buffIds[spellId] ~= nil) then
-                    -- Should really only be doing this if this was an activeBuff of yours
-                    WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
-                end
-            elseif (subEvent == "UNIT_DIED") then
-                local destGUID = select(8, ...);
-                if (guid == destGUID) then
-                    WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
-                end
+    elseif (e == "UNIT_AURA") then
+        if (env.activeNeckBuff) then
+            local hasBuff = util.GetUnitBuff("player", env.activeNeckBuff) ~= nil;
+            if (not hasBuff) then
+                WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false });
             end
+        end
+    elseif (e == "PLAYER_DEAD") then
+        WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false })
+    elseif (e == "UNIT_SPELLCAST_SUCCEEDED") then
+        local spellId = select(3, ...);
+        if (buffIds[spellId] ~= nil) then
+            util.DebugPrint(format("Neck Casted By You - %d", spellId));
+            TimerAfter(0.5, function() WeakAuras.ScanEvents("OC_UPDATE_NECK_INFO", { ["forced"] = false }) end)
         end
     elseif (e == "PLAYER_REGEN_ENABLED") then
         neckManager.manageDeadNeckAlert(env);
@@ -277,8 +267,12 @@ end
 
 function neckManager.getStateForNecks(env)
     local t = {};
+    local activeNeckBuff = nil;
     for key, info in pairs(neckInfo) do
         t[key] = neckManager.getStateForNeck(env, key);
+        if (t[key].isActive) then
+            activeNeckBuff = info.buffId;
+        end
     end
     
     local hasUpdated = false;
@@ -299,6 +293,7 @@ function neckManager.getStateForNecks(env)
 
     if (hasUpdated) then
         env.playerNeckState = t;
+        env.activeNeckBuff = activeNeckBuff;
     end
 
     return hasUpdated;
