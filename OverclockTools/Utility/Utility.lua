@@ -47,6 +47,14 @@ function Utility.ShortenStr(str, by)
   end
 end
 
+function Utility.ShortenName(str)
+  if (str) then
+    return str:gsub('(%S+) ',function(t) return t:sub(1,1)..'.' end);
+  end
+
+  return "?";
+end
+
 function Utility.GetDate()
   return date("%m/%d/%y");
 end
@@ -225,6 +233,47 @@ function Utility.GetUnitDebuff(unit, spell, filter)
   -- WA_GetUnitDebuff
   filter = filter and filter.."|HARMFUL" or "HARMFUL"
   return Utility.GetUnitAura(unit, spell, filter)
+end
+
+function Utility.Utf8Sub(input, size)
+  -- WA_Utf8Sub
+  local output = ""
+  if type(input) ~= "string" then
+    return output
+  end
+  local i = 1
+  while (size > 0) do
+    local byte = input:byte(i)
+    if not byte then
+      return output
+    end
+    if byte < 128 then
+      -- ASCII byte
+      output = output .. input:sub(i, i)
+      size = size - 1
+    elseif byte < 192 then
+      -- Continuation bytes
+      output = output .. input:sub(i, i)
+    elseif byte < 244 then
+      -- Start bytes
+      output = output .. input:sub(i, i)
+      size = size - 1
+    end
+    i = i + 1
+  end
+
+  -- Add any bytes that are part of the sequence
+  while (true) do
+    local byte = input:byte(i)
+    if byte and byte >= 128 and byte < 192 then
+      output = output .. input:sub(i, i)
+    else
+      break
+    end
+    i = i + 1
+  end
+
+  return output
 end
 
 function Utility.IsGroupAssist(unit)

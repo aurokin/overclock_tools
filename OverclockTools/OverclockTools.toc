@@ -1,5 +1,5 @@
 ## Interface: 20502
-## Version: 00038
+## Version: 00039
 ## Title: Overclock Tools
 ## Notes: Random Shit
 ## SavedVariables: OcToolsDB
@@ -28,6 +28,8 @@ CharacterExport/TradeSkill.lua
 CharacterExport/CharacterExport.lua
 CharacterExport/CharacterExportFrame.lua
 
+RaidExport/RaidExport.lua
+
 WeakAuras/Core.lua
 WeakAuras/Registry.lua
 
@@ -43,6 +45,7 @@ WeakAuras/Logic/VersionDisplay.lua
 WeakAuras/Logic/Alerts.lua
 WeakAuras/Logic/AoeThreatMeter.lua
 WeakAuras/Logic/NeckManager.lua
+WeakAuras/Logic/TankCDTracker.lua
 WeakAuras/Logic/SpeedrunTimer.lua
 WeakAuras/Logic/Data/SpeedrunTimerData.lua
 

@@ -46,6 +46,7 @@ function aoeThreatMeter.resetState(env, wagoVersion)
         env.logic = aoeThreatMeter;
     end
 
+    env.targetGUID = nil;
     env.lastAlert = nil;
     env.lastClean = nil;
     env.recentDead = {};
@@ -53,6 +54,7 @@ function aoeThreatMeter.resetState(env, wagoVersion)
 end
 
 function aoeThreatMeter.trigger(env, s, e, ...)
+    -- UNIT_THREAT_LIST_UPDATE, CLEU:UNIT_DIED, CLEANUP_AOE_THREAT, RAID_TARGET_UPDATE, PLAYER_REGEN_DISABLED, PLAYER_TARGET_CHANGED
     if (e == "UNIT_THREAT_LIST_UPDATE") then
         local unit = select(1, ...);
         if (unit ~= nil) then
@@ -79,6 +81,10 @@ function aoeThreatMeter.trigger(env, s, e, ...)
                     if ((env.config.showFilter == 2 and not show) or env.config.showFilter == 3) then
                         show = not aoeThreatMeter.isTank(nil, maxThreatInfo["unit"]);
                     end
+
+                    if (env.config.shortenName) then
+                        name = util.ShortenName(name);
+                    end
                     
                     if (show) then
                         s[guid] = {
@@ -98,6 +104,7 @@ function aoeThreatMeter.trigger(env, s, e, ...)
                             miniRawThreat = miniRawThreat,
                             mMiniRawThreat = maxThreatInfo["rawThreat"],
                             unit = unit,
+                            isTarget = guid == env.targetGUID,
                             lastUpdate = now;
                         };
                         
@@ -116,6 +123,25 @@ function aoeThreatMeter.trigger(env, s, e, ...)
             end
             
         end
+    elseif (e == "PLAYER_TARGET_CHANGED") then
+        local changed = false;
+
+        local lastGUID = env.targetGUID;
+        env.targetGUID = UnitGUID("target");
+
+        if (env.targetGUID and s[env.targetGUID] and s[env.targetGUID].show) then
+            s[env.targetGUID].changed = true;
+            s[env.targetGUID].isTarget = true;
+            changed = true;
+        end
+
+        if (lastGUID and s[lastGUID] and s[lastGUID].show) then
+            s[lastGUID].changed = true;
+            s[lastGUID].isTarget = false;
+            changed = true;
+        end
+
+        return changed;
     elseif (e == "COMBAT_LOG_EVENT_UNFILTERED") then
         local subEvent = select(2, ...);
         if (subEvent == "UNIT_DIED") then

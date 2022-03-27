@@ -74,6 +74,13 @@ function oct.InitOptions()
             type = "execute",
             func = oct.CharacterExport.ShowCharacterExport,
           },
+          RaidExport = {
+            order = 3,
+            name = "Raid Export",
+            desc = "Overclock Tools Raid Export",
+            type = "execute",
+            func = oct.RaidExport.ShowFrame,
+          },
           DebugMode = {
             order = 5,
             type = "toggle",
