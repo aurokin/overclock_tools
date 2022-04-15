@@ -9,6 +9,7 @@ local bannedSpells = {
     [26995] = true, -- Soothe Animal
     [10909] = true, -- Mind Vision
     [37935] = true, -- Cleaning Field
+    [40076] = true, -- Electric Spur
 }
 
 local zonesDb = {
@@ -326,9 +327,7 @@ local zonesDb = {
         },
         ["trash"] = {},
         ["starters"] = {
-            [22875] = true, -- Coilskar Sea-Caller
-            [22878] = true, -- Aqueous Lord
-            [22883] = true, -- Aqueous Spawn
+            [22884] = true, -- Leviathan 
         },
         ["version"] = 1,
     },

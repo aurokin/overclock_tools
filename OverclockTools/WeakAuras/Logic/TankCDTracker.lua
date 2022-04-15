@@ -28,9 +28,12 @@ function tankCDTracker.resetState(env, wagoVersion)
         [28508] = 15, -- "Destruction"
         [51953] = 20, -- Dark Iron Pipeweed
         [35163] = 20, -- Blessing of the Silver Crescent
+        [43712] = 20, -- Mojo Madness
         [31884] = 20, -- Avenging Wrath
         [35166] = 20, -- Lust for Battle
         [51955] = 20, -- Dire Drunkard
+        [43716] = 20, -- Call of the Berserker
+        [40396] = 20, -- Fel Infusion
         [28507] = 15, -- Haste Potion
     }
     
