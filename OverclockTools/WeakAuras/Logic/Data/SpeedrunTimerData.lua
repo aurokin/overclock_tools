@@ -325,7 +325,63 @@ local zonesDb = {
                 ["order"] = 8,
             },
         },
-        ["trash"] = {},
+        ["trash"] = {
+            ["spawns"] = {
+                ["ids"] = {
+                    [22883] = true,
+                },
+                ["name"] = "Aqueous Spawn",
+                ["amount"] = 12,
+                ["order"] = 1,
+                ["displayId"] = 5492,
+            },
+            ["nightlords"] = {
+                ["ids"] = {
+                    [22855] = true,
+                },
+                ["name"] = "Illidari Nightlord",
+                ["amount"] = 2,
+                ["order"] = 2,
+                ["displayId"] = 19991,
+            },
+            ["behemoths"] = {
+                ["ids"] = {
+                    [23196] = true,
+                },
+                ["name"] = "Bonechewer Behemoth",
+                ["amount"] = 4,
+                ["order"] = 3,
+                ["displayId"] = 21490,
+            },
+            ["torments"] = {
+                ["ids"] = {
+                    [22956] = true,
+                },
+                ["name"] = "Priestess of Torment",
+                ["amount"] = 4,
+                ["order"] = 4,
+                ["displayId"] = 21456,
+            },
+            ["acolytes"] = {
+                ["ids"] = {
+                    [22939] = true,
+                    [22955] = true,
+                },
+                ["name"] = "Temple Acolyte",
+                ["amount"] = 71,
+                ["order"] = 5,
+                ["displayId"] = 21449,
+            },
+            ["sentinels"] = {
+                ["ids"] = {
+                    [23394] = true,
+                },
+                ["name"] = "Promenade Sentinels",
+                ["amount"] = 4,
+                ["order"] = 6,
+                ["displayId"] = 21460,
+            }
+        },
         ["starters"] = {
             [22884] = true, -- Leviathan 
         },

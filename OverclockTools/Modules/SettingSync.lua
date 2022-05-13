@@ -3,7 +3,7 @@ local state = oct.State;
 local wa = oct.WeakAuras;
 local SettingSync = {};
 
-local UnitName = UitName;
+local UnitName = UnitName;
 
 function SettingSync.GetInfoForId(id)
     if (id == "autoMarker") then

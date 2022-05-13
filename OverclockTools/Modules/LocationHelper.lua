@@ -5,13 +5,13 @@ local util = oct.Utility;
 local comms = oct.Modules.Comms;
 local LocationHelper = {};
 
+local GetTime, SendChatMessage = GetTime, SendChatMessage;
+
 local locationHelperData = {
     ["id"] = "LOCATION_HELPER"
 };
 function LocationHelper.askForLocation()
-    if (util.IsGroupPromoted("player")) then
-        comms.SendData(locationHelperData, "PARTY");
-    end
+    comms.SendData(locationHelperData, "PARTY");
 end
 
 function LocationHelper.emitLocation()
