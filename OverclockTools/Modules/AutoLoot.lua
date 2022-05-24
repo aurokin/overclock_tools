@@ -60,7 +60,7 @@ function AutoLoot.ManipulateEvents()
     -- https://wowpedia.fandom.com/wiki/DifficultyID (10 Man Raid, 25 Man Raid, 40 Man Raid)
     -- Difficulty 148 (20 Man), Difficulty 173 (Normal Dungeon), Difficutly 174 (Heroic Dungeon)
     -- or difficulty == 148 or difficulty == 173 or difficulty 174 
-    local isProperZone = difficulty == 3 or difficulty == 4 or difficulty == 9 or difficulty == 176;
+    local isProperZone = difficulty == 3 or difficulty == 4 or difficulty == 9 or difficulty == 174 or difficulty == 176;
     local isEnabled = passOnLoot or miscLootEnabled;
 
     local loadEvents = isEnabled and isProperZone;
