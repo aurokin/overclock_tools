@@ -88,7 +88,7 @@ function AutoAssist.ShouldAssistByRank(unit, name)
             end
     
             local guild, _, rank = GetGuildInfo(unit);
-            return guild ~= nil and rank ~= nil and rank <= maxRank, unit;
+            return guild == "Overclock" and rank ~= nil and rank <= maxRank, unit;
         end
     end
     

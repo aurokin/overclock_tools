@@ -209,4 +209,12 @@ function opt.AddAdvisorLootCouncilOptions()
 
 end
 
+function opt.GetLootLogging()
+  return oct.db.profile.LootLogging;
+end
+
+function opt.SetLootLogging(info, value)
+  oct.db.profile.LootLogging = value;
+end
+
 -- Move to OverclockTools.Options

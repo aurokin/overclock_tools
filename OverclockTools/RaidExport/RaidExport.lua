@@ -15,13 +15,14 @@ function ref.BuildFrame()
         InterfaceOptionsFrameCancel:Click();
     end
 
-    local refc = aGUI:Create("Frame");
+    refc = aGUI:Create("Frame");
+    refc.userdata = {};
     refc:SetTitle("Raid Export");
-    refc:SetCallback("OnClose", function(widget) aGUI:Release(widget); end);
+    refc:SetCallback("OnClose", function(widget) aGUI:Release(widget); refc = nil; end);
     refc:SetLayout("Flow");
 
     -- finalExport
-    local exportStr = ref.GenerateExportString();
+    local exportStr = ref.GenerateExportString(false);
     local export = aGUI:Create("MultiLineEditBox");
     export:SetRelativeWidth(1.0);
     export:SetFullHeight(true);
@@ -31,17 +32,34 @@ function ref.BuildFrame()
     export:SetText(exportStr);
     export:HighlightText();
     export:SetFocus();
+
+    local exportFullBtn = aGUI:Create("Button");
+    exportFullBtn:SetRelativeWidth(1);
+    exportFullBtn:SetText("Export Full Raid");
+    exportFullBtn:SetDisabled(false);
+    -- Need to add OnHook for Click
+    exportFullBtn:SetCallback("OnClick", function() 
+        ref.RefreshExportFrame(true);
+    end)
+
+
+    refc:AddChild(exportFullBtn);
     refc:AddChild(export);
     refc.userdata.export = export;
 end
 
-function ref.GenerateExportString()
+function ref.GenerateExportString(fullRaid)
+    local totalGroups = 5;
+    if (fullRaid) then
+        totalGroups = 8;
+    end
+
     local str = "";
     for unit in util.LoopGroup() do
         local index = UnitInRaid(unit);
         if (index ~= nil) then
             local _, _, newGroup = GetRaidRosterInfo(index);
-            if (newGroup <= 5) then
+            if (newGroup <= totalGroups) then
                 local name = UnitName(unit);
                 if (str == "") then
                     str = name;
@@ -61,9 +79,13 @@ function ref.RefreshFrame()
     end
 end
 
-function ref.RefreshExportFrame()
-    if (ref ~= nil and ref.userdata.export ~= nil) then
-        ref.userdata.export:SetText(ref.GenerateExportString());
+function ref.RefreshExportFrame(fullRaid)
+    if (fullRaid == nil) then
+        fullRaid = false;
+    end
+
+    if (refc ~= nil and refc.userdata.export ~= nil) then
+        refc.userdata.export:SetText(ref.GenerateExportString(fullRaid));
     else
         ref.RefreshFrame()
     end

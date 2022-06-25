@@ -8,7 +8,19 @@ local strfind = strfind;
 local GetInstanceInfo, GetLootRollItemLink, RollOnLoot = GetInstanceInfo, GetLootRollItemLink, RollOnLoot;
 
 data.AutoLoot = {};
+data.AutoLoot.DifficultyIds = {
+    [1] = true,
+    [3] = true,
+    [4] = true,
+    [9] = true,
+    [148] = true,
+    [173] = true,
+    [174] = true,
+    [176] = true,
+}
 data.AutoLoot.MiscItems = {
+    -- Strat
+    ["Frayed Abomination Stitching"] = true,
     -- BWL
     ["Hourglass Sand"] = true,
     ["Elementium Ore"] = true,
@@ -60,7 +72,7 @@ function AutoLoot.ManipulateEvents()
     -- https://wowpedia.fandom.com/wiki/DifficultyID (10 Man Raid, 25 Man Raid, 40 Man Raid)
     -- Difficulty 148 (20 Man), Difficulty 173 (Normal Dungeon), Difficutly 174 (Heroic Dungeon)
     -- or difficulty == 148 or difficulty == 173 or difficulty 174 
-    local isProperZone = difficulty == 3 or difficulty == 4 or difficulty == 9 or difficulty == 174 or difficulty == 176;
+    local isProperZone = data.AutoLoot.DifficultyIds[difficulty] == true;
     local isEnabled = passOnLoot or miscLootEnabled;
 
     local loadEvents = isEnabled and isProperZone;

@@ -26,6 +26,7 @@ function oct:OnEnable()
     self:RegisterEvent("BAG_UPDATE");
     self:RegisterEvent("BANKFRAME_OPENED");
     self:RegisterEvent("BANKFRAME_CLOSED");
+    self:RegisterEvent("CHAT_MSG_LOOT");
     -- self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
     self:RegisterEvent("CRAFT_SHOW");
     self:RegisterEvent("GROUP_JOINED");
@@ -71,6 +72,11 @@ end
 
 function oct:BANKFRAME_CLOSED()
   oct.State.BankOpen = false;
+end
+
+function oct:CHAT_MSG_LOOT(e, str)
+  -- CHAT MSG LOOT
+  oct.LootCollector.parseLoot(str);
 end
 
 function oct:COMBAT_LOG_EVENT_UNFILTERED(e)

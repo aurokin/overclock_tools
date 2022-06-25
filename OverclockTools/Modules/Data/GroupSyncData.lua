@@ -358,20 +358,166 @@ local talentData = {
         },
     },
     [PALADIN] = {
+        ["Improved Lay on Hands"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 1,
+                ["talentIndex"] = 7,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Improved Blessing of Wisdom"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 1,
+                ["talentIndex"] = 10,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
         ["Holy Shock"] = {
             ["spellId"] = 33072,
-            ["talents"] = {},
+            ["talents"] = {
+                ["tabIndex"] = 1,
+                ["talentIndex"] = 17,
+            },
             ["role"] = HEALER,
             ["spec"] = HOLY,
             ["track"] = false,
         },
+        ["Divine Illumination"] = {
+            ["spellId"] = 31842,
+            ["talents"] = {
+                ["tabIndex"] = 1,
+                ["talentIndex"] = 20,
+            },
+            ["role"] = HEALER,
+            ["spec"] = HOLY,
+            ["track"] = true,
+        },
+        ["Improved Hammer of Justice"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 2,
+                ["talentIndex"] = 11,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Blessing of Sanctuary"] = {
+            ["spellId"] = 27168,
+            ["talents"] = {
+                ["tabIndex"] = 2,
+                ["talentIndex"] = 14,
+            },
+            ["role"] = TANK,
+            ["spec"] = PROTECTION,
+            ["track"] = true,
+        },
+        ["Sacred Duty"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 2,
+                ["talentIndex"] = 16,
+            },
+            ["role"] = TANK,
+            ["spec"] = PROTECTION,
+            ["track"] = true,
+        },
         ["Holy Shield"] = {
             ["spellId"] = 27179,
-            ["talents"] = {},
+            ["talents"] = {
+                ["tabIndex"] = 2,
+                ["talentIndex"] = 19,
+            },
             ["role"] = TANK,
             ["spec"] = PROTECTION,
             ["track"] = false,
-        }
+        },
+        ["Holy Shield"] = {
+            ["spellId"] = 32700,
+            ["talents"] = {
+                ["tabIndex"] = 2,
+                ["talentIndex"] = 22,
+            },
+            ["role"] = TANK,
+            ["spec"] = PROTECTION,
+            ["track"] = false,
+        },
+        ["Improved Blessing of Might"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 1,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Improved Seal of the Crusader"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 4,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Improved Retribution Aura"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 11,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Sanctity Aura"] = {
+            ["spellId"] = 20218,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 14,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Improved Sanctity Aura"] = {
+            ["spellId"] = nil,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 15,
+            },
+            ["role"] = nil,
+            ["spec"] = nil,
+            ["track"] = true,
+        },
+        ["Repentance"] = {
+            ["spellId"] = 20066,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 19,
+            },
+            ["role"] = DPS,
+            ["spec"] = RETRIBUTION,
+            ["track"] = true,
+        },
+        ["Crusader Strike"] = {
+            ["spellId"] = 35395,
+            ["talents"] = {
+                ["tabIndex"] = 3,
+                ["talentIndex"] = 22,
+            },
+            ["role"] = DPS,
+            ["spec"] = RETRIBUTION,
+            ["track"] = false,
+        },
     },
     [PRIEST] = {
         ["Divine Spirit"] = {

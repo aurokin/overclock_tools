@@ -22,6 +22,7 @@ function oct.InitOptions()
         Default = false,
         Misc = "Nothing",
       },
+      LootCollector = {},
       LootCouncil = {
         Logic = {
           AutoAddLoot = false,
@@ -40,6 +41,7 @@ function oct.InitOptions()
           Scale = 1,
         },
       },
+      LootLogging = false,
       BankItems = {},
       TradeSkillRecipes = {},
       WeakAurasSaved = {},
@@ -179,8 +181,30 @@ function oct.InitOptions()
           },
         },
       },
-      lc = {
+      lootCollector = {
         order = 4,
+        name = "Loot Collector",
+        type = "group",
+        args = {
+          LootFrame = {
+            order = 1,
+            name = "Show Loot Log",
+            desc = "Shows Loot Overclock Tools Has Recorded",
+            type = "execute",
+            func = oct.LootCollectorFrame.createFrame,
+          },
+          LootLogging = {
+            order = 2,
+            type = "toggle",
+            name = "Loot Logging",
+            desc = "Enables Logging Loot",
+            get = oct.Options.GetLootLogging,
+            set = oct.Options.SetLootLogging,
+          },
+        }
+      },
+      lootCouncil = {
+        order = 5,
         name = "Loot Council",
         type = "group",
         args = {
@@ -211,6 +235,7 @@ function oct.InitOptions()
             set = oct.Options.SetLootCouncilPromptFrameScale,
           },
         }
+
       }
     },
   };
