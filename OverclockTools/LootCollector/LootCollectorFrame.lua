@@ -1,5 +1,6 @@
 local oct = OverclockTools;
 local aGUI = OverclockTools.AceGUI;
+local Utility = oct.Utility;
 local LootCollectorFrame = {};
 local currentDate = nil;
 local currentZone = nil;
@@ -27,21 +28,24 @@ function LootCollectorFrame.buildFilter(f)
     LootCollectorFrame.createExportFrame();
   end)
 
-  dateFilter:SetCallback("OnValueChanged", function(date)
-     currentDate = date.value;
-     local zones = oct.LootCollector.getZones(currentDate);
-     zoneFilter:SetList(zones)
-     zoneFilter:SetDisabled(false);
-     zoneFilter:SetValue(nil);
-     exportButton:SetDisabled(true);
+  local processDate = function(date)
+    currentDate = date.value;
+    local zones = oct.LootCollector.getZones(currentDate);
+    zoneFilter:SetList(zones)
+    zoneFilter:SetDisabled(false);
+    zoneFilter:SetValue(nil);
+    exportButton:SetDisabled(true);
     oct.LootCollectorFrame.wipeLoot(items);
-  end);
+ end
 
-  zoneFilter:SetCallback("OnValueChanged", function(zone)
+ local processZone = function(zone)
     currentZone = zone.value;
     oct.LootCollectorFrame.displayLoot(currentDate, currentZone, items);
     exportButton:SetDisabled(false);
-  end);
+ end
+
+  dateFilter:SetCallback("OnValueChanged", processDate);
+  zoneFilter:SetCallback("OnValueChanged", processZone);
 
   g:AddChild(dateFilter);
   g:AddChild(zoneFilter);
@@ -49,6 +53,20 @@ function LootCollectorFrame.buildFilter(f)
 
   f:AddChild(g);
   f:AddChild(items);
+
+  -- local date = Utility.GetDate();
+  -- if (dates[date]) then
+  --   dateFilter:SetValue(date);
+  --   processDate(date);
+
+  --   local zones = oct.LootCollector.getZones(date);
+  --   local key = oct.LootCollector.buildKey();
+
+  --   if (zones[key]) then
+  --     zoneFilter:SetValue(key);
+  --     processZone(key);
+  --   end
+  -- end
 end
 
 function LootCollectorFrame.createFrame()

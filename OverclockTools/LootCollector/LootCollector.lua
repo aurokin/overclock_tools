@@ -4,6 +4,7 @@ local LootCollector = {};
 
 local bannedItems = {
   ["Void Crystal"] = true,
+  ["Nexus Crystal"] = true,
   ["Badge of Justice"] = true,
   ["Nether Vortex"] = true,
   ["Infinity Blade"] = true,
@@ -13,7 +14,26 @@ local bannedItems = {
   ["Staff of Disintegration"] = true,
   ["Cosmic Infuser"] = true,
   ["Warp Slicer"] = true,
+  ["Nether Spike"] = true,
+  ["Crimson Spinel"] = true,
+  ["Lionseye"] = true,
+  ["Empyrean Sapphire"] = true,
+  ["Pyrestone"] = true,
+  ["Seaspray Emerald"] = true,
+  ["Shadowsong Amethyst"] = true,
 }
+
+function LootCollector.buildKey()
+  local zone = GetRealZoneText();
+  local player = UnitName("player");
+  return format("%s - %s", zone, player);
+end
+
+function LootCollector.getItemName(itemLink)
+  local lItemName = select(2, strsplit("[", itemLink));
+  local itemName = select(1, strsplit("]", lItemName));
+  return itemName;
+end
 
 function LootCollector.getItemId(itemLink)
   return select(2, strsplit(":", itemLink, 3))
@@ -34,19 +54,17 @@ function LootCollector.parseLoot(str)
     local gotLoot = string.find(str, "receive loot:") or string.find(str, "received loot:") or string.find(str, "receives loot:")
     if (gotLoot and quality >= 4 and bannedItems[itemName] == nil) then
       local date = Utility.GetDate();
-      local zone = GetRealZoneText();
-      local player = UnitName("player");
-      local id = str.format("%s - %s", zone, player);
+      local key = LootCollector.buildKey();      
 
       if (lootDb[date] == nil) then
           lootDb[date] = {};
       end
 
-      if (lootDb[date][id] == nil) then
-          lootDb[date][id] = {};
+      if (lootDb[date][key] == nil) then
+          lootDb[date][key] = {};
       end
 
-      table.insert(lootDb[date][id], itemLink);
+      table.insert(lootDb[date][key], itemLink);
     end
   end
 end
@@ -94,7 +112,7 @@ function LootCollector.getLootExport(date, zone)
     for k,v in ipairs(lootDb[date][zone]) do
       local itemString = LootCollector.getItemString(v);
       local itemId = LootCollector.getItemId(v);
-      local itemName = GetItemInfo(itemString);
+      local itemName = LootCollector.getItemName(v);
       str = string.format("%s%s\n", str, itemName);
     end
   end

@@ -62,26 +62,33 @@ function oct.InitOptions()
         name = "Core Features",
         type = "group",
         args = {
-          Changelog = {
-            order = 1,
-            name = "Changelog",
-            desc = "Overclock Tools Changelog",
-            type = "execute",
-            func = oct.Changelog,
-          },
           Export = {
-            order = 2,
+            order = 1,
             name = "Character Export",
             desc = "Overclock Tools Character Export",
             type = "execute",
             func = oct.CharacterExport.ShowCharacterExport,
           },
           RaidExport = {
-            order = 3,
+            order = 2,
             name = "Raid Export",
             desc = "Overclock Tools Raid Export",
             type = "execute",
             func = oct.RaidExport.ShowFrame,
+          },
+          Changelog = {
+            order = 3,
+            name = "Changelog",
+            desc = "Overclock Tools Changelog",
+            type = "execute",
+            func = oct.Changelog,
+          },
+          DiscordLink = {
+            order = 4,
+            name = "Join OC GDKP",
+            desc = "Overclock GDKP Discord",
+            type = "execute",
+            func = oct.GDKP.Discord.ShowDiscordLinkFrame,
           },
           DebugMode = {
             order = 5,

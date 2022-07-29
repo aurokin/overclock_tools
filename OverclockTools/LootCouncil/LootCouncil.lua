@@ -173,17 +173,7 @@ function lcl.EndSession(data)
 end
 
 function lcl.IsAdvisor()
-    local isAdvisor = state.LootCouncil.Logic.IsAdvisor;
-    if (isAdvisor ~= nil) then
-        return isAdvisor;
-    end
-
-    local guildName, guildRankName, guildRank = GetGuildInfo("player");
-
-    isAdvisor = guildName == "Overclock" and guildRank <= 2;
-    state.LootCouncil.Logic.IsAdvisor = isAdvisor;
-
-    return isAdvisor;
+    return true;
 end
 
 function lcl.LoadLastSession()
