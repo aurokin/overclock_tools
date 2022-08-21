@@ -1,7 +1,7 @@
 ## Interface: 20504
-## Version: 00043
+## Version: 00044
 ## Title: Overclock Tools
-## Notes: Random Shit
+## Notes: Overclock's once private AddOn featuring AutoMarking, AutoLooting, LootCouncil, and WeakAura Enhancements
 ## SavedVariables: OcToolsDB
 ## OptionalDeps: Ace3
 ## X-Embeds: Ace3

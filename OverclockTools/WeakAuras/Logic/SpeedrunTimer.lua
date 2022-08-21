@@ -29,6 +29,7 @@ speedrunTimer.resetState = function(env, octReset, wagoVersion)
         env.loaded = wa.RegisterWA(logicId, logicName, logicVersion, wagoVersion);
         env.logic = speedrunTimer;
         speedrunTimer.enhanceZones(env, speedrunTimer.zonesDb);
+        speedrunTimer.setupLogo(env);
     end
 
     env.timerKey = nil;
@@ -51,7 +52,7 @@ function speedrunTimer.startTimer(env, s, e, ...)
 end
 
 function speedrunTimer.trigger(env, s, e, ...)
-    -- CLEU:UNIT_DIED:SPELL_AURA_APPLIED:RANGE_DAMAGE:SPELL_DAMAGE:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, OC_SPLITS_UPDATE_TIMER
+    -- CLEU:UNIT_DIED:SPELL_AURA_APPLIED:RANGE_DAMAGE:SPELL_DAMAGE:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, CHAT_MSG_MONSTER_YELL, OC_SPLITS_UPDATE_TIMER, ENCOUNTER_END
     if (e == "COMBAT_LOG_EVENT_UNFILTERED") then
         if (env.runLoaded and env.runStarted) then
             local subEvent = select(2, ...);
@@ -134,11 +135,34 @@ function speedrunTimer.trigger(env, s, e, ...)
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
         end
+    elseif (e == "CHAT_MSG_MONSTER_YELL") then
+        local text = select(1, ...);
+        if (text ~= nil and env.runLoaded and env.runStarted) then
+            util.DebugPrint(e);
+            util.DebugPrint(text);
+            if (env.zoneTbl["zoneId"] == 580 and env.currentRun["bosses"]["kalcegos"] ~= nil and text == env.zoneTbl["bosses"]["kalcegos"]["emote"]) then -- Is SWP
+                env.currentRun["bosses"]["kalcegos"]["current"] = 1;
+                env.currentRun["bosses"]["kalcegos"]["completeTime"] = GetTime();
+                speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
+                WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
+            end
+        end
     elseif (e == "CHAT_MSG_MONSTER_EMOTE") then
         local text = select(1, ...);
         if (text ~= nil and env.runLoaded and env.runStarted) then
             if (env.zoneTbl["zoneId"] == 332 and env.currentRun["special"]["console"] ~= nil and text == env.zoneTbl["special"]["console"]["emote"]) then -- Is SSC
                 env.currentRun["special"]["console"]["current"] = env.currentRun["special"]["console"]["current"] + 1;
+                WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
+            end
+        end
+    elseif (e == "ENCOUNTER_END") then
+        local eId, _, _, _, success = select(1, ...);
+        if (eId ~= nil and success ~= nil and env.runLoaded and env.runStarted) then
+            local key = env.currentRun["encounterIds"][eId];
+            if (success and key ~= nil) then
+                env.currentRun["bosses"][key]["current"] = 1;
+                env.currentRun["bosses"][key]["completeTime"] = GetTime();
+                speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
         end
@@ -296,7 +320,7 @@ function speedrunTimer.trigger(env, s, e, ...)
                         ["index"] = 1,
                         ["name"] = env.zoneTbl["zoneName"],
                         ["displayId"] = nil,
-                        ["icon"] = "Interface\\AddOns\\OverclockTools\\Assets\\logo.tga",
+                        ["icon"] = env.logo,
                         ["isTimer"] = true,
                         ["isBoss"] = false,
                         ["isTrash"] = false,
@@ -355,6 +379,20 @@ function speedrunTimer.trigger(env, s, e, ...)
             end
 
             return true;
+        end
+    end
+end
+
+speedrunTimer.setupLogo = function(env)
+    env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\outline_gdkp_logo_w_bg.tga";
+
+    if (env.config.logo ~= nil) then
+        if (env.config.logo == 1) then
+            env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\outline_gdkp_logo_w_bg.tga";
+        elseif (env.config.logo == 2) then
+            env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\logo.tga";
+        elseif (env.config.logo == 3) then
+            env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\blobcatlove.tga";
         end
     end
 end
@@ -423,6 +461,7 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
                 ["special"] = {},
                 ["bossIds"] = {},
                 ["trashIds"] = {},
+                ["encounterIds"] = {},
                 ["totalBosses"] = 0,
                 ["totalSpecials"] = 0,
             };
@@ -441,6 +480,11 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
             for key, info in pairs(zoneTbl["bosses"]) do
                 local id = info["id"];
                 t["bossIds"][id] = true;
+
+                if (info["eId"] ~= nil) then
+                    t["encounterIds"][info["eId"]] = key;
+                end
+
                 t["bosses"][key] = {
                     ["name"] = info["name"],
                     ["order"] = info["order"],
@@ -448,6 +492,7 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
                     ["total"] = 1,
                     ["completeTime"] = nil,
                 }
+
                 t["totalBosses"] = t["totalBosses"] + 1;
             end
             

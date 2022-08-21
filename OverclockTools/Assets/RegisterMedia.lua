@@ -9,3 +9,4 @@ LSM:Register("sound", "OCT Double Shine", buildSoundPath(soundFolder, "double_sh
 LSM:Register("sound", "OCT SMW Item Get", buildSoundPath(soundFolder, "smw_item_get.mp3"));
 LSM:Register("sound", "OCT SMW Jump", buildSoundPath(soundFolder, "smw_jump.mp3"));
 LSM:Register("sound", "OCT SMW Spin", buildSoundPath(soundFolder, "smw_spin.mp3"));
+LSM:Register("sound", "OCT SMW 1up", buildSoundPath(soundFolder, "smw_1up.mp3"));

@@ -428,6 +428,99 @@ local zonesDb = {
             [17895] = true -- Ghoul
         },
         ["version"] = 1,
+    },
+    [580] = {
+        ["zoneName"] = "Sunwell Plateau",
+        ["zoneIcon"] = 18139,
+        ["special"] = {},
+        ["bosses"] = {
+            ["kalcegos"] = {
+                ["id"] = 24892,
+                ["displayId"] = 23345,
+                ["name"] = "Kalcegos",
+                ["emote"] = "I'm never on the... losing... side!",
+                ["eId"] = 724,
+                ["order"] = 1,
+            },
+            ["brutallus"] = {
+                ["id"] = 24882,
+                ["displayId"] = 22711,
+                ["name"] = "Brutallus",
+                ["order"] = 2,
+            },
+            ["felmyst"] = {
+                ["id"] = 25038,
+                ["displayId"] = 22838,
+                ["name"] = "Felmyst",
+                ["order"] = 3,
+            },
+            ["eredarTwins"] = {
+                ["id"] = 25166,
+                ["displayId"] = 23334,
+                ["name"] = "Eredar Twins",
+                ["order"] = 4,
+            },
+            ["muru"] = {
+                ["id"] = 25840,
+                ["displayId"] = 23428,
+                ["name"] = "M'uru",
+                ["order"] = 5,
+            },
+            ["kilJaeden"] = {
+                ["id"] = 25315,
+                ["displayId"] = 23200,
+                ["name"] = "Kil'jaeden",
+                ["order"] = 6,
+            },
+        },
+        ["trash"] = {
+            ["protectors"] = {
+                ["ids"] = {
+                    [25507] = true,
+                },
+                ["name"] = "Sunblade Protector",
+                ["amount"] = 5,
+                ["order"] = 1,
+                ["displayId"] = 23240,
+            },
+            ["sunblades"] = {
+                ["ids"] = {
+                    [25363] = true,
+                    [25367] = true,
+                    [25368] = true,
+                    [25369] = true,
+                    [25370] = true,
+                    [25371] = true,
+                },
+                ["name"] = "Sunblade Enemies",
+                ["amount"] = 65,
+                ["order"] = 2,
+                ["displayId"] = 23154,
+            },
+            ["shadowswords"] = {
+                ["ids"] = {
+                    [25373] = true,
+                    [25483] = true,
+                    [25486] = true,
+                    [25506] = true,
+                    [25837] = true,
+                },
+                ["name"] = "Shadowsword Enemies",
+                ["amount"] = 26,
+                ["order"] = 3,
+                ["displayId"] = 23473,
+            },
+        },
+        ["starters"] = {
+            [25507] = true, -- Protector
+            [25363] = true,
+            [25367] = true,
+            [25368] = true,
+            [25369] = true,
+            [25370] = true,
+            [25371] = true,
+        },
+        ["version"] = 1,
     }
 }
 
