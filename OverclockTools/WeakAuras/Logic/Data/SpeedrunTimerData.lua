@@ -645,7 +645,7 @@ local zonesDb = {
                     [163] = true,
                 },
             },
-            ["Creepers"] = {
+            ["creepers"] = {
                 ["ids"] = {
                     [15974] = true,
                 },
@@ -657,7 +657,7 @@ local zonesDb = {
                     [163] = true,
                 },
             },
-            ["Spinners"] = {
+            ["spinners"] = {
                 ["ids"] = {
                     [15975] = true,
                 },
@@ -669,7 +669,7 @@ local zonesDb = {
                     [163] = true,
                 },
             },
-            ["Reavers"] = {
+            ["reavers"] = {
                 ["ids"] = {
                     [15978] = true,
                 },
@@ -681,7 +681,7 @@ local zonesDb = {
                     [163] = true,
                 },
             },
-            ["Faerlinatrash"] = {
+            ["faerlinatrash"] = {
                 ["ids"] = {
                     [15980] = true,
 					[15981] = true,
@@ -694,7 +694,7 @@ local zonesDb = {
                     [163] = true,
                 },
             },
-            ["TombHorrors"] = {
+            ["tombHorrors"] = {
                 ["ids"] = {
                     [15979] = true,
                 },
@@ -706,7 +706,7 @@ local zonesDb = {
                     [163] = true,
                 },
             },
-            ["PatchworkGolems"] = {
+            ["patchworkGolems"] = {
                 ["ids"] = {
                     [16017] = true,
                 },
@@ -718,7 +718,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["PatchworkRetcher"] = {
+            ["patchworkRetcher"] = {
                 ["ids"] = {
                     [16018] = true,
 					[16029] = true,
@@ -731,7 +731,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["EmbalmingSlimes"] = {
+            ["embalmingSlimes"] = {
                 ["ids"] = {
                     [16024] = true,
                 },
@@ -743,7 +743,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["LivingMonstrosltys"] = {
+            ["livingMonstrosltys"] = {
                 ["ids"] = {
                     [16021] = true,
                 },
@@ -755,7 +755,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["MadScientists"] = {
+            ["madScientists"] = {
                 ["ids"] = {
                     [16020] = true,
                 },
@@ -767,7 +767,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["SurgicalAssistants"] = {
+            ["surgicalAssistants"] = {
                 ["ids"] = {
                     [16022] = true,
                 },
@@ -779,7 +779,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["StitchedGiants"] = {
+            ["stitchedGiants"] = {
                 ["ids"] = {
                     [16025] = true,
                 },
@@ -791,7 +791,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["StitchedColossus"] = {
+            ["stitchedColossus"] = {
                 ["ids"] = {
                     [30071] = true,
                 },
@@ -803,7 +803,7 @@ local zonesDb = {
                     [162] = true,
                 },
             },
-            ["DeathKnightCaptain"] = {
+            ["deathKnightCaptain"] = {
                 ["ids"] = {
                     [16145] = true,
                 },
@@ -815,7 +815,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["DeathKnight"] = {
+            ["deathKnight"] = {
                 ["ids"] = {
                     [16146] = true,
                 },
@@ -827,7 +827,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["DarkTouchedWarrior"] = {
+            ["darkTouchedWarrior"] = {
                 ["ids"] = {
                     [16156] = true,
                 },
@@ -839,7 +839,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["SkeletalSmith"] = {
+            ["skeletalSmith"] = {
                 ["ids"] = {
                     [16193] = true,
                 },
@@ -851,7 +851,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["ShadeofNaxxramas"] = {
+            ["shadeofNaxxramas"] = {
                 ["ids"] = {
                     [16164] = true,
                 },
@@ -863,7 +863,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["NecroKnight"] = {
+            ["necroKnight"] = {
                 ["ids"] = {
                     [16165] = true,
                 },
@@ -875,7 +875,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["DeathKnightCavalier"] = {
+            ["deathKnightCavalier"] = {
                 ["ids"] = {
                     [16163] = true,
                 },
@@ -887,7 +887,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["UnholyTrash"] = {
+            ["unholyTrash"] = {
                 ["ids"] = {
                     [16194] = true,
 					[16215] = true,
@@ -901,7 +901,7 @@ local zonesDb = {
                     [164] = true,
                 },
             },
-            ["StoneskinGargoyle"] = {
+            ["stoneskinGargoyle"] = {
                 ["ids"] = {
                     [16168] = true,
                 },
@@ -913,7 +913,7 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            ["PlagueSlime"] = {
+            ["plagueSlime"] = {
                 ["ids"] = {
                     [16243] = true,
                 },
@@ -925,7 +925,7 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            ["InfectiousGhoul"] = {
+            ["infectiousGhoul"] = {
                 ["ids"] = {
                     [16244] = true,
                 },
@@ -937,7 +937,7 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            ["PlagueBeast"] = {
+            ["plagueBeast"] = {
                 ["ids"] = {
                     [16034] = true,
                 },
@@ -949,7 +949,7 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            ["FrenziedBat"] = {
+            ["frenziedBat"] = {
                 ["ids"] = {
                     [16036] = true,
                 },
@@ -961,7 +961,7 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            ["PlaguedBat"] = {
+            ["plaguedBat"] = {
                 ["ids"] = {
                     [16037] = true,
                 },
@@ -973,7 +973,7 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            ["Eyestalk"] = {
+            ["eyestalk"] = {
                 ["ids"] = {
                     [16236] = true,
 					[16056] = true,
