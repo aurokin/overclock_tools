@@ -717,6 +717,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["PatchworkRetcher"] = {
                 ["ids"] = {
                     [16018] = true,
@@ -729,6 +730,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["EmbalmingSlimes"] = {
                 ["ids"] = {
                     [16024] = true,
@@ -740,6 +742,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["LivingMonstrosltys"] = {
                 ["ids"] = {
                     [16021] = true,
@@ -751,6 +754,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["MadScientists"] = {
                 ["ids"] = {
                     [16020] = true,
@@ -762,6 +766,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["SurgicalAssistants"] = {
                 ["ids"] = {
                     [16022] = true,
@@ -773,6 +778,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["StitchedGiants"] = {
                 ["ids"] = {
                     [16025] = true,
@@ -784,6 +790,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["StitchedColossus"] = {
                 ["ids"] = {
                     [30071] = true,
@@ -795,6 +802,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [162] = true,
                 },
+            },
             ["DeathKnightCaptain"] = {
                 ["ids"] = {
                     [16145] = true,
@@ -806,6 +814,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["DeathKnight"] = {
                 ["ids"] = {
                     [16146] = true,
@@ -817,6 +826,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["DarkTouchedWarrior"] = {
                 ["ids"] = {
                     [16156] = true,
@@ -828,6 +838,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["SkeletalSmith"] = {
                 ["ids"] = {
                     [16193] = true,
@@ -839,6 +850,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["ShadeofNaxxramas"] = {
                 ["ids"] = {
                     [16164] = true,
@@ -850,6 +862,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["NecroKnight"] = {
                 ["ids"] = {
                     [16165] = true,
@@ -861,6 +874,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["DeathKnightCavalier"] = {
                 ["ids"] = {
                     [16163] = true,
@@ -872,6 +886,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["UnholyTrash"] = {
                 ["ids"] = {
                     [16194] = true,
@@ -885,6 +900,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [164] = true,
                 },
+            },
             ["StoneskinGargoyle"] = {
                 ["ids"] = {
                     [16168] = true,
@@ -896,6 +912,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
+            },
             ["PlagueSlime"] = {
                 ["ids"] = {
                     [16243] = true,
@@ -907,6 +924,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
+            },
             ["InfectiousGhoul"] = {
                 ["ids"] = {
                     [16244] = true,
@@ -918,6 +936,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
+            },
             ["PlagueBeast"] = {
                 ["ids"] = {
                     [16034] = true,
@@ -929,6 +948,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
+            },
             ["FrenziedBat"] = {
                 ["ids"] = {
                     [16036] = true,
@@ -940,6 +960,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
+            },
             ["PlaguedBat"] = {
                 ["ids"] = {
                     [16037] = true,
@@ -951,7 +972,8 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
-            ["EyeStalk"] = {
+            },
+            ["Eyestalk"] = {
                 ["ids"] = {
                     [16236] = true,
 					[16056] = true,
@@ -964,6 +986,7 @@ local zonesDb = {
                 ["mapIds"] = {
                     [165] = true,
                 },
+            },
             },
         },
         ["starters"] = {
