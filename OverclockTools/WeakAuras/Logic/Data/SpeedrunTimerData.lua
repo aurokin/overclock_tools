@@ -819,7 +819,7 @@ local zonesDb = {
                 ["ids"] = {
                     [16146] = true,
                 },
-                ["name"] = "Death Knight
+                ["name"] = "Death Knight",
                 ["amount"] = 24,
                 ["order"] = 17,
                 ["displayId"] = 16508,
