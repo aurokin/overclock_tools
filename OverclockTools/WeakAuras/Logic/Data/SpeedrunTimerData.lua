@@ -968,7 +968,7 @@ local zonesDb = {
                 ["name"] = "Plagued Bat",
                 ["amount"] = 10,
                 ["order"] = 29,
-                ["displayId"] = 47211,
+                ["displayId"] = 47213,
                 ["mapIds"] = {
                     [165] = true,
                 },
