@@ -621,14 +621,346 @@ local zonesDb = {
             },
         },
         ["trash"] = {
-            ["gargoyles"] = {
+            ["skitterers"] = {
+                ["ids"] = {
+                    [15977] = true,
+                },
+                ["name"] = "Poisonous Skitterer",
+                ["amount"] = 110,
+                ["order"] = 1,
+                ["displayId"] = 959,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["stalkers"] = {
+                ["ids"] = {
+                    [15976] = true,
+                },
+                ["name"] = "Venom Stalker",
+                ["amount"] = 10,
+                ["order"] = 2,
+                ["displayId"] = 15939,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["Creepers"] = {
+                ["ids"] = {
+                    [15974] = true,
+                },
+                ["name"] = "Dread Creeper",
+                ["amount"] = 22,
+                ["order"] = 3,
+                ["displayId"] = 15937,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["Spinners"] = {
+                ["ids"] = {
+                    [15975] = true,
+                },
+                ["name"] = "Carrion Spinner",
+                ["amount"] = 21,
+                ["order"] = 4,
+                ["displayId"] = 15938,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["Reavers"] = {
+                ["ids"] = {
+                    [15978] = true,
+                },
+                ["name"] = "Crypt Reaver",
+                ["amount"] = 5,
+                ["order"] = 5,
+                ["displayId"] = 15941,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["Faerlinatrash"] = {
+                ["ids"] = {
+                    [15980] = true,
+					[15981] = true,
+                },
+                ["name"] = "Faerlina Trash",
+                ["amount"] = 32,
+                ["order"] = 6,
+                ["displayId"] = 16594,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["TombHorrors"] = {
+                ["ids"] = {
+                    [15979] = true,
+                },
+                ["name"] = "Tomb Horror",
+                ["amount"] = 110,
+                ["order"] = 7,
+                ["displayId"] = 15942,
+                ["mapIds"] = {
+                    [163] = true,
+                },
+            },
+            ["PatchworkGolems"] = {
+                ["ids"] = {
+                    [16017] = true,
+                },
+                ["name"] = "Patchwork Golem",
+                ["amount"] = 20,
+                ["order"] = 8,
+                ["displayId"] = 9760,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["PatchworkRetcher"] = {
+                ["ids"] = {
+                    [16018] = true,
+					[16029] = true,
+                },
+                ["name"] = "Patchwork Retchers",
+                ["amount"] = 11,
+                ["order"] = 9,
+                ["displayId"] = 15958,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["EmbalmingSlimes"] = {
+                ["ids"] = {
+                    [16024] = true,
+                },
+                ["name"] = "Embalming Slime",
+                ["amount"] = 20,
+                ["order"] = 10,
+                ["displayId"] = 12349,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["LivingMonstrosltys"] = {
+                ["ids"] = {
+                    [16021] = true,
+                },
+                ["name"] = "Living Monstroslty",
+                ["amount"] = 3,
+                ["order"] = 11,
+                ["displayId"] = 16175,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["MadScientists"] = {
+                ["ids"] = {
+                    [16020] = true,
+                },
+                ["name"] = "Mad Scientist",
+                ["amount"] = 12,
+                ["order"] = 12,
+                ["displayId"] = 16063,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["SurgicalAssistants"] = {
+                ["ids"] = {
+                    [16022] = true,
+                },
+                ["name"] = "Surgical Assistant
+                ["amount"] = 15,
+                ["order"] = 13,
+                ["displayId"] = 836,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["StitchedGiants"] = {
+                ["ids"] = {
+                    [16025] = true,
+                },
+                ["name"] = "Stitched Giant",
+                ["amount"] = 7,
+                ["order"] = 14,
+                ["displayId"] = 15961,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["StitchedColossus"] = {
+                ["ids"] = {
+                    [30071] = true,
+                },
+                ["name"] = "Stitched Colossus",
+                ["amount"] = 3,
+                ["order"] = 15,
+                ["displayId"] = 26746,
+                ["mapIds"] = {
+                    [162] = true,
+                },
+            ["DeathKnightCaptain"] = {
+                ["ids"] = {
+                    [16145] = true,
+                },
+                ["name"] = "Death Knight Captain",
+                ["amount"] = 15,
+                ["order"] = 16,
+                ["displayId"] = 16513,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["DeathKnight"] = {
+                ["ids"] = {
+                    [16146] = true,
+                },
+                ["name"] = "Death Knight
+                ["amount"] = 24,
+                ["order"] = 17,
+                ["displayId"] = 16508,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["DarkTouchedWarrior"] = {
+                ["ids"] = {
+                    [16156] = true,
+                },
+                ["name"] = "Dark Touched Warrior",
+                ["amount"] = 22,
+                ["order"] = 18,
+                ["displayId"] = 16534,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["SkeletalSmith"] = {
+                ["ids"] = {
+                    [16193] = true,
+                },
+                ["name"] = "Skeletal Smith",
+                ["amount"] = 4,
+                ["order"] = 19,
+                ["displayId"] = 11404,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["ShadeofNaxxramas"] = {
+                ["ids"] = {
+                    [16164] = true,
+                },
+                ["name"] = "Shade of Naxxramas",
+                ["amount"] = 5,
+                ["order"] = 20,
+                ["displayId"] = 14703,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["NecroKnight"] = {
+                ["ids"] = {
+                    [16165] = true,
+                },
+                ["name"] = "Necro Knight",
+                ["amount"] = 6,
+                ["order"] = 21,
+                ["displayId"] = 11396,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["DeathKnightCavalier"] = {
+                ["ids"] = {
+                    [16163] = true,
+                },
+                ["name"] = "Death Knight Cavalier",
+                ["amount"] = 13,
+                ["order"] = 22,
+                ["displayId"] = 10729,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["UnholyTrash"] = {
+                ["ids"] = {
+                    [16194] = true,
+					[16215] = true,
+					[16216] = true,
+                },
+                ["name"] = "Unholy Trash",
+                ["amount"] = 10,
+                ["order"] = 23,
+                ["displayId"] = 24722,
+                ["mapIds"] = {
+                    [164] = true,
+                },
+            ["StoneskinGargoyle"] = {
                 ["ids"] = {
                     [16168] = true,
                 },
                 ["name"] = "Stoneskin Gargoyle",
                 ["amount"] = 6,
-                ["order"] = 1,
+                ["order"] = 24,
                 ["displayId"] = 14710,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            ["PlagueSlime"] = {
+                ["ids"] = {
+                    [16243] = true,
+                },
+                ["name"] = "Plague Slime",
+                ["amount"] = 6,
+                ["order"] = 25,
+                ["displayId"] = 11140,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            ["InfectiousGhoul"] = {
+                ["ids"] = {
+                    [16244] = true,
+                },
+                ["name"] = "Infectious Ghoul",
+                ["amount"] = 9,
+                ["order"] = 26,
+                ["displayId"] = 10627,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            ["PlagueBeast"] = {
+                ["ids"] = {
+                    [16034] = true,
+                },
+                ["name"] = "Plague Beast",
+                ["amount"] = 2,
+                ["order"] = 27,
+                ["displayId"] = 9013,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            ["FrenziedBat"] = {
+                ["ids"] = {
+                    [16036] = true,
+                },
+                ["name"] = "Frenzied Bat",
+                ["amount"] = 10,
+                ["order"] = 28,
+                ["displayId"] = 7896,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            ["PlaguedBat"] = {
+                ["ids"] = {
+                    [16037] = true,
+                },
+                ["name"] = "Plagued Bat",
+                ["amount"] = 10,
+                ["order"] = 29,
+                ["displayId"] = 1954,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            ["EyeStalk"] = {
+                ["ids"] = {
+                    [16236] = true,
+					[16056] = true,
+					[16057] = true,
+                },
+                ["name"] = "Noth Gauntlet",
+                ["amount"] = 20,
+                ["order"] = 30,
+                ["displayId"] = 15788,
                 ["mapIds"] = {
                     [165] = true,
                 },
