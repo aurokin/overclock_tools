@@ -771,7 +771,7 @@ local zonesDb = {
                 ["ids"] = {
                     [16022] = true,
                 },
-                ["name"] = "Surgical Assistant
+                ["name"] = "Surgical Assistant",
                 ["amount"] = 15,
                 ["order"] = 13,
                 ["displayId"] = 836,
