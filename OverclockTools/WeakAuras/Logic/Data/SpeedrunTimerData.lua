@@ -987,7 +987,6 @@ local zonesDb = {
                     [165] = true,
                 },
             },
-            },
         },
         ["starters"] = {
             [15977] = true, -- Skitterer
