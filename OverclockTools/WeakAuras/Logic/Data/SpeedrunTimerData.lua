@@ -699,7 +699,7 @@ local zonesDb = {
                     [15979] = true,
                 },
                 ["name"] = "Tomb Horror",
-                ["amount"] = 110,
+                ["amount"] = 4,
                 ["order"] = 7,
                 ["displayId"] = 15942,
                 ["mapIds"] = {
@@ -968,7 +968,7 @@ local zonesDb = {
                 ["name"] = "Plagued Bat",
                 ["amount"] = 10,
                 ["order"] = 29,
-                ["displayId"] = 1954,
+                ["displayId"] = 47211,
                 ["mapIds"] = {
                     [165] = true,
                 },
@@ -979,7 +979,7 @@ local zonesDb = {
 					[16056] = true,
 					[16057] = true,
                 },
-                ["name"] = "Noth Gauntlet",
+                ["name"] = "Loatheb Gauntlet",
                 ["amount"] = 20,
                 ["order"] = 30,
                 ["displayId"] = 15788,
