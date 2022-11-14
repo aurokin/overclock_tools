@@ -10,7 +10,9 @@ local bannedSpells = {
     [10909] = true, -- Mind Vision
     [37935] = true, -- Cleaning Field
     [40076] = true, -- Electric Spur
-}
+    [27793] = true, -- Disease Cloud
+    [28156] = true, -- Disease Cloud
+};
 
 local zonesDb = {
     -- SSC
@@ -519,6 +521,131 @@ local zonesDb = {
             [25369] = true,
             [25370] = true,
             [25371] = true,
+        },
+        ["version"] = 1,
+    },
+    [533] = {
+        ["zoneName"] = "Naxxramas",
+        ["zoneIcon"] = 17252,
+        ["special"] = {},
+        ["bosses"] = {
+            ["razuvious"] = {
+                ["id"] = 16061,
+                ["displayId"] = 16582,
+                ["name"] = "Instructor Razuvious",
+                ["order"] = 1,
+            },
+            ["gothik"] = {
+                ["id"] = 16060,
+                ["displayId"] = 16279,
+                ["name"] = "Gothik the Harvester",
+                ["order"] = 2,
+            },
+            ["4hm"] = {
+                ["id"] = 16063,
+                ["displayId"] = 16154,
+                ["name"] = "The Four Horsemen",
+                ["order"] = 3,
+            },
+            ["patchwerk"] = {
+                ["id"] = 16028,
+                ["displayId"] = 16174,
+                ["name"] = "Patchwerk",
+                ["order"] = 4,
+            },
+            ["grobbulus"] = {
+                ["id"] = 15931,
+                ["displayId"] = 16035,
+                ["name"] = "Grobbulus",
+                ["order"] = 5,
+            },
+            ["gluth"] = {
+                ["id"] = 15932,
+                ["displayId"] = 16064,
+                ["name"] = "Gluth",
+                ["order"] = 6,
+            },            
+            ["thaddius"] = {
+                ["id"] = 15928,
+                ["displayId"] = 16137,
+                ["name"] = "Thaddius",
+                ["order"] = 7,
+            },            
+            ["noth"] = {
+                ["id"] = 15954,
+                ["displayId"] = 16590,
+                ["name"] = "Noth the Plaguebringer",
+                ["order"] = 8,
+            },
+            ["heigan"] = {
+                ["id"] = 15936,
+                ["displayId"] = 16309,
+                ["name"] = "Heigan the Unclean",
+                ["order"] = 9,
+            },            
+            ["loatheb"] = {
+                ["id"] = 16011,
+                ["displayId"] = 16110,
+                ["name"] = "Loatheb",
+                ["order"] = 10,
+            },            
+            ["anub"] = {
+                ["id"] = 15956,
+                ["displayId"] = 15931,
+                ["name"] = "Anub'Rekhan",
+                ["order"] = 11,
+            },            
+            ["faerlina"] = {
+                ["id"] = 15953,
+                ["displayId"] = 15940,
+                ["name"] = "Grand Widow Faerlina",
+                ["order"] = 12,
+            },            
+            ["maexxna"] = {
+                ["id"] = 15952,
+                ["displayId"] = 15928,
+                ["name"] = "Maexxna",
+                ["order"] = 13,
+            },            
+            ["sapphiron"] = {
+                ["id"] = 15989,
+                ["displayId"] = 16033,
+                ["name"] = "Sapphiron",
+                ["order"] = 14,
+            },            
+            ["kelthuzad"] = {
+                ["id"] = 15990,
+                ["displayId"] = 15945,
+                ["name"] = "Kel'Thuzad",
+                ["order"] = 15,
+            },
+        },
+        ["trash"] = {
+            ["gargoyles"] = {
+                ["ids"] = {
+                    [16168] = true,
+                },
+                ["name"] = "Stoneskin Gargoyle",
+                ["amount"] = 6,
+                ["order"] = 1,
+                ["displayId"] = 14710,
+                ["mapIds"] = {
+                    [165] = true,
+                },
+            },
+        },
+        ["starters"] = {
+            [15977] = true, -- Skitterer
+            [15975] = true, -- Carrion Spinner
+            [15974] = true, -- Carrion Creeper
+            [16168] = true, -- Gargoyle
+            [16244] = true, -- Ghoul
+            [16243] = true, -- Slime
+            [16164] = true, -- Shade
+            [16165] = true, -- Mage
+            [16146] = true, -- DK
+            [16017] = true, -- Golem
+            [16018] = true, -- Retcher
         },
         ["version"] = 1,
     }

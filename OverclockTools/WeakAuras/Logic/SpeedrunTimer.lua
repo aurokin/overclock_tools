@@ -81,11 +81,14 @@ function speedrunTimer.trigger(env, s, e, ...)
             
             local destGUID = select(8, ...);
             local destId = speedrunTimer.getNpcIdFromGUID(destGUID)
+
             
             if (env.zoneTbl["starters"][sourceId] ~= nil or env.zoneTbl["starters"][destId] ~= nil) then
                 local validStart = true;
+                -- print(startId, destId, subEvent);
                 if (subEvent == "SPELL_AURA_APPLIED") then
                     local spellId = select(12, ...);
+                    -- print(spellId);
                     if (speedrunTimer.bannedSpells[spellId] ~= nil) then
                         validStart = false;
                     else
@@ -135,6 +138,12 @@ function speedrunTimer.trigger(env, s, e, ...)
                 WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
             end
         end
+    elseif ((e == "ZONE_CHANGED_NEW_AREA" or e == "ZONE_CHANGED_INDOORS" or e == "ZONE_CHANGED") and env.runLoaded) then
+        local mapId = C_Map.GetBestMapForUnit("player");
+        env.currentRun["mapId"] = mapId;
+        -- Load the trash that is set to show
+        speedrunTimer.updateTrash(env, mapId);
+        WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
     elseif (e == "CHAT_MSG_MONSTER_YELL") then
         local text = select(1, ...);
         if (text ~= nil and env.runLoaded and env.runStarted) then
@@ -277,30 +286,37 @@ function speedrunTimer.trigger(env, s, e, ...)
                     -- env.config.hideCompleteTrash
                     -- if (info["current"] >= info["total"]) then
                     -- Will need to handle any problems with order (does it matter if we skip, ex) 1 -> 2 -> 4
-                    if (env.config.hideCompleteTrash and info["current"] >= info["total"]) then
+                    if (info["show"]) then
+                        if (env.config.hideCompleteTrash and info["current"] >= info["total"]) then
+                            s[key] = {
+                                ["show"] = false,
+                                ["changed"] = true,
+                            } 
+                        else
+                            --  Complete should only be false if value is < total
+                            if (complete and info["current"] < info["total"]) then
+                                complete = false;
+                            end
+                            s[key] = {
+                                ["show"] = true,
+                                ["changed"] = true,
+                                ["progressType"] = "static",
+                                ["name"] = info["name"],
+                                ["index"] = info["order"] + 1 + curRun["totalBosses"] + curRun["totalSpecials"],
+                                ["value"] = info["current"],
+                                ["total"] = info["total"],
+                                ["displayId"] = trashTbl["displayId"],
+                                ["isTimer"] = false,
+                                ["isBoss"] = false,
+                                ["isTrash"] = true,
+                                ["isSpecial"] = false,
+                            } 
+                        end
+                    elseif (s[key] and s[key].show) then
                         s[key] = {
                             ["show"] = false,
                             ["changed"] = true,
-                        } 
-                    else
-                        --  Complete should only be false if value is < total
-                        if (complete and info["current"] < info["total"]) then
-                            complete = false;
-                        end
-                        s[key] = {
-                            ["show"] = true,
-                            ["changed"] = true,
-                            ["progressType"] = "static",
-                            ["name"] = info["name"],
-                            ["index"] = info["order"] + 1 + curRun["totalBosses"] + curRun["totalSpecials"],
-                            ["value"] = info["current"],
-                            ["total"] = info["total"],
-                            ["displayId"] = trashTbl["displayId"],
-                            ["isTimer"] = false,
-                            ["isBoss"] = false,
-                            ["isTrash"] = true,
-                            ["isSpecial"] = false,
-                        } 
+                        }
                     end
                 end
                 
@@ -432,6 +448,7 @@ end
 
 speedrunTimer.setupRunState = function(env, zoneId, forced)
     local zoneTbl = speedrunTimer.loadZone(zoneId);
+    local mapId = C_Map.GetBestMapForUnit("player")
     if (zoneTbl ~= nil) then
         local backupLoaded = false;
         speedrunTimer.resetState(env, false, nil);
@@ -456,6 +473,7 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
             local t = {
                 ["startTime"] = nil,
                 ["endTime"] = nil,
+                ["mapId"] = mapId,
                 ["bosses"] = {},
                 ["trash"] = {},
                 ["special"] = {},
@@ -497,11 +515,18 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
             end
             
             for key, info in pairs(zoneTbl["trash"]) do
+                local show = true;
+
+                if (zoneId == 533 and env.config.naxx.showRel) then
+                    show = info.mapIds[mapId] == true;
+                end
+
                 t["trash"][key] = {
                     ["name"] = info["name"],
                     ["order"] = info["order"],
                     ["current"] = 0,
-                    ["total"] = info["amount"],                
+                    ["total"] = info["amount"],
+                    ["show"] = show,
                 }
                 
                 for id, enabled in pairs(info["ids"]) do
@@ -527,6 +552,21 @@ speedrunTimer.setupRunState = function(env, zoneId, forced)
         -- Maybe reset local state here, force reset if your in valid zone and id doesn't match (and setup new state)
         speedrunTimer.resetState(env, true, nil);
         return false;
+    end
+end
+
+speedrunTimer.updateTrash = function(env, mapId)
+    local instanceInfo = {GetInstanceInfo()};
+    local zoneId = instanceInfo[8];
+
+    for key, info in pairs(env.zoneTbl["trash"]) do
+        local show = true;
+
+        if (zoneId == 533 and env.config.naxx.showRel) then
+            show = info.mapIds[mapId] == true;
+        end
+
+        env.currentRun["trash"][key]["show"] = show;
     end
 end
 
