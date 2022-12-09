@@ -711,7 +711,7 @@ local zonesDb = {
                     [16017] = true,
                 },
                 ["name"] = "Patchwork Golem",
-                ["amount"] = 20,
+                ["amount"] = 16,
                 ["order"] = 8,
                 ["displayId"] = 9760,
                 ["mapIds"] = {
