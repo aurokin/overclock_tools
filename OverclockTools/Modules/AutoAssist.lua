@@ -1,3 +1,4 @@
+
 local oct = OverclockTools;
 local cache = oct.Cache;
 local opt = oct.Options;
@@ -84,7 +85,7 @@ function AutoAssist.ShouldAssistByRank(unit, name)
             local maxRank = 1;
     
             if (state.AutoAssist.advisors) then
-                maxRank = 2;
+                maxRank = 3;
             end
     
             local guild, _, rank = GetGuildInfo(unit);

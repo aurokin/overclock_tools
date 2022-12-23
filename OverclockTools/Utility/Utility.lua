@@ -138,6 +138,13 @@ function Utility.FindEnemyById(id, cachedUnit)
     end
   end
 
+  for k, v in pairs(C_NamePlate.GetNamePlates()) do
+    local tempUnit = v["namePlateUnitToken"];
+    if (id == Utility.getNpcIdFromUnit(tempUnit)) then
+      return tempUnit;
+    end
+  end
+
   return nil;
 end
 
@@ -150,6 +157,13 @@ function Utility.FindEnemyByGUID(guid, cachedUnit)
     local enemyUnit = format("%starget", unit);
     if (guid == UnitGUID(enemyUnit)) then
       return enemyUnit;
+    end
+  end
+
+  for k, v in pairs(C_NamePlate.GetNamePlates()) do
+    local tempUnit = v["namePlateUnitToken"];
+    if (guid == UnitGUID(tempUnit)) then
+      return tempUnit;
     end
   end
 
