@@ -4,7 +4,7 @@ local CharacterExport = {};
 
 local getglobal = getglobal;
 local ipairs, tinsert = ipairs, tinsert;
-local GetContainerItemID, GetNumFactions, GetFactionInfo, GetInventoryItemID, GetItemInfo, GetRealmName, GetSkillLineInfo = GetContainerItemID, GetNumFactions, GetFactionInfo, GetInventoryItemID, GetItemInfo, GetRealmName, GetSkillLineInfo;
+local GetContainerItemID, GetNumFactions, GetFactionInfo, GetInventoryItemID, GetItemInfo, GetRealmName, GetSkillLineInfo = C_Container.GetContainerItemID, GetNumFactions, GetFactionInfo, GetInventoryItemID, GetItemInfo, GetRealmName, GetSkillLineInfo;
 local UnitClass, UnitLevel, UnitName, UnitRace, UnitSex = UnitClass, UnitLevel, UnitName, UnitRace, UnitSex;
 local IsQuestFlaggedCompleted = C_QuestLog.IsQuestFlaggedCompleted;
 

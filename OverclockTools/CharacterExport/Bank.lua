@@ -3,7 +3,7 @@ local Utility = oct.Utility;
 local Bank = {};
 
 local tinsert = tinsert;
-local GetContainerItemID, GetTime = GetContainerItemID, GetTime;
+local GetContainerItemID, GetTime = C_Container.GetContainerItemID, GetTime;
 local UnitName = UnitName;
 
 function Bank.ScanBank()
