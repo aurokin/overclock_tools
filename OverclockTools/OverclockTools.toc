@@ -1,5 +1,5 @@
 ## Interface: 30401
-## Version: 00047
+## Version: 00048
 ## Title: Overclock Tools
 ## Notes: Overclock's once private AddOn featuring AutoMarking, AutoLooting, LootCouncil, and WeakAura Enhancements
 ## SavedVariables: OcToolsDB

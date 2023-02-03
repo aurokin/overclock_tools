@@ -131,6 +131,14 @@ function Utility.FindEnemyById(id, cachedUnit)
     return cachedUnit;
   end
 
+  if (id == Utility.getNpcIdFromUnit("target")) then
+    return "target";
+  end
+
+  if (id == Utility.getNpcIdFromUnit("focus")) then
+    return "focus";
+  end
+
   for unit in Utility.LoopGroup() do
     local enemyUnit = format("%starget", unit);
     if (id == Utility.getNpcIdFromUnit(enemyUnit)) then
@@ -151,6 +159,14 @@ end
 function Utility.FindEnemyByGUID(guid, cachedUnit)
   if (cachedUnit ~= nil and UnitGUID(cachedUnit) == guid) then
     return cachedUnit;
+  end
+
+  if (guid == UnitGUID("target")) then
+    return "target";
+  end
+
+  if (guid == UnitGUID("focus")) then
+    return "focus";
   end
 
   for unit in Utility.LoopGroup() do
