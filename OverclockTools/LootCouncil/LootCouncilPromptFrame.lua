@@ -139,10 +139,12 @@ function lcpf.TestFrame()
         itemNum = itemNum,
         hasResponded = false,
         responses = {
+            bis = {},
             mainSpec = {},
             minorUpgrade = {},
             offSpec = {},
             pvp = {},
+            fl = {},
             pass = {},
             all = {},
         }
@@ -277,11 +279,13 @@ end
 
 function lcpf.BuildActionFrames(parent, key)
     local actions = {
-        [1] = "Main Spec",
-        [2] = "Minor Upgrade",
-        [3] = "Off Spec",
-        [4] = "PvP",
-        [5] = "Pass",
+        [1] = "BIS",
+        [2] = "Main Spec",
+        [3] = "Minor Upgrade",
+        [4] = "Off Spec",
+        [5] = "PvP",
+        [6] = "FL",
+        [7] = "Pass",
     }
 
     for k, action in ipairs(actions) do
@@ -315,7 +319,7 @@ function lcpf.BuildActionFrame(parent, action, key)
 
     -- Scale Font String
     f:SetText(action);
-    f:SetWidth(f.Text:GetWidth() + 4);
+    f:SetWidth(f.Text:GetWidth() + 10);
 
     f:SetMouseClickEnabled(true);
     f:SetMouseMotionEnabled(true);

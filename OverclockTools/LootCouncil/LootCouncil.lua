@@ -97,10 +97,12 @@ function lcl.CreateItem(session, itemId)
         itemNum = itemNum,
         hasResponded = false,
         responses = {
+            bis = {},
             mainSpec = {},
             minorUpgrade = {},
             offSpec = {},
             pvp = {},
+            fl = {},
             pass = {},
             all = {},
         }
@@ -366,13 +368,17 @@ function lcl.SetResponse(data, sender)
             end
 
             if (index ~= nil and item ~= nil) then
-                local category = "mainSpec";
-                if (data.action == "Minor Upgrade") then
+                local category = "bis";
+                if (data.action == "Main Spec") then
+                    category = "mainSpec";
+                elseif (data.action == "Minor Upgrade") then
                     category = "minorUpgrade";
                 elseif (data.action == "Off Spec") then
                     category = "offSpec";
                 elseif (data.action == "PvP") then
-                    category = "pvp";
+                    category = "pvp";               
+                 elseif (data.action == "FL") then
+                    category = "fl";
                 elseif (data.action == "Pass") then
                     category = "pass";
                 end

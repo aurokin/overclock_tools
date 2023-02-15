@@ -187,10 +187,12 @@ function lcf.GenerateExportString()
             if (itemName ~= nil) then
                 local original = format("%s**%s**", str, itemName);
                 str = original;
+                str = lcf.AddItemResponse(str, item.responses, "bis");
                 str = lcf.AddItemResponse(str, item.responses, "mainSpec");
                 str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
                 str = lcf.AddItemResponse(str, item.responses, "offSpec");
                 str = lcf.AddItemResponse(str, item.responses, "pvp");
+                str = lcf.AddItemResponse(str, item.responses, "fl");
 
                 if (str == original) then
                     str = format("%s\n--- Everyone Passed ---", str);
@@ -212,13 +214,17 @@ function lcf.AddItemResponse(str, responses, key)
     local r = responses[key];
 
     if (type(r) == "table") then
-        local category = "Main Spec";
-        if (key == "minorUpgrade") then
+        local category = "BIS";
+        if (key == "mainSpec") then
+            category = "Main Spec";
+        elseif (key == "minorUpgrade") then
             category = "Minor Upgrade";
         elseif (key == "offSpec") then
             category = "Off Spec";
         elseif (key == "pvp") then
             category = "PvP";
+        elseif (key == "fl") then
+            category = "FL";
         end
 
         local namesFound = false;
