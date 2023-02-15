@@ -140,7 +140,7 @@ function lcpf.TestFrame()
         hasResponded = false,
         responses = {
             bis = {},
-            mainSpec = {},
+            majorUpgrade = {},
             minorUpgrade = {},
             offSpec = {},
             pvp = {},
@@ -280,9 +280,9 @@ end
 function lcpf.BuildActionFrames(parent, key)
     local actions = {
         [1] = "BIS",
-        [2] = "Main Spec",
+        [2] = "Major Upgrade",
         [3] = "Minor Upgrade",
-        [4] = "Off Spec",
+        [4] = "Off-spec",
         [5] = "PvP",
         [6] = "FL",
         [7] = "Pass",

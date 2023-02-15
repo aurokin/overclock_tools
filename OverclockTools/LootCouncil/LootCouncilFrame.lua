@@ -188,7 +188,7 @@ function lcf.GenerateExportString()
                 local original = format("%s**%s**", str, itemName);
                 str = original;
                 str = lcf.AddItemResponse(str, item.responses, "bis");
-                str = lcf.AddItemResponse(str, item.responses, "mainSpec");
+                str = lcf.AddItemResponse(str, item.responses, "majorUpgrade");
                 str = lcf.AddItemResponse(str, item.responses, "minorUpgrade");
                 str = lcf.AddItemResponse(str, item.responses, "offSpec");
                 str = lcf.AddItemResponse(str, item.responses, "pvp");
@@ -215,12 +215,12 @@ function lcf.AddItemResponse(str, responses, key)
 
     if (type(r) == "table") then
         local category = "BIS";
-        if (key == "mainSpec") then
-            category = "Main Spec";
+        if (key == "majorUpgrade") then
+            category = "Major Upgrade";
         elseif (key == "minorUpgrade") then
             category = "Minor Upgrade";
         elseif (key == "offSpec") then
-            category = "Off Spec";
+            category = "Off-spec";
         elseif (key == "pvp") then
             category = "PvP";
         elseif (key == "fl") then
