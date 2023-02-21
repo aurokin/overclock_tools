@@ -139,6 +139,10 @@ function Utility.FindEnemyById(id, cachedUnit)
     return "focus";
   end
 
+  if (id == Utility.getNpcIdFromUnit("mouseover")) then
+    return "mouseover";
+  end
+
   for unit in Utility.LoopGroup() do
     local enemyUnit = format("%starget", unit);
     if (id == Utility.getNpcIdFromUnit(enemyUnit)) then
@@ -167,6 +171,10 @@ function Utility.FindEnemyByGUID(guid, cachedUnit)
 
   if (guid == UnitGUID("focus")) then
     return "focus";
+  end
+
+  if (guid == UnitGUID("mouseover")) then
+    return "mouseover";
   end
 
   for unit in Utility.LoopGroup() do
