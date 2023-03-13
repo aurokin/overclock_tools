@@ -1002,6 +1002,323 @@ local zonesDb = {
             [16018] = true, -- Retcher
         },
         ["version"] = 1,
+    },
+    [603] = {
+        ["zoneName"] = "Ulduar",
+        ["zoneIcon"] = 17252,
+        ["special"] = {},
+        ["bosses"] = {
+            ["razorscale"] = {
+                ["id"] = 33186,
+                ["displayId"] = 28787,
+                ["name"] = "Razorscale",
+                ["eId"] = 746,
+                ["order"] = 1,
+            },            
+            ["ignis"] = {
+                ["id"] = 33118,
+                ["displayId"] = 29185,
+                ["name"] = "Ignis",
+                ["eId"] = 745,
+                ["order"] = 2,
+            },            
+            ["xt"] = {
+                ["id"] = 33293,
+                ["displayId"] = 28611,
+                ["name"] = "XT-002",
+                ["eId"] = 747,
+                ["order"] = 3,
+            },            
+            ["ic"] = {
+                ["id"] = 32867,
+                ["displayId"] = 28344,
+                ["name"] = "Iron Council",
+                ["eId"] = 748,
+                ["order"] = 4,
+            },
+            ["algalon"] = {
+                ["id"] = 32871,
+                ["displayId"] = 28641,
+                ["name"] = "Algalon",
+                ["eId"] = 757,
+                ["order"] = 5,
+            },            
+            ["kologarn"] = {
+                ["id"] = 32930,
+                ["displayId"] = 28638,
+                ["name"] = "Kologarn",
+                ["eId"] = 749,
+                ["order"] = 6,
+            },
+            ["auriaya"] = {
+                ["id"] = 33515,
+                ["displayId"] = 28651,
+                ["name"] = "Auriaya",
+                ["eId"] = 750,
+                ["order"] = 7
+            },            
+            ["hodir"] = {
+                ["id"] = 32845,
+                ["displayId"] = 28743,
+                ["name"] = "Hodir",
+                ["eId"] = 751,
+                ["order"] = 8
+            },            
+            ["thorim"] = {
+                ["id"] = 32865,
+                ["displayId"] = 28977,
+                ["name"] = "Thorim",
+                ["eId"] = 752,
+                ["order"] = 9
+            },            
+            ["freya"] = {
+                ["id"] = 32906,
+                ["displayId"] = 28777,
+                ["name"] = "Freya",
+                ["eId"] = 753,
+                ["order"] = 10
+            },            
+            ["mimiron"] = {
+                ["id"] = 33670,
+                ["displayId"] = 28578,
+                ["name"] = "Mimiron",
+                ["eId"] = 754,
+                ["order"] = 11
+            },            
+            ["vezax"] = {
+                ["id"] = 33271,
+                ["displayId"] = 28548,
+                ["name"] = "Vezax",
+                ["eId"] = 755,
+                ["order"] = 12
+            },            
+            ["yogg"] = {
+                ["id"] = 33288,
+                ["displayId"] = 28817,
+                ["name"] = "Yogg",
+                ["eId"] = 756,
+                ["order"] = 13
+            },
+        },
+        ["trash"] = {
+            ["moltenColossus"] = {
+                ["ids"] = {
+                    [34069] = true,
+                },
+                ["name"] = "Molten Colossus",
+                ["amount"] = 2,
+                ["order"] = 1,
+                ["displayId"] = 12233,
+                ["mapIds"] = {
+                    [147] = true,
+                },
+            },            
+            ["forgeConstruct"] = {
+                ["ids"] = {
+                    [34085] = true,
+                },
+                ["name"] = "Forge Construct",
+                ["amount"] = 2,
+                ["order"] = 2,
+                ["displayId"] = 28471,
+                ["mapIds"] = {
+                    [147] = true,
+                },
+            },            
+            ["magmaRager"] = {
+                ["ids"] = {
+                    [34086] = true,
+                },
+                ["name"] = "Magma Rager",
+                ["amount"] = 2,
+                ["order"] = 3,
+                ["displayId"] = 25680,
+                ["mapIds"] = {
+                    [147] = true,
+                },
+            },            
+            ["hardenedIronGolem"] = {
+                ["ids"] = {
+                    [34190] = true,
+                },
+                ["name"] = "Hardened Iron Golem",
+                ["amount"] = 4,
+                ["order"] = 4,
+                ["displayId"] = 26155,
+                ["mapIds"] = {
+                    [148] = true,
+                },
+            },            
+            ["ironMender"] = {
+                ["ids"] = {
+                    [34198] = true,
+                },
+                ["name"] = "Iron Mender",
+                ["amount"] = 4,
+                ["order"] = 5,
+                ["displayId"] = 26218,
+                ["mapIds"] = {
+                    [148] = true,
+                },
+            },            
+            ["lightningChargedIronDwarf"] = {
+                ["ids"] = {
+                    [34199] = true,
+                },
+                ["name"] = "Lightning Charged Iron Dwarf",
+                ["amount"] = 4,
+                ["order"] = 6,
+                ["displayId"] = 26239,
+                ["mapIds"] = {
+                    [148] = true,
+                },
+            },
+            ["chamberOverseer"] = {
+                ["ids"] = {
+                    [34197] = true,
+                },
+                ["name"] = "Chamber Overseer",
+                ["amount"] = 3,
+                ["order"] = 7,
+                ["displayId"] = 5107,
+                ["mapIds"] = {
+                    [148] = true,
+                },
+            },        
+            ["runeEtchedSentry"] = {
+                ["ids"] = {
+                    [34196] = true,
+                },
+                ["name"] = "Rune Etched Sentry",
+                ["amount"] = 4,
+                ["order"] = 8,
+                ["displayId"] = 29122,
+                ["mapIds"] = {
+                    [148] = true,
+                },
+            },   
+            ["stormKeepers"] = {
+                ["ids"] = {
+                    [33699] = true,
+                    [33722] = true,
+                },
+                ["name"] = "Storm Tempered Keeper",
+                ["amount"] = 8,
+                ["order"] = 9,
+                ["displayId"] = 5988,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },         
+            ["championOfHodir"] = {
+                ["ids"] = {
+                    [34133] = true,
+                },
+                ["name"] = "Champion of Hodir",
+                ["amount"] = 2,
+                ["order"] = 10,
+                ["displayId"] = 26778,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },           
+            ["winterMobs"] = {
+                ["ids"] = {
+                    [34134] = true,
+                    [34135] = true,
+                },
+                ["name"] = "Winter Mobs",
+                ["amount"] = 12,
+                ["order"] = 11,
+                ["displayId"] = 29100,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },                 
+            ["darkRuneMobs"] = {
+                ["ids"] = {
+                    [33755] = true,
+                    [33754] = true,
+                },
+                ["name"] = "Dark Rune Mobs",
+                ["amount"] = 4,
+                ["order"] = 12,
+                ["displayId"] = 28846,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },            
+            ["forestSwarmer"] = {
+                ["ids"] = {
+                    [33431] = true,
+                },
+                ["name"] = "Forest Swarmer",
+                ["amount"] = 20,
+                ["order"] = 13,
+                ["displayId"] = 28727,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },            
+            ["guardianLasher"] = {
+                ["ids"] = {
+                    [33430] = true,
+                },
+                ["name"] = "Guardian Lashers",
+                ["amount"] = 2,
+                ["order"] = 14,
+                ["displayId"] = 19775,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },            
+            ["natureMobs"] = {
+                ["ids"] = {
+                    [33528] = true,
+                    [33526] = true,
+                    [33525] = true,
+                    [33527] = true,
+                },
+                ["name"] = "Nature Mobs",
+                ["amount"] = 7,
+                ["order"] = 15,
+                ["displayId"] = 28686,
+                ["mapIds"] = {
+                    [149] = true,
+                },
+            },             
+            ["facelessHorror"] = {
+                ["ids"] = {
+                    [33772] = true,
+                },
+                ["name"] = "Faceless Horror",
+                ["amount"] = 3,
+                ["order"] = 16,
+                ["displayId"] = 28844,
+                ["mapIds"] = {
+                    [150] = true,
+                },
+            },            
+            ["twilightMobs"] = {
+                ["ids"] = {
+                    [33818] = true,
+                    [33819] = true,
+                    [33822] = true,
+                    [33820] = true,
+                    [33824] = true,
+                    [33823] = true,
+                },
+                ["name"] = "Twilight Mobs",
+                ["amount"] = 31,
+                ["order"] = 17,
+                ["displayId"] = 29052,
+                ["mapIds"] = {
+                    [150] = true,
+                },
+            },     
+        },
+        ["starters"] = {},
+        ["version"] = 1,
     }
 }
 

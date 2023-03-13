@@ -52,7 +52,7 @@ function speedrunTimer.startTimer(env, s, e, ...)
 end
 
 function speedrunTimer.trigger(env, s, e, ...)
-    -- CLEU:UNIT_DIED:SPELL_AURA_APPLIED:RANGE_DAMAGE:SPELL_DAMAGE:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, CHAT_MSG_MONSTER_YELL, OC_SPLITS_UPDATE_TIMER, ENCOUNTER_END
+    -- CLEU:UNIT_DIED:SPELL_AURA_APPLIED:RANGE_DAMAGE:SPELL_DAMAGE:SWING_DAMAGE, PLAYER_ENTERING_WORLD, OC_SPLITS_UPDATE, OC_SPLITS_FORCE_RESET, OCT_RAID_RESET, OC_SPLITS_NEW_AREA, CHAT_MSG_MONSTER_EMOTE, CHAT_MSG_MONSTER_YELL, OC_SPLITS_UPDATE_TIMER, ENCOUNTER_END, ZONE_CHANGED_NEW_AREA, ZONE_CHANGED, ZONE_CHANGED_INDOORS
     if (e == "COMBAT_LOG_EVENT_UNFILTERED") then
         if (env.runLoaded and env.runStarted) then
             local subEvent = select(2, ...);
@@ -166,9 +166,15 @@ function speedrunTimer.trigger(env, s, e, ...)
         end
     elseif (e == "ENCOUNTER_END") then
         local eId, _, _, _, success = select(1, ...);
-        if (eId ~= nil and success ~= nil and env.runLoaded and env.runStarted) then
+        if (eId == 744 and success == 1 and env.runLoaded) then
+            -- Start Timer
+            env.runStarted = true;
+            env.currentRun["startTime"] = GetTime();
+            speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
+            WeakAuras.ScanEvents("OC_SPLITS_UPDATE", false);
+        elseif (eId ~= nil and success ~= nil and env.runLoaded and env.runStarted) then
             local key = env.currentRun["encounterIds"][eId];
-            if (success and key ~= nil) then
+            if (key ~= nil and success == 1) then
                 env.currentRun["bosses"][key]["current"] = 1;
                 env.currentRun["bosses"][key]["completeTime"] = GetTime();
                 speedrunTimer.backupCurrentRun(env.currentRun, env.runStarted);
@@ -191,6 +197,9 @@ function speedrunTimer.trigger(env, s, e, ...)
             local zoneId = instanceInfo[8];
             util.DebugPrint(e);
             speedrunTimer.setupRunState(env, zoneId, true);
+            local mapId = C_Map.GetBestMapForUnit("player");
+            env.currentRun["mapId"] = mapId;
+            speedrunTimer.updateTrash(env, mapId);
             WeakAuras.ScanEvents("OC_SPLITS_UPDATE", true);
         end
     elseif (e == "OC_SPLITS_UPDATE_TIMER") then
@@ -404,9 +413,9 @@ speedrunTimer.setupLogo = function(env)
 
     if (env.config.logo ~= nil) then
         if (env.config.logo == 1) then
-            env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\outline_gdkp_logo_w_bg.tga";
-        elseif (env.config.logo == 2) then
             env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\logo.tga";
+        elseif (env.config.logo == 2) then
+            env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\outline_gdkp_logo_w_bg.tga";
         elseif (env.config.logo == 3) then
             env.logo = "Interface\\AddOns\\OverclockTools\\Assets\\blobcatlove.tga";
         end
@@ -448,7 +457,7 @@ end
 
 speedrunTimer.setupRunState = function(env, zoneId, forced)
     local zoneTbl = speedrunTimer.loadZone(zoneId);
-    local mapId = C_Map.GetBestMapForUnit("player")
+    local mapId = C_Map.GetBestMapForUnit("player");
     if (zoneTbl ~= nil) then
         local backupLoaded = false;
         speedrunTimer.resetState(env, false, nil);
@@ -562,7 +571,7 @@ speedrunTimer.updateTrash = function(env, mapId)
     for key, info in pairs(env.zoneTbl["trash"]) do
         local show = true;
 
-        if (zoneId == 533 and env.config.naxx.showRel) then
+        if ((zoneId == 533 and env.config.naxx.showRel) or (zoneId == 603 and env.config.ulduar ~= nil and env.config.ulduar.showRel)) then
             show = info.mapIds[mapId] == true;
         end
 
