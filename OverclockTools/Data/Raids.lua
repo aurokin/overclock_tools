@@ -13,6 +13,7 @@ Raids.Zone = {
     [564] = "Black Temple",
     [568] = "Zul'Aman",
     [580] = "Sunwell Plateu",
+    [603] = "Ulduar",
 }
 
 Raids.Order = {
@@ -24,7 +25,8 @@ Raids.Order = {
     [6] = 534,
     [7] = 564,
     [8] = 568,
-    [9] = 580
+    [9] = 580,
+    [10] = 603
 }
 
 data.Raids = Raids;
