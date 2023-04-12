@@ -1,6 +1,6 @@
 local Constants = {};
 
-Constants.Version = 56;
+Constants.Version = 58;
 Constants.VersionName = format("0.0.%d", Constants.Version);
 Constants.Colors = {};
 Constants.Colors.Gold = "ffffdf00";
