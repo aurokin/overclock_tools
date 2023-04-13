@@ -22,6 +22,7 @@ function alerts.resetState(env, wagoVersion, soundOverrides)
         env.logic = alerts;
     end
 
+    env.lastSound = GetTime();
     env.soundOverrides = {};
     if (soundOverrides ~= nil) then
         env.soundOverrides = soundOverrides;
@@ -96,7 +97,11 @@ function alerts.onShow(env)
                 path = LibStub("LibSharedMedia-3.0"):Fetch("sound", sound);
             end
 
-            PlaySoundFile(path, "Master"); 
+            local now = GetTime();
+            if (env.lastSound ~= nil and env.lastSound + 1 < now) then
+                env.lastSound = now;
+                PlaySoundFile(path, "Master"); 
+            end
         end
         
         local region = WeakAuras.GetRegion(env.id, env.cloneId);
