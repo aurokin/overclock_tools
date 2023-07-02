@@ -23,9 +23,10 @@ function oct:OnEnable()
     RegisterAddonMessagePrefix("OverclockTools");
     RegisterAddonMessagePrefix("OVERCLOCK_WA");
 
-    self:RegisterEvent("BAG_UPDATE");
-    self:RegisterEvent("BANKFRAME_OPENED");
-    self:RegisterEvent("BANKFRAME_CLOSED");
+    -- Disable Bank Scanning
+    -- self:RegisterEvent("BAG_UPDATE");
+    -- self:RegisterEvent("BANKFRAME_OPENED");
+    -- self:RegisterEvent("BANKFRAME_CLOSED");
     self:RegisterEvent("CHAT_MSG_LOOT");
     -- self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
     self:RegisterEvent("CRAFT_SHOW");
@@ -35,7 +36,8 @@ function oct:OnEnable()
     self:RegisterEvent("PLAYER_REGEN_DISABLED");
     self:RegisterEvent("PLAYER_REGEN_ENABLED");
     
-    self:RegisterEvent("TRADE_SKILL_SHOW");
+    -- Disable TradeSkill Scan
+    -- self:RegisterEvent("TRADE_SKILL_SHOW");
     -- self:RegisterEvent("UPDATE_MOUSEOVER_UNIT");
     self:RegisterEvent("UPDATE_INSTANCE_INFO");
     self:RegisterEvent("ZONE_CHANGED_NEW_AREA");

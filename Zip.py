@@ -37,8 +37,10 @@ if (not folderChecked):
 # Build Timestamp
 d = datetime.now()
 
+version = input("Enter what version this is: ")
+
 # Build Zip
-zf = zipfile.ZipFile(main + '/OverclockTools.zip', mode='w')
+zf = zipfile.ZipFile(main + '/OverclockTools' + '_v' + version + '.zip', mode='w')
 print("\nZipping Up Files...")
 zipdir(main, main + "/OverclockTools", zf)
 print("Zipped Up!!!")

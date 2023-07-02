@@ -48,5 +48,11 @@ function oct.VersionProcessUpdate(lastVersion, version)
     oct.db.profile.LootLogging = nil;
   elseif (lastVersion <= 34) then
     oct.db.profile.LootCouncil.Logic.CurrentSession = {};
+  elseif (lastVersion <= 59) then
+    oct.db.profile.LootCollector = {};
+    oct.db.profile.LootCouncil.Logic.CurrentSession = {};
+    oct.db.profile.LootCouncil.Logic.Sessions = {};
+    oct.db.profile.BankItems = {};
+    oct.db.profile.TradeSkillRecipes = {};
   end
 end
