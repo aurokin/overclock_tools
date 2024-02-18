@@ -30,8 +30,6 @@ function oct:OnEnable()
     self:RegisterEvent("CHAT_MSG_LOOT");
     -- self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
     self:RegisterEvent("CRAFT_SHOW");
-    self:RegisterEvent("GROUP_JOINED");
-    self:RegisterEvent("LEARNED_SPELL_IN_TAB");
     self:RegisterEvent("PLAYER_ENTERING_WORLD");
     self:RegisterEvent("PLAYER_REGEN_DISABLED");
     self:RegisterEvent("PLAYER_REGEN_ENABLED");
@@ -93,11 +91,6 @@ function oct:CRAFT_SHOW()
   self:ScheduleTimer("CRAFT_SCAN", 0.5)
 end
 
-function oct:GROUP_JOINED()
-  -- Player Entering World
-  oct.SpecSync.GROUP_JOINED();
-end
-
 function oct:PLAYER_REGEN_DISABLED()
   oct.LootCouncil.Logic.Combat(true);
 end
@@ -110,17 +103,11 @@ function oct:PLAYER_ENTERING_WORLD()
   -- Player Entering World
   oct.Modules.AutoLoot.PLAYER_ENTERING_WORLD();
   oct.AutoMarker.PLAYER_ENTERING_WORLD();
-  oct.SpecSync.PLAYER_ENTERING_WORLD();
   oct.LootCouncil.Logic.LoadLastSession();
 end
 
 function oct:PARTY_LEADER_CHANGED()
   oct.Modules.AutoAssist.PARTY_LEADER_CHANGED();
-end
-
-function oct:LEARNED_SPELL_IN_TAB()
-  -- Player Entering World
-  oct.SpecSync.LEARNED_SPELL_IN_TAB();
 end
 
 function oct:START_LOOT_ROLL(e, id)
@@ -196,10 +183,6 @@ function oct:ChatComm(prefix, input, distribution, sender)
             oct.WeakAuras.SendInfoForWA(data["targetId"]);
           elseif (data["id"] == "GET_OCT_SETTING" and data["targetId"] ~= nil) then
             oct.Modules.SettingSync.SendInfoForSetting(data["targetId"]);
-          elseif (data["id"] == "SPEC_SYNC_REQUEST") then
-              oct.SpecSync.sendRole(true);
-          elseif (data["id"] == "SPEC_SYNC_ROLE") then
-            oct.SpecSync.receiveRole(data)
           elseif (data["id"] == "LOCATION_HELPER") then
             oct.Modules.LocationHelper.emitLocation();
           elseif (data["module"] == "LC") then

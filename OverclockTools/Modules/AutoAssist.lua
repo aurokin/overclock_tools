@@ -43,10 +43,8 @@ end
 
 function AutoAssist.ManipulateEvents()
     local advisors = opt.GetAutoAssistAdvisors();
-    local healers = opt.GetAutoAssistHealers();
-    local tanks = opt.GetAutoAssistTanks();
     local officers = opt.GetAutoAssistOfficers();
-    local loadEvents = advisors or healers or tanks or officers;
+    local loadEvents = advisors or officers;
 
     if (loadEvents) then
         oct:RegisterEvent("PARTY_LEADER_CHANGED");
@@ -55,8 +53,6 @@ function AutoAssist.ManipulateEvents()
     end
 
     state.AutoAssist.advisors = advisors;
-    state.AutoAssist.healers = healers;
-    state.AutoAssist.tanks = tanks;
     state.AutoAssist.officers = officers;
     state.AutoAssist.loaded = loadEvents;
 end
@@ -68,10 +64,6 @@ function AutoAssist.Promote(unit)
 end
 
 function AutoAssist.ShouldAssist(unit, name)
-    local shouldAssist = AutoAssist.ShouldAssistByRole(unit, name);
-    if (shouldAssist) then
-        return shouldAssist, unit;
-    end
     return AutoAssist.ShouldAssistByRank(unit, name);
 end
 
@@ -97,26 +89,6 @@ function AutoAssist.ShouldAssistByRank(unit, name)
     return false, nil;
 end
 
-function AutoAssist.ShouldAssistByRole(unit, name)
-    if (state.AutoAssist.healers or state.AutoAssist.tanks) then
-        if (unit == nil and name ~= nil) then
-            unit = util.FindUnitByName(name)
-        end
-
-        if (unit ~= nil and name == nil) then
-            name = UnitName(unit);
-        end
-    
-        if (name ~= nil) then
-            local isHealer = state.AutoAssist.healers and state.SpecSync["HEALER"][name] ~= nil;
-            local isTank = state.AutoAssist.tanks and state.SpecSync["TANK"][name] ~= nil;
-            return isHealer or isTank;
-        end
-    end
-
-    return false;
-end
-
 function AutoAssist.PARTY_LEADER_CHANGED()
     AutoAssist.Assist();
 end
@@ -133,9 +105,7 @@ end
 
 state.AutoAssist = {
     advisors = false,
-    healers = false,
     loaded = false,
-    tanks = false,
     officers = false,
 }
 

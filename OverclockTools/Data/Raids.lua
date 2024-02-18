@@ -15,6 +15,7 @@ Raids.Zone = {
     [580] = "Sunwell Plateu",
     [603] = "Ulduar",
     [649] = "Trial of the Grand Crusader",
+    [631] = "Icecrown Citadel",
 }
 
 Raids.Order = {
@@ -29,6 +30,7 @@ Raids.Order = {
     [9] = 580,
     [10] = 603,
     [11] = 649,
+    [12] = 631,
 }
 
 data.Raids = Raids;

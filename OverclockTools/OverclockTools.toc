@@ -1,5 +1,5 @@
 ## Interface: 30401
-## Version: 00060
+## Version: 00061
 ## Title: Overclock Tools
 ## Notes: Overclock's once private AddOn featuring AutoMarking, AutoLooting, LootCouncil, and WeakAura Enhancements
 ## SavedVariables: OcToolsDB
@@ -43,9 +43,9 @@ Modules/AutoMarker.lua
 Modules/Data/AutoMarkerData.lua
 Modules/AutoLoot.lua
 Modules/Comms.lua
-Modules/SpecSync.lua
 Modules/LocationHelper.lua
 Modules/Locale.lua
+Modules/CooldownTracker.lua
 
 WeakAuras/Logic/VersionDisplay.lua
 WeakAuras/Logic/Alerts.lua

@@ -1,7 +1,6 @@
 local oct = OverclockTools;
 local wa = oct.WeakAuras;
 local util = oct.Utility;
-local specSync = oct.SpecSync;
 
 local format, pairs, select = format, pairs, select;
 local GetRaidTargetIndex, GetTime = GetRaidTargetIndex, GetTime;
@@ -238,7 +237,7 @@ aoeThreatMeter.isTank = function(name, unit)
         name = UnitName(unit);
     end
     
-    return OverclockTools.State.SpecSync.TANK[name] ~= nil;
+    return false;
 end
 
 aoeThreatMeter.parseMarker = function(unit)

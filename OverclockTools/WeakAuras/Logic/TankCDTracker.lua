@@ -50,7 +50,7 @@ function tankCDTracker.trigger(env, s, e, ...)
         local duration = env.spells[spellId];
         if (duration and (unit == "player" or not UnitIsUnit(unit, "player"))) then
             local name = UnitName(unit);
-            if (OverclockTools.State.SpecSync["TANK"][name] ~= nil) then
+            if (false) then
                 local key = env.logic.getKey(name, spellId);
                 local icon = env.logic.getIcon(env, spellId);
                 local colorName = util.ColorName(name);

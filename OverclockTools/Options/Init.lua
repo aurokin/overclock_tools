@@ -12,8 +12,6 @@ function oct.InitOptions()
       Version = 0,
       AutoAssist = {
         Advisors = false,
-        Healers = false,
-        Tanks = false,
         Officers = false,
       },
       AutoMarkerZones = {},
@@ -114,22 +112,6 @@ function oct.InitOptions()
             type = "toggle",
             get = oct.Options.GetAutoAssistAdvisors,
             set = oct.Options.SetAutoAssistAdvisors,
-          },
-          Healers = {
-            order = 2,
-            name = "Auto Assist Healers",
-            desc = "Auto Assist Healers",
-            type = "toggle",
-            get = oct.Options.GetAutoAssistHealers,
-            set = oct.Options.SetAutoAssistHealers,
-          },
-          Tanks = {
-            order = 3,
-            name = "Auto Assist Tanks",
-            desc = "Auto Assist Tanks",
-            type = "toggle",
-            get = oct.Options.GetAutoAssistTanks,
-            set = oct.Options.SetAutoAssistTanks,
           },
           Officers = {
             order = 4,

@@ -101,25 +101,6 @@ function opt.SetAutoAssistAdvisors(info, value)
   oct.Modules.AutoAssist.ManipulateEvents();
 end
 
-
-function opt.GetAutoAssistHealers()
-  return oct.db.profile.AutoAssist.Healers;
-end
-
-function opt.SetAutoAssistHealers(info, value)
-  oct.db.profile.AutoAssist.Healers = value;
-  oct.Modules.AutoAssist.ManipulateEvents();
-end
-
-function opt.GetAutoAssistTanks()
-  return oct.db.profile.AutoAssist.Tanks;
-end
-
-function opt.SetAutoAssistTanks(info, value)
-  oct.db.profile.AutoAssist.Tanks = value;
-  oct.Modules.AutoAssist.ManipulateEvents();
-end
-
 function opt.GetAutoAssistOfficers()
   return oct.db.profile.AutoAssist.Officers;
 end
