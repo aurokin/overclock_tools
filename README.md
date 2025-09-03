@@ -1,13 +1,5 @@
 # Overclock Tools
 
-Character Export and Loot Collector
+Overclock's private AddOn during TBC and WOTLK.
 
-# Next Update
-
-# To Do List
-
-- Lots of Stuff
-
-# Bugs
-
-- Not Sure
+Originally a Character Exporter and Loot Collector. Expanded to add WeakAura functionality and protect "private WeakAuras".
